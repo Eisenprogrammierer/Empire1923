@@ -1,0 +1,1235 @@
+{
+ "schema_version": 1,
+ "format": "jsonl",
+ "meta": {
+  "modules": 114,
+  "entities": 2282,
+  "languages": {
+   "py": 114
+  },
+  "kinds": {
+   "attribute": 805,
+   "class": 141,
+   "classmethod": 13,
+   "constant": 438,
+   "constructor": 33,
+   "exception": 1,
+   "function": 318,
+   "method": 363,
+   "module": 114,
+   "property": 55,
+   "staticmethod": 1
+  },
+  "truncated": false,
+  "skipped_files": 42,
+  "privacy_mode": false
+ },
+ "coverage": {
+  "overall": {
+   "documented": 1006,
+   "total": 1039,
+   "percent": 96.8
+  },
+  "by_kind": {
+   "class": {
+    "documented": 141,
+    "total": 141,
+    "percent": 100.0
+   },
+   "classmethod": {
+    "documented": 13,
+    "total": 13,
+    "percent": 100.0
+   },
+   "constructor": {
+    "documented": 14,
+    "total": 33,
+    "percent": 42.4
+   },
+   "exception": {
+    "documented": 1,
+    "total": 1,
+    "percent": 100.0
+   },
+   "function": {
+    "documented": 318,
+    "total": 318,
+    "percent": 100.0
+   },
+   "method": {
+    "documented": 349,
+    "total": 363,
+    "percent": 96.1
+   },
+   "module": {
+    "documented": 114,
+    "total": 114,
+    "percent": 100.0
+   },
+   "property": {
+    "documented": 55,
+    "total": 55,
+    "percent": 100.0
+   },
+   "staticmethod": {
+    "documented": 1,
+    "total": 1,
+    "percent": 100.0
+   }
+  },
+  "by_module": {
+   "game/__init__.py": {
+    "documented": 2,
+    "total": 2,
+    "percent": 100.0
+   },
+   "game/agents/__init__.py": {
+    "documented": 1,
+    "total": 1,
+    "percent": 100.0
+   },
+   "game/agents/ai.py": {
+    "documented": 6,
+    "total": 6,
+    "percent": 100.0
+   },
+   "game/agents/diplomacy.py": {
+    "documented": 8,
+    "total": 8,
+    "percent": 100.0
+   },
+   "game/agents/fsm.py": {
+    "documented": 25,
+    "total": 25,
+    "percent": 100.0
+   },
+   "game/app.py": {
+    "documented": 2,
+    "total": 2,
+    "percent": 100.0
+   },
+   "game/army/__init__.py": {
+    "documented": 1,
+    "total": 1,
+    "percent": 100.0
+   },
+   "game/army/military/__init__.py": {
+    "documented": 1,
+    "total": 1,
+    "percent": 100.0
+   },
+   "game/army/military/catalog.py": {
+    "documented": 7,
+    "total": 7,
+    "percent": 100.0
+   },
+   "game/army/military/models.py": {
+    "documented": 19,
+    "total": 19,
+    "percent": 100.0
+   },
+   "game/army/military/operations.py": {
+    "documented": 13,
+    "total": 13,
+    "percent": 100.0
+   },
+   "game/army/military/runtime.py": {
+    "documented": 34,
+    "total": 34,
+    "percent": 100.0
+   },
+   "game/army/units.py": {
+    "documented": 2,
+    "total": 2,
+    "percent": 100.0
+   },
+   "game/campaign/__init__.py": {
+    "documented": 1,
+    "total": 1,
+    "percent": 100.0
+   },
+   "game/campaign/saves.py": {
+    "documented": 25,
+    "total": 25,
+    "percent": 100.0
+   },
+   "game/campaign/spells.py": {
+    "documented": 15,
+    "total": 15,
+    "percent": 100.0
+   },
+   "game/campaign/state/__init__.py": {
+    "documented": 2,
+    "total": 2,
+    "percent": 100.0
+   },
+   "game/campaign/state/actions.py": {
+    "documented": 14,
+    "total": 14,
+    "percent": 100.0
+   },
+   "game/campaign/state/base.py": {
+    "documented": 68,
+    "total": 68,
+    "percent": 100.0
+   },
+   "game/campaign/state/models.py": {
+    "documented": 45,
+    "total": 45,
+    "percent": 100.0
+   },
+   "game/campaign/state/serialization.py": {
+    "documented": 4,
+    "total": 4,
+    "percent": 100.0
+   },
+   "game/campaign/story.py": {
+    "documented": 6,
+    "total": 6,
+    "percent": 100.0
+   },
+   "game/config.py": {
+    "documented": 1,
+    "total": 1,
+    "percent": 100.0
+   },
+   "game/core/__init__.py": {
+    "documented": 1,
+    "total": 1,
+    "percent": 100.0
+   },
+   "game/core/content.py": {
+    "documented": 21,
+    "total": 21,
+    "percent": 100.0
+   },
+   "game/core/settings.py": {
+    "documented": 11,
+    "total": 11,
+    "percent": 100.0
+   },
+   "game/core/storage.py": {
+    "documented": 5,
+    "total": 5,
+    "percent": 100.0
+   },
+   "game/core/validation.py": {
+    "documented": 10,
+    "total": 10,
+    "percent": 100.0
+   },
+   "game/map_audit.py": {
+    "documented": 1,
+    "total": 1,
+    "percent": 100.0
+   },
+   "game/mapping/__init__.py": {
+    "documented": 1,
+    "total": 1,
+    "percent": 100.0
+   },
+   "game/mapping/audit.py": {
+    "documented": 7,
+    "total": 7,
+    "percent": 100.0
+   },
+   "game/mapping/map_labels.py": {
+    "documented": 5,
+    "total": 5,
+    "percent": 100.0
+   },
+   "game/mapping/mapview/__init__.py": {
+    "documented": 1,
+    "total": 1,
+    "percent": 100.0
+   },
+   "game/mapping/mapview/core.py": {
+    "documented": 22,
+    "total": 22,
+    "percent": 100.0
+   },
+   "game/mapping/mapview/geometry.py": {
+    "documented": 11,
+    "total": 11,
+    "percent": 100.0
+   },
+   "game/mapping/mapview/scene.py": {
+    "documented": 11,
+    "total": 11,
+    "percent": 100.0
+   },
+   "game/politics/__init__.py": {
+    "documented": 1,
+    "total": 1,
+    "percent": 100.0
+   },
+   "game/politics/actions.py": {
+    "documented": 16,
+    "total": 16,
+    "percent": 100.0
+   },
+   "game/politics/decisions.py": {
+    "documented": 6,
+    "total": 6,
+    "percent": 100.0
+   },
+   "game/politics/factions/__init__.py": {
+    "documented": 1,
+    "total": 1,
+    "percent": 100.0
+   },
+   "game/politics/factions/catalog.py": {
+    "documented": 11,
+    "total": 11,
+    "percent": 100.0
+   },
+   "game/politics/factions/coup.py": {
+    "documented": 8,
+    "total": 8,
+    "percent": 100.0
+   },
+   "game/politics/factions/state.py": {
+    "documented": 30,
+    "total": 30,
+    "percent": 100.0
+   },
+   "game/politics/institutions.py": {
+    "documented": 27,
+    "total": 27,
+    "percent": 100.0
+   },
+   "game/politics/laws/__init__.py": {
+    "documented": 1,
+    "total": 1,
+    "percent": 100.0
+   },
+   "game/politics/laws/catalog.py": {
+    "documented": 27,
+    "total": 27,
+    "percent": 100.0
+   },
+   "game/politics/laws/consequences.py": {
+    "documented": 10,
+    "total": 10,
+    "percent": 100.0
+   },
+   "game/politics/laws/effects.py": {
+    "documented": 5,
+    "total": 5,
+    "percent": 100.0
+   },
+   "game/politics/laws/state.py": {
+    "documented": 13,
+    "total": 13,
+    "percent": 100.0
+   },
+   "game/politics/projects/__init__.py": {
+    "documented": 1,
+    "total": 1,
+    "percent": 100.0
+   },
+   "game/politics/projects/catalog.py": {
+    "documented": 13,
+    "total": 13,
+    "percent": 100.0
+   },
+   "game/politics/projects/inflation.py": {
+    "documented": 7,
+    "total": 7,
+    "percent": 100.0
+   },
+   "game/politics/projects/operations.py": {
+    "documented": 21,
+    "total": 21,
+    "percent": 100.0
+   },
+   "game/politics/strategy.py": {
+    "documented": 11,
+    "total": 11,
+    "percent": 100.0
+   },
+   "game/presentation/__init__.py": {
+    "documented": 1,
+    "total": 1,
+    "percent": 100.0
+   },
+   "game/presentation/app.py": {
+    "documented": 16,
+    "total": 16,
+    "percent": 100.0
+   },
+   "game/presentation/asset_tables.py": {
+    "documented": 1,
+    "total": 1,
+    "percent": 100.0
+   },
+   "game/presentation/assets.py": {
+    "documented": 34,
+    "total": 34,
+    "percent": 100.0
+   },
+   "game/presentation/ui/__init__.py": {
+    "documented": 1,
+    "total": 1,
+    "percent": 100.0
+   },
+   "game/presentation/ui/drawing.py": {
+    "documented": 15,
+    "total": 15,
+    "percent": 100.0
+   },
+   "game/presentation/ui/text.py": {
+    "documented": 15,
+    "total": 16,
+    "percent": 93.8
+   },
+   "game/presentation/ui/widgets.py": {
+    "documented": 17,
+    "total": 17,
+    "percent": 100.0
+   },
+   "game/screens/__init__.py": {
+    "documented": 1,
+    "total": 1,
+    "percent": 100.0
+   },
+   "game/screens/command/__init__.py": {
+    "documented": 1,
+    "total": 1,
+    "percent": 100.0
+   },
+   "game/screens/command/magic.py": {
+    "documented": 7,
+    "total": 8,
+    "percent": 87.5
+   },
+   "game/screens/command/military/__init__.py": {
+    "documented": 2,
+    "total": 2,
+    "percent": 100.0
+   },
+   "game/screens/command/military/base.py": {
+    "documented": 23,
+    "total": 23,
+    "percent": 100.0
+   },
+   "game/screens/command/military/draw.py": {
+    "documented": 3,
+    "total": 3,
+    "percent": 100.0
+   },
+   "game/screens/command/military/events.py": {
+    "documented": 6,
+    "total": 6,
+    "percent": 100.0
+   },
+   "game/screens/command/military/layout.py": {
+    "documented": 2,
+    "total": 2,
+    "percent": 100.0
+   },
+   "game/screens/command/strategy.py": {
+    "documented": 7,
+    "total": 8,
+    "percent": 87.5
+   },
+   "game/screens/command/world.py": {
+    "documented": 11,
+    "total": 12,
+    "percent": 91.7
+   },
+   "game/screens/core/__init__.py": {
+    "documented": 1,
+    "total": 1,
+    "percent": 100.0
+   },
+   "game/screens/core/base.py": {
+    "documented": 13,
+    "total": 14,
+    "percent": 92.9
+   },
+   "game/screens/core/main_menu.py": {
+    "documented": 6,
+    "total": 7,
+    "percent": 85.7
+   },
+   "game/screens/core/map_screen/__init__.py": {
+    "documented": 2,
+    "total": 2,
+    "percent": 100.0
+   },
+   "game/screens/core/map_screen/base.py": {
+    "documented": 7,
+    "total": 12,
+    "percent": 58.3
+   },
+   "game/screens/core/map_screen/map_view.py": {
+    "documented": 2,
+    "total": 2,
+    "percent": 100.0
+   },
+   "game/screens/core/map_screen/side.py": {
+    "documented": 2,
+    "total": 3,
+    "percent": 66.7
+   },
+   "game/screens/core/saves.py": {
+    "documented": 9,
+    "total": 10,
+    "percent": 90.0
+   },
+   "game/screens/narrative/__init__.py": {
+    "documented": 1,
+    "total": 1,
+    "percent": 100.0
+   },
+   "game/screens/narrative/demography.py": {
+    "documented": 10,
+    "total": 10,
+    "percent": 100.0
+   },
+   "game/screens/narrative/story.py": {
+    "documented": 8,
+    "total": 9,
+    "percent": 88.9
+   },
+   "game/screens/politics/__init__.py": {
+    "documented": 1,
+    "total": 1,
+    "percent": 100.0
+   },
+   "game/screens/politics/council.py": {
+    "documented": 6,
+    "total": 7,
+    "percent": 85.7
+   },
+   "game/screens/politics/decisions.py": {
+    "documented": 7,
+    "total": 8,
+    "percent": 87.5
+   },
+   "game/screens/politics/diplomacy.py": {
+    "documented": 8,
+    "total": 9,
+    "percent": 88.9
+   },
+   "game/screens/politics/laws/__init__.py": {
+    "documented": 2,
+    "total": 2,
+    "percent": 100.0
+   },
+   "game/screens/politics/laws/base.py": {
+    "documented": 4,
+    "total": 5,
+    "percent": 80.0
+   },
+   "game/screens/politics/laws/draw.py": {
+    "documented": 2,
+    "total": 3,
+    "percent": 66.7
+   },
+   "game/screens/politics/laws/events.py": {
+    "documented": 3,
+    "total": 6,
+    "percent": 50.0
+   },
+   "game/screens/politics/nations.py": {
+    "documented": 6,
+    "total": 7,
+    "percent": 85.7
+   },
+   "game/screens/politics/support/__init__.py": {
+    "documented": 1,
+    "total": 1,
+    "percent": 100.0
+   },
+   "game/screens/politics/support/screen.py": {
+    "documented": 8,
+    "total": 9,
+    "percent": 88.9
+   },
+   "game/screens/realm/__init__.py": {
+    "documented": 1,
+    "total": 1,
+    "percent": 100.0
+   },
+   "game/screens/realm/army.py": {
+    "documented": 11,
+    "total": 12,
+    "percent": 91.7
+   },
+   "game/screens/realm/court.py": {
+    "documented": 2,
+    "total": 2,
+    "percent": 100.0
+   },
+   "game/screens/realm/economy.py": {
+    "documented": 7,
+    "total": 8,
+    "percent": 87.5
+   },
+   "game/screens/realm/institutions.py": {
+    "documented": 12,
+    "total": 13,
+    "percent": 92.3
+   },
+   "game/screens/realm/projects/__init__.py": {
+    "documented": 2,
+    "total": 2,
+    "percent": 100.0
+   },
+   "game/screens/realm/projects/base.py": {
+    "documented": 7,
+    "total": 10,
+    "percent": 70.0
+   },
+   "game/screens/realm/projects/draw.py": {
+    "documented": 2,
+    "total": 3,
+    "percent": 66.7
+   },
+   "game/screens/realm/projects/events.py": {
+    "documented": 2,
+    "total": 4,
+    "percent": 50.0
+   },
+   "game/society/__init__.py": {
+    "documented": 1,
+    "total": 1,
+    "percent": 100.0
+   },
+   "game/society/demography.py": {
+    "documented": 2,
+    "total": 2,
+    "percent": 100.0
+   },
+   "game/society/demography_catalog.py": {
+    "documented": 11,
+    "total": 11,
+    "percent": 100.0
+   },
+   "game/society/demography_core.py": {
+    "documented": 21,
+    "total": 21,
+    "percent": 100.0
+   },
+   "game/society/demography_profile.py": {
+    "documented": 12,
+    "total": 12,
+    "percent": 100.0
+   },
+   "game/world/__init__.py": {
+    "documented": 1,
+    "total": 1,
+    "percent": 100.0
+   },
+   "game/world/mapdata.py": {
+    "documented": 1,
+    "total": 1,
+    "percent": 100.0
+   },
+   "game/world/nations.py": {
+    "documented": 11,
+    "total": 11,
+    "percent": 100.0
+   },
+   "game/world/rules.py": {
+    "documented": 4,
+    "total": 4,
+    "percent": 100.0
+   },
+   "game/world/settlements.py": {
+    "documented": 4,
+    "total": 4,
+    "percent": 100.0
+   },
+   "main.py": {
+    "documented": 2,
+    "total": 2,
+    "percent": 100.0
+   }
+  }
+ },
+ "modules": [
+  {
+   "uid": "game/__init__.py",
+   "path": "modules/game.__init__.py.jsonl",
+   "entities": 2
+  },
+  {
+   "uid": "game/agents/__init__.py",
+   "path": "modules/game.agents.__init__.py.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "game/agents/ai.py",
+   "path": "modules/game.agents.ai.py.jsonl",
+   "entities": 26
+  },
+  {
+   "uid": "game/agents/diplomacy.py",
+   "path": "modules/game.agents.diplomacy.py.jsonl",
+   "entities": 29
+  },
+  {
+   "uid": "game/agents/fsm.py",
+   "path": "modules/game.agents.fsm.py.jsonl",
+   "entities": 51
+  },
+  {
+   "uid": "game/app.py",
+   "path": "modules/game.app.py.jsonl",
+   "entities": 2
+  },
+  {
+   "uid": "game/army/__init__.py",
+   "path": "modules/game.army.__init__.py.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "game/army/military/__init__.py",
+   "path": "modules/game.army.military.__init__.py.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "game/army/military/catalog.py",
+   "path": "modules/game.army.military.catalog.py.jsonl",
+   "entities": 9
+  },
+  {
+   "uid": "game/army/military/models.py",
+   "path": "modules/game.army.military.models.py.jsonl",
+   "entities": 132
+  },
+  {
+   "uid": "game/army/military/operations.py",
+   "path": "modules/game.army.military.operations.py.jsonl",
+   "entities": 13
+  },
+  {
+   "uid": "game/army/military/runtime.py",
+   "path": "modules/game.army.military.runtime.py.jsonl",
+   "entities": 34
+  },
+  {
+   "uid": "game/army/units.py",
+   "path": "modules/game.army.units.py.jsonl",
+   "entities": 22
+  },
+  {
+   "uid": "game/campaign/__init__.py",
+   "path": "modules/game.campaign.__init__.py.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "game/campaign/saves.py",
+   "path": "modules/game.campaign.saves.py.jsonl",
+   "entities": 43
+  },
+  {
+   "uid": "game/campaign/spells.py",
+   "path": "modules/game.campaign.spells.py.jsonl",
+   "entities": 39
+  },
+  {
+   "uid": "game/campaign/state/__init__.py",
+   "path": "modules/game.campaign.state.__init__.py.jsonl",
+   "entities": 2
+  },
+  {
+   "uid": "game/campaign/state/actions.py",
+   "path": "modules/game.campaign.state.actions.py.jsonl",
+   "entities": 14
+  },
+  {
+   "uid": "game/campaign/state/base.py",
+   "path": "modules/game.campaign.state.base.py.jsonl",
+   "entities": 107
+  },
+  {
+   "uid": "game/campaign/state/models.py",
+   "path": "modules/game.campaign.state.models.py.jsonl",
+   "entities": 104
+  },
+  {
+   "uid": "game/campaign/state/serialization.py",
+   "path": "modules/game.campaign.state.serialization.py.jsonl",
+   "entities": 4
+  },
+  {
+   "uid": "game/campaign/story.py",
+   "path": "modules/game.campaign.story.py.jsonl",
+   "entities": 24
+  },
+  {
+   "uid": "game/config.py",
+   "path": "modules/game.config.py.jsonl",
+   "entities": 34
+  },
+  {
+   "uid": "game/core/__init__.py",
+   "path": "modules/game.core.__init__.py.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "game/core/content.py",
+   "path": "modules/game.core.content.py.jsonl",
+   "entities": 24
+  },
+  {
+   "uid": "game/core/settings.py",
+   "path": "modules/game.core.settings.py.jsonl",
+   "entities": 12
+  },
+  {
+   "uid": "game/core/storage.py",
+   "path": "modules/game.core.storage.py.jsonl",
+   "entities": 6
+  },
+  {
+   "uid": "game/core/validation.py",
+   "path": "modules/game.core.validation.py.jsonl",
+   "entities": 10
+  },
+  {
+   "uid": "game/map_audit.py",
+   "path": "modules/game.map_audit.py.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "game/mapping/__init__.py",
+   "path": "modules/game.mapping.__init__.py.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "game/mapping/audit.py",
+   "path": "modules/game.mapping.audit.py.jsonl",
+   "entities": 10
+  },
+  {
+   "uid": "game/mapping/map_labels.py",
+   "path": "modules/game.mapping.map_labels.py.jsonl",
+   "entities": 9
+  },
+  {
+   "uid": "game/mapping/mapview/__init__.py",
+   "path": "modules/game.mapping.mapview.__init__.py.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "game/mapping/mapview/core.py",
+   "path": "modules/game.mapping.mapview.core.py.jsonl",
+   "entities": 36
+  },
+  {
+   "uid": "game/mapping/mapview/geometry.py",
+   "path": "modules/game.mapping.mapview.geometry.py.jsonl",
+   "entities": 11
+  },
+  {
+   "uid": "game/mapping/mapview/scene.py",
+   "path": "modules/game.mapping.mapview.scene.py.jsonl",
+   "entities": 11
+  },
+  {
+   "uid": "game/politics/__init__.py",
+   "path": "modules/game.politics.__init__.py.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "game/politics/actions.py",
+   "path": "modules/game.politics.actions.py.jsonl",
+   "entities": 82
+  },
+  {
+   "uid": "game/politics/decisions.py",
+   "path": "modules/game.politics.decisions.py.jsonl",
+   "entities": 21
+  },
+  {
+   "uid": "game/politics/factions/__init__.py",
+   "path": "modules/game.politics.factions.__init__.py.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "game/politics/factions/catalog.py",
+   "path": "modules/game.politics.factions.catalog.py.jsonl",
+   "entities": 59
+  },
+  {
+   "uid": "game/politics/factions/coup.py",
+   "path": "modules/game.politics.factions.coup.py.jsonl",
+   "entities": 13
+  },
+  {
+   "uid": "game/politics/factions/state.py",
+   "path": "modules/game.politics.factions.state.py.jsonl",
+   "entities": 30
+  },
+  {
+   "uid": "game/politics/institutions.py",
+   "path": "modules/game.politics.institutions.py.jsonl",
+   "entities": 82
+  },
+  {
+   "uid": "game/politics/laws/__init__.py",
+   "path": "modules/game.politics.laws.__init__.py.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "game/politics/laws/catalog.py",
+   "path": "modules/game.politics.laws.catalog.py.jsonl",
+   "entities": 73
+  },
+  {
+   "uid": "game/politics/laws/consequences.py",
+   "path": "modules/game.politics.laws.consequences.py.jsonl",
+   "entities": 34
+  },
+  {
+   "uid": "game/politics/laws/effects.py",
+   "path": "modules/game.politics.laws.effects.py.jsonl",
+   "entities": 5
+  },
+  {
+   "uid": "game/politics/laws/state.py",
+   "path": "modules/game.politics.laws.state.py.jsonl",
+   "entities": 13
+  },
+  {
+   "uid": "game/politics/projects/__init__.py",
+   "path": "modules/game.politics.projects.__init__.py.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "game/politics/projects/catalog.py",
+   "path": "modules/game.politics.projects.catalog.py.jsonl",
+   "entities": 103
+  },
+  {
+   "uid": "game/politics/projects/inflation.py",
+   "path": "modules/game.politics.projects.inflation.py.jsonl",
+   "entities": 7
+  },
+  {
+   "uid": "game/politics/projects/operations.py",
+   "path": "modules/game.politics.projects.operations.py.jsonl",
+   "entities": 21
+  },
+  {
+   "uid": "game/politics/strategy.py",
+   "path": "modules/game.politics.strategy.py.jsonl",
+   "entities": 12
+  },
+  {
+   "uid": "game/presentation/__init__.py",
+   "path": "modules/game.presentation.__init__.py.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "game/presentation/app.py",
+   "path": "modules/game.presentation.app.py.jsonl",
+   "entities": 16
+  },
+  {
+   "uid": "game/presentation/asset_tables.py",
+   "path": "modules/game.presentation.asset_tables.py.jsonl",
+   "entities": 22
+  },
+  {
+   "uid": "game/presentation/assets.py",
+   "path": "modules/game.presentation.assets.py.jsonl",
+   "entities": 39
+  },
+  {
+   "uid": "game/presentation/ui/__init__.py",
+   "path": "modules/game.presentation.ui.__init__.py.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "game/presentation/ui/drawing.py",
+   "path": "modules/game.presentation.ui.drawing.py.jsonl",
+   "entities": 15
+  },
+  {
+   "uid": "game/presentation/ui/text.py",
+   "path": "modules/game.presentation.ui.text.py.jsonl",
+   "entities": 16
+  },
+  {
+   "uid": "game/presentation/ui/widgets.py",
+   "path": "modules/game.presentation.ui.widgets.py.jsonl",
+   "entities": 19
+  },
+  {
+   "uid": "game/screens/__init__.py",
+   "path": "modules/game.screens.__init__.py.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "game/screens/command/__init__.py",
+   "path": "modules/game.screens.command.__init__.py.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "game/screens/command/magic.py",
+   "path": "modules/game.screens.command.magic.py.jsonl",
+   "entities": 14
+  },
+  {
+   "uid": "game/screens/command/military/__init__.py",
+   "path": "modules/game.screens.command.military.__init__.py.jsonl",
+   "entities": 3
+  },
+  {
+   "uid": "game/screens/command/military/base.py",
+   "path": "modules/game.screens.command.military.base.py.jsonl",
+   "entities": 67
+  },
+  {
+   "uid": "game/screens/command/military/draw.py",
+   "path": "modules/game.screens.command.military.draw.py.jsonl",
+   "entities": 3
+  },
+  {
+   "uid": "game/screens/command/military/events.py",
+   "path": "modules/game.screens.command.military.events.py.jsonl",
+   "entities": 6
+  },
+  {
+   "uid": "game/screens/command/military/layout.py",
+   "path": "modules/game.screens.command.military.layout.py.jsonl",
+   "entities": 2
+  },
+  {
+   "uid": "game/screens/command/strategy.py",
+   "path": "modules/game.screens.command.strategy.py.jsonl",
+   "entities": 11
+  },
+  {
+   "uid": "game/screens/command/world.py",
+   "path": "modules/game.screens.command.world.py.jsonl",
+   "entities": 15
+  },
+  {
+   "uid": "game/screens/core/__init__.py",
+   "path": "modules/game.screens.core.__init__.py.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "game/screens/core/base.py",
+   "path": "modules/game.screens.core.base.py.jsonl",
+   "entities": 17
+  },
+  {
+   "uid": "game/screens/core/main_menu.py",
+   "path": "modules/game.screens.core.main_menu.py.jsonl",
+   "entities": 9
+  },
+  {
+   "uid": "game/screens/core/map_screen/__init__.py",
+   "path": "modules/game.screens.core.map_screen.__init__.py.jsonl",
+   "entities": 3
+  },
+  {
+   "uid": "game/screens/core/map_screen/base.py",
+   "path": "modules/game.screens.core.map_screen.base.py.jsonl",
+   "entities": 16
+  },
+  {
+   "uid": "game/screens/core/map_screen/map_view.py",
+   "path": "modules/game.screens.core.map_screen.map_view.py.jsonl",
+   "entities": 2
+  },
+  {
+   "uid": "game/screens/core/map_screen/side.py",
+   "path": "modules/game.screens.core.map_screen.side.py.jsonl",
+   "entities": 3
+  },
+  {
+   "uid": "game/screens/core/saves.py",
+   "path": "modules/game.screens.core.saves.py.jsonl",
+   "entities": 13
+  },
+  {
+   "uid": "game/screens/narrative/__init__.py",
+   "path": "modules/game.screens.narrative.__init__.py.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "game/screens/narrative/demography.py",
+   "path": "modules/game.screens.narrative.demography.py.jsonl",
+   "entities": 25
+  },
+  {
+   "uid": "game/screens/narrative/story.py",
+   "path": "modules/game.screens.narrative.story.py.jsonl",
+   "entities": 13
+  },
+  {
+   "uid": "game/screens/politics/__init__.py",
+   "path": "modules/game.screens.politics.__init__.py.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "game/screens/politics/council.py",
+   "path": "modules/game.screens.politics.council.py.jsonl",
+   "entities": 13
+  },
+  {
+   "uid": "game/screens/politics/decisions.py",
+   "path": "modules/game.screens.politics.decisions.py.jsonl",
+   "entities": 12
+  },
+  {
+   "uid": "game/screens/politics/diplomacy.py",
+   "path": "modules/game.screens.politics.diplomacy.py.jsonl",
+   "entities": 10
+  },
+  {
+   "uid": "game/screens/politics/laws/__init__.py",
+   "path": "modules/game.screens.politics.laws.__init__.py.jsonl",
+   "entities": 3
+  },
+  {
+   "uid": "game/screens/politics/laws/base.py",
+   "path": "modules/game.screens.politics.laws.base.py.jsonl",
+   "entities": 26
+  },
+  {
+   "uid": "game/screens/politics/laws/draw.py",
+   "path": "modules/game.screens.politics.laws.draw.py.jsonl",
+   "entities": 3
+  },
+  {
+   "uid": "game/screens/politics/laws/events.py",
+   "path": "modules/game.screens.politics.laws.events.py.jsonl",
+   "entities": 6
+  },
+  {
+   "uid": "game/screens/politics/nations.py",
+   "path": "modules/game.screens.politics.nations.py.jsonl",
+   "entities": 9
+  },
+  {
+   "uid": "game/screens/politics/support/__init__.py",
+   "path": "modules/game.screens.politics.support.__init__.py.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "game/screens/politics/support/screen.py",
+   "path": "modules/game.screens.politics.support.screen.py.jsonl",
+   "entities": 30
+  },
+  {
+   "uid": "game/screens/realm/__init__.py",
+   "path": "modules/game.screens.realm.__init__.py.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "game/screens/realm/army.py",
+   "path": "modules/game.screens.realm.army.py.jsonl",
+   "entities": 32
+  },
+  {
+   "uid": "game/screens/realm/court.py",
+   "path": "modules/game.screens.realm.court.py.jsonl",
+   "entities": 7
+  },
+  {
+   "uid": "game/screens/realm/economy.py",
+   "path": "modules/game.screens.realm.economy.py.jsonl",
+   "entities": 9
+  },
+  {
+   "uid": "game/screens/realm/institutions.py",
+   "path": "modules/game.screens.realm.institutions.py.jsonl",
+   "entities": 33
+  },
+  {
+   "uid": "game/screens/realm/projects/__init__.py",
+   "path": "modules/game.screens.realm.projects.__init__.py.jsonl",
+   "entities": 3
+  },
+  {
+   "uid": "game/screens/realm/projects/base.py",
+   "path": "modules/game.screens.realm.projects.base.py.jsonl",
+   "entities": 40
+  },
+  {
+   "uid": "game/screens/realm/projects/draw.py",
+   "path": "modules/game.screens.realm.projects.draw.py.jsonl",
+   "entities": 3
+  },
+  {
+   "uid": "game/screens/realm/projects/events.py",
+   "path": "modules/game.screens.realm.projects.events.py.jsonl",
+   "entities": 4
+  },
+  {
+   "uid": "game/society/__init__.py",
+   "path": "modules/game.society.__init__.py.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "game/society/demography.py",
+   "path": "modules/game.society.demography.py.jsonl",
+   "entities": 3
+  },
+  {
+   "uid": "game/society/demography_catalog.py",
+   "path": "modules/game.society.demography_catalog.py.jsonl",
+   "entities": 91
+  },
+  {
+   "uid": "game/society/demography_core.py",
+   "path": "modules/game.society.demography_core.py.jsonl",
+   "entities": 42
+  },
+  {
+   "uid": "game/society/demography_profile.py",
+   "path": "modules/game.society.demography_profile.py.jsonl",
+   "entities": 12
+  },
+  {
+   "uid": "game/world/__init__.py",
+   "path": "modules/game.world.__init__.py.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "game/world/mapdata.py",
+   "path": "modules/game.world.mapdata.py.jsonl",
+   "entities": 16
+  },
+  {
+   "uid": "game/world/nations.py",
+   "path": "modules/game.world.nations.py.jsonl",
+   "entities": 39
+  },
+  {
+   "uid": "game/world/rules.py",
+   "path": "modules/game.world.rules.py.jsonl",
+   "entities": 74
+  },
+  {
+   "uid": "game/world/settlements.py",
+   "path": "modules/game.world.settlements.py.jsonl",
+   "entities": 13
+  },
+  {
+   "uid": "main.py",
+   "path": "modules/main.py.jsonl",
+   "entities": 2
+  }
+ ],
+ "warnings": {
+  "path": "warnings.jsonl",
+  "total": 14
+ },
+ "usage": [
+  "grep -h '\"name\":\"<Name>\"' readmenator-apidocs/api/modules/*.jsonl",
+  "grep -h '\"qualname\":\"<Owner.method>\"' readmenator-apidocs/api/modules/*.jsonl",
+  "cat readmenator-apidocs/api/modules/<module-slug>.jsonl",
+  "grep -h '\"code\":\"DOC001\"' readmenator-apidocs/api/warnings.jsonl"
+ ]
+}

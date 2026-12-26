@@ -1,0 +1,100 @@
+# Subsystem: campaign
+
+## game/campaign/__init__.py
+- Layer: utility
+- Language: py
+
+## game/campaign/saves.py
+- Doc: JSON-сохранения партии в четыре слота: авто + три ручных.  Формат файла::  { "version": 1...
+- Layer: utility
+- Language: py
+- Symbols:
+  - `SaveError` (class, line 59) `class SaveError(Exception)`
+  - `SaveInfo` (class, line 64) `class SaveInfo`
+  - `LoadedGame` (class, line 90) `class LoadedGame`
+  - `_validate_slot` (function, line 99) `def _validate_slot(slot)`
+  - `SaveRepository` (class, line 105) `class SaveRepository`
+  - `save_path` (function, line 308) `def save_path(slot)`
+  - `list_saves` (function, line 314) `def list_saves()`
+  - `get_save` (function, line 320) `def get_save(slot)`
+  - `latest_save` (function, line 326) `def latest_save()`
+  - `save_game` (function, line 332) `def save_game(state, slot)`
+  - `load_game` (function, line 346) `def load_game(slot)`
+  - `delete_save` (function, line 352) `def delete_save(slot)`
+  - `autosave` (function, line 358) `def autosave(state)`
+  - `slot_label` (method, line 77) `def slot_label(self)`
+  - `saved_at_label` (method, line 83) `def saved_at_label(self)`
+  - `__init__` (method, line 114) `def __init__(self, directory)`
+  - `directory` (method, line 120) `def directory(self)`
+  - `path` (method, line 127) `def path(self, slot)`
+  - `_read_payload` (method, line 133) `def _read_payload(path)`
+  - `_payload_to_info` (method, line 147) `def _payload_to_info(slot, payload, path)`
+  - `list` (method, line 188) `def list(self)`
+  - `get` (method, line 208) `def get(self, slot)`
+  - `latest` (method, line 224) `def latest(self)`
+  - `save` (method, line 230) `def save(self, state, slot)`
+  - `load` (method, line 256) `def load(self, slot)`
+  - `delete` (method, line 287) `def delete(self, slot)`
+  - `autosave` (method, line 299) `def autosave(self, state)`
+- Depends on: `game/campaign/state/__init__.py`, `game/core/storage.py`
+- Imported by: `game/presentation/app.py`, `game/screens/core/saves.py`
+
+## game/campaign/spells.py
+- Doc: Заклинания: категории, цена маны, длительность и эффекты.  Заклинания загружаются из...
+- Layer: utility
+- Language: py
+- Symbols:
+  - `Spell` (class, line 91) `class Spell`
+  - `SpellCatalog` (class, line 120) `class SpellCatalog`
+  - `_parse_categories` (function, line 130) `def _parse_categories(order_raw, categories_raw)`
+  - `_parse_texts` (function, line 165) `def _parse_texts(raw, where, keys)`
+  - `_parse_modifiers` (function, line 172) `def _parse_modifiers(category, key, raw)`
+  - `_parse_instant` (function, line 194) `def _parse_instant(key, raw)`
+  - `_parse_effect` (function, line 212) `def _parse_effect(key, category, raw)`
+  - `_validate_category_effect` (function, line 231) `def _validate_category_effect(key, category, effect, duration, upkeep, residual_turns)`
+  - `_parse_spell` (function, line 288) `def _parse_spell(key, raw)`
+  - `_parse_catalog` (function, line 324) `def _parse_catalog(data)`
+  - `_parse_spells` (function, line 349) `def _parse_spells(data)`
+  - `category_label` (function, line 370) `def category_label(category)`
+  - `category_icon` (function, line 376) `def category_icon(category)`
+  - `spells_by_category` (function, line 382) `def spells_by_category(category)`
+  - `spell_cost_text` (function, line 388) `def spell_cost_text(spell)`
+  - `spell_upkeep_text` (function, line 394) `def spell_upkeep_text(spell)`
+  - `spell_duration_text` (function, line 400) `def spell_duration_text(spell)`
+  - `spell_meta_text` (function, line 413) `def spell_meta_text(spell, target_name)`
+  - `active_spell_status` (function, line 425) `def active_spell_status(effect)`
+  - `spell_target_label` (function, line 438) `def spell_target_label(state)`
+  - `set_spell_target` (function, line 444) `def set_spell_target(state, key)`
+  - `hits_enemy` (method, line 107) `def hits_enemy(self)`
+  - `sustained` (method, line 113) `def sustained(self)`
+- Depends on: `game/core/content.py`, `game/core/validation.py`, `game/world/nations.py`
+- Imported by: `game/agents/fsm.py`, `game/campaign/state/__init__.py`, `game/campaign/state/actions.py`, `game/campaign/state/base.py`, `game/campaign/state/models.py`, `game/campaign/state/serialization.py`, `game/screens/command/magic.py`, `tests/test_magic.py`, `tests/test_paid_content.py`, `tests/test_politics_enactment.py`, `tests/test_text_fit.py`
+
+## game/campaign/story.py
+- Doc: Слайды пролога и докладов. Без pygame — список слайдов можно тестировать.  Каждый ход состоит из...
+- Layer: utility
+- Language: py
+- Symbols:
+  - `_parse_story` (function, line 46) `def _parse_story(data)`
+  - `Slide` (class, line 183) `class Slide`
+  - `_fmt` (function, line 202) `def _fmt(value)`
+  - `_capital` (function, line 206) `def _capital(state)`
+  - `_rival` (function, line 211) `def _rival(state)`
+  - `_neighbors_intro` (function, line 228) `def _neighbors_intro(state)`
+  - `_manpower_line` (function, line 248) `def _manpower_line(state)`
+  - `_army_line` (function, line 257) `def _army_line(state)`
+  - `_slide_data` (function, line 266) `def _slide_data(data)`
+  - `intro_slides` (function, line 281) `def intro_slides(state)`
+  - `_chronicle_slide` (function, line 305) `def _chronicle_slide(state)`
+  - `_treasury_slide` (function, line 317) `def _treasury_slide(state)`
+  - `_army_slide` (function, line 339) `def _army_slide(state)`
+  - `_magic_slide` (function, line 349) `def _magic_slide(state)`
+  - `_court_slide` (function, line 374) `def _court_slide(state)`
+  - `_neighbors_slide` (function, line 392) `def _neighbors_slide(state)`
+  - `_alarm_slides` (function, line 420) `def _alarm_slides(state)`
+  - `_advice_slide` (function, line 463) `def _advice_slide(state)`
+  - `report_slides` (function, line 500) `def report_slides(state)`
+  - `turn_slides` (function, line 523) `def turn_slides(state)`
+  - `kind_label` (method, line 196) `def kind_label(self)`
+- Depends on: `game/campaign/state/__init__.py`, `game/core/content.py`, `game/core/validation.py`, `game/world/nations.py`
+- Imported by: `game/presentation/app.py`, `game/screens/narrative/story.py`, `tests/test_politics_overview_ui.py`

@@ -1,0 +1,96 @@
+# Subsystem: game_screens_realm_projects
+
+## game/screens/realm/projects/__init__.py
+- Doc: ruff: noqa: F401
+- Layer: presentation
+- Language: py
+- Symbols:
+  - `ProjectsScreen` (class, line 41) `class ProjectsScreen(ProjectsScreenBase, ProjectsScreenEvents, ProjectsScreenDraw, Screen)`
+- Depends on: `game/screens/core/base.py`, `game/screens/realm/projects/base.py`, `game/screens/realm/projects/draw.py`, `game/screens/realm/projects/events.py`
+- Imported by: `game/presentation/app.py`
+
+## game/screens/realm/projects/base.py
+- Doc: recruit_quantity: Текущее количество найма в пределах правил JSON.
+- Layer: presentation
+- Language: py
+- Symbols:
+  - `ProjectsScreenBase` (class, line 48) `class ProjectsScreenBase`
+  - `__init__` (method, line 51) `def __init__(self, app)`
+  - `_position_quantity_controls` (method, line 141) `def _position_quantity_controls(self)`
+  - `_show_quantity` (method, line 162) `def _show_quantity(self)`
+  - `_quantity_buttons` (method, line 169) `def _quantity_buttons(self)`
+  - `recruit_quantity` (method, line 172) `def recruit_quantity(self)`
+  - `set_recruit_quantity` (method, line 184) `def set_recruit_quantity(self, count)`
+  - `_normalize_quantity_field` (method, line 194) `def _normalize_quantity_field(self)`
+  - `_reset_quantity` (method, line 201) `def _reset_quantity(self)`
+  - `_on_quantity_change` (method, line 206) `def _on_quantity_change(self)`
+  - `_on_quantity_submit` (method, line 209) `def _on_quantity_submit(self)`
+  - `_blur_quantity_field` (method, line 214) `def _blur_quantity_field(self)`
+  - `_step_quantity` (method, line 221) `def _step_quantity(self, delta)`
+  - `_sync_quantity_controls` (method, line 226) `def _sync_quantity_controls(self)`
+  - `captures_text` (method, line 241) `def captures_text(self)`
+  - `handle_escape` (method, line 246) `def handle_escape(self)`
+  - `_build_tabs` (method, line 254) `def _build_tabs(self, content)`
+  - `_context` (method, line 299) `def _context(self)`
+  - `_sync_tabs` (method, line 306) `def _sync_tabs(self)`
+  - `_player_provinces` (method, line 312) `def _player_provinces(self)`
+  - `_ensure_selection` (method, line 317) `def _ensure_selection(self)`
+  - `_selected_province` (method, line 329) `def _selected_province(self)`
+  - `_cycle_province` (method, line 336) `def _cycle_province(self)`
+  - `_cycle_target` (method, line 347) `def _cycle_target(self)`
+  - `select_tab` (method, line 361) `def select_tab(self, key)`
+  - `_build` (method, line 375) `def _build(self, building_key)`
+  - `_recruit` (method, line 390) `def _recruit(self, unit_key)`
+  - `_card_button_rect` (method, line 399) `def _card_button_rect(self, rect)`
+  - `_hit_card_button` (method, line 407) `def _hit_card_button(self, pos)`
+  - `on_enter` (method, line 428) `def on_enter(self)`
+  - `on_new_game` (method, line 438) `def on_new_game(self)`
+  - `_show_selectors` (method, line 450) `def _show_selectors(self)`
+  - `_show_province_selector` (method, line 455) `def _show_province_selector(self)`
+  - `_show_target_selector` (method, line 460) `def _show_target_selector(self)`
+  - `_sync_layout` (method, line 471) `def _sync_layout(self)`
+  - `_scroll_track` (method, line 492) `def _scroll_track(self)`
+  - `_scroll_track_hit` (method, line 500) `def _scroll_track_hit(self)`
+  - `_layout` (method, line 503) `def _layout(self)`
+  - `_group_rows` (method, line 563) `def _group_rows(group)`
+  - `_group_header_height` (method, line 567) `def _group_header_height(self, group, view, context, title_font, desc_font)`
+  - `_layout_group` (method, line 583) `def _layout_group(self, group, items, view, context, title_font, desc_font, y)`
+  - `_max_scroll` (method, line 625) `def _max_scroll(self)`
+  - `_scroll_to_pos` (method, line 629) `def _scroll_to_pos(self, y)`
+- Depends on: `game/campaign/state/__init__.py`, `game/core/content.py`, `game/politics/__init__.py`, `game/politics/projects/__init__.py`, `game/presentation/__init__.py`, `game/world/__init__.py`
+- Imported by: `game/screens/realm/projects/__init__.py`, `game/screens/realm/projects/draw.py`, `game/screens/realm/projects/events.py`
+
+## game/screens/realm/projects/draw.py
+- Doc: Отрисовка экрана проектов: карточки, шапка, полосы прокрутки.  Выделено из...
+- Layer: presentation
+- Language: py
+- Symbols:
+  - `ProjectsScreenDraw` (class, line 21) `class ProjectsScreenDraw`
+  - `_draw_header` (method, line 24) `def _draw_header(self, surface, context)`
+  - `_draw_selectors` (method, line 53) `def _draw_selectors(self, surface)`
+  - `_draw_summary` (method, line 59) `def _draw_summary(self, surface, tab, context)`
+  - `_draw_group` (method, line 101) `def _draw_group(self, surface, item, view)`
+  - `_draw_fact` (method, line 135) `def _draw_fact(self, surface, rect, y, label, value)`
+  - `_draw_card_header` (method, line 174) `def _draw_card_header(self, surface, rect, icon, name, subtitle)`
+  - `_draw_action_row` (method, line 234) `def _draw_action_row(self, surface, rect, button, note, note_color, separator_y)`
+  - `_building_status` (method, line 269) `def _building_status(self, building, province)`
+  - `_draw_building_card` (method, line 294) `def _draw_building_card(self, surface, building, rect)`
+  - `_unit_people_text` (method, line 384) `def _unit_people_text(self, unit, count)`
+  - `_draw_unit_card` (method, line 391) `def _draw_unit_card(self, surface, key, rect)`
+  - `_draw_quantity_bar` (method, line 494) `def _draw_quantity_bar(self, surface)`
+  - `_draw_scrollbar` (method, line 549) `def _draw_scrollbar(self, surface, total)`
+  - `_draw_notice` (method, line 572) `def _draw_notice(self, surface)`
+  - `draw` (method, line 594) `def draw(self, surface)`
+- Depends on: `game/campaign/state/__init__.py`, `game/config.py`, `game/core/content.py`, `game/politics/__init__.py`, `game/politics/projects/__init__.py`, `game/presentation/__init__.py`, `game/screens/realm/projects/base.py`
+- Imported by: `game/screens/realm/projects/__init__.py`
+
+## game/screens/realm/projects/events.py
+- Doc: События экрана проектов: клики, прокрутка и обновление кнопок.  Выделено из...
+- Layer: presentation
+- Language: py
+- Symbols:
+  - `ProjectsScreenEvents` (class, line 18) `class ProjectsScreenEvents`
+  - `handle_event` (method, line 21) `def handle_event(self, event)`
+  - `update` (method, line 81) `def update(self, dt)`
+- Depends on: `game/core/content.py`, `game/politics/__init__.py`, `game/politics/projects/__init__.py`, `game/screens/realm/projects/base.py`
+- Imported by: `game/screens/realm/projects/__init__.py`

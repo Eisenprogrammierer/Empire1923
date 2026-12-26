@@ -1,0 +1,690 @@
+{
+  "category_order": [
+    "Казна",
+    "Провинции",
+    "Армия",
+    "Магия",
+    "Ведомства",
+    "Указы"
+  ],
+  "categories": {
+    "tax": "Казна",
+    "develop": "Провинции",
+    "recruit": "Армия",
+    "spell": "Магия",
+    "purchase": "Указы",
+    "funding": "Ведомства"
+  },
+  "cost_formats": {
+    "money": "{money} золота",
+    "mana": "{mana} маны",
+    "both": "{money} золота + {mana} маны"
+  },
+  "tax": {
+    "step": 0.05,
+    "up_below": 0.399,
+    "down_above": 0.101,
+    "money_cost": 10,
+    "mana_cost": 0,
+    "up_title": "Поднять налог до {percent}%",
+    "up_detail": "Сбор: {current} → {new} золота. Недовольство сословий вырастет.",
+    "down_title": "Снизить налог до {percent}%",
+    "down_detail": "Сбор: {current} → {new} золота. Хороший жест перед советом.",
+    "changed": "Налоговая ставка: {before}% → {after}%.",
+    "unchanged": "Ставка налога не изменилась."
+  },
+  "develop": {
+    "title": "Развить {name}",
+    "detail": "Уровень {level} → {next}. Срок: {turns} х. Налог: {before} → {after} золота.",
+    "cost": "{cost} золота"
+  },
+  "recruit": {
+    "title": "Нанять: {unit}",
+    "detail": "{description} Люди: {manpower}. Содержание: {upkeep}/ход.",
+    "cost": "{money} золота",
+    "mana_cost": "{mana} маны",
+    "mana_suffix": " + {mana} маны"
+  },
+  "spell": {
+    "title": "Произнести: {name}",
+    "cost": "{cost} маны",
+    "target": "Цель: {name}."
+  },
+  "purchase": {
+    "items": [
+      {
+        "key": "volunteers",
+        "title": "Набор добровольцев",
+        "description": "Вербует добровольцев в тылу: крестьяне +1800, горожане +150.",
+        "money_cost": 55,
+        "mana_cost": 0,
+        "effect": {
+          "manpower": {
+            "peasants": 1800,
+            "burghers": 150
+          }
+        },
+        "message": "Набор добровольцев: крестьяне +1800, горожане +150.",
+        "icon": "delapouite/barracks-tent"
+      },
+      {
+        "key": "militia",
+        "title": "Ополчение",
+        "description": "Созывает ополчение: крестьяне +3200, горожане +250, дворяне +20.",
+        "money_cost": 85,
+        "mana_cost": 0,
+        "effect": {
+          "manpower": {
+            "peasants": 3200,
+            "burghers": 250,
+            "nobles": 20
+          }
+        },
+        "message": "Ополчение созвано: крестьяне +3200, горожане +250, дворяне +20.",
+        "icon": "skoll/musket"
+      },
+      {
+        "key": "war_loan",
+        "title": "Военный заём",
+        "description": "Военные облигации пополняют казну на 150 золота.",
+        "money_cost": 0,
+        "mana_cost": 22,
+        "effect": {
+          "money": 150
+        },
+        "message": "Военный заём размещён: казна +150 золота.",
+        "icon": "delapouite/bank"
+      },
+      {
+        "key": "arcane_focus",
+        "title": "Магический источник",
+        "description": "Освящение алтаря даёт +18 маны.",
+        "money_cost": 70,
+        "mana_cost": 0,
+        "effect": {
+          "mana": 18
+        },
+        "message": "Магический источник открыт: мана +18.",
+        "icon": "lorc/magic-portal"
+      },
+      {
+        "key": "officer_corps",
+        "title": "Офицерский корпус",
+        "description": "Жалование и мундиры для офицеров: дворяне +60, горожане +100.",
+        "money_cost": 80,
+        "mana_cost": 15,
+        "effect": {
+          "manpower": {
+            "nobles": 60,
+            "burghers": 100
+          }
+        },
+        "message": "Офицерский корпус усилен: дворяне +60, горожане +100.",
+        "icon": "skoll/stahlhelm"
+      },
+      {
+        "key": "field_medics",
+        "title": "Лазареты фронта",
+        "description": "Санитарные отряды и лекарства: крестьяне +900, горожане +300.",
+        "money_cost": 65,
+        "mana_cost": 0,
+        "effect": {
+          "manpower": {
+            "peasants": 900,
+            "burghers": 300
+          }
+        },
+        "message": "Лазареты развёрнуты: крестьяне +900, горожане +300.",
+        "icon": "lorc/hospital-cross"
+      },
+      {
+        "key": "supply_train",
+        "title": "Обоз с провиантом",
+        "description": "Интендантство снаряжает обоз: крестьяне +2500, казна +80.",
+        "money_cost": 95,
+        "mana_cost": 0,
+        "effect": {
+          "manpower": {
+            "peasants": 2500
+          },
+          "money": 80
+        },
+        "message": "Обоз с провиантом прибыл: крестьяне +2500, казна +80.",
+        "icon": "delapouite/granary"
+      },
+      {
+        "key": "battle_order",
+        "title": "Боевой приказ",
+        "description": "Приказ по гарнизонам поднимает тыл: горожане +1200, дворяне +50.",
+        "money_cost": 70,
+        "mana_cost": 0,
+        "effect": {
+          "manpower": {
+            "burghers": 1200,
+            "nobles": 50
+          }
+        },
+        "message": "Боевой приказ оглашён: горожане +1200, дворяне +50.",
+        "icon": "skoll/siren"
+      },
+      {
+        "key": "bread_ration",
+        "title": "Хлебный паёк",
+        "description": "Раздача провианта тылу: крестьяне +1800, горожане +400.",
+        "money_cost": 75,
+        "mana_cost": 0,
+        "effect": {
+          "manpower": {
+            "peasants": 1800,
+            "burghers": 400
+          }
+        },
+        "message": "Хлебный паёк роздан: крестьяне +1800, горожане +400.",
+        "icon": "delapouite/barn"
+      },
+      {
+        "key": "oath_of_allegiance",
+        "title": "Клятва верности",
+        "description": "Присяга знати и духовенства: дворяне +120, духовенство +300.",
+        "money_cost": 85,
+        "mana_cost": 0,
+        "effect": {
+          "manpower": {
+            "nobles": 120,
+            "clergy": 300
+          }
+        },
+        "message": "Клятва верности принесена: дворяне +120, духовенство +300.",
+        "icon": "delapouite/jerusalem-cross"
+      },
+      {
+        "key": "ash_storm",
+        "title": "Огненный шторм",
+        "description": "Артиллерия и штурмовики опустошают чужую провинцию: население −3000, трофей +60.",
+        "money_cost": 90,
+        "mana_cost": 0,
+        "effect": {
+          "population_loss": 3000,
+          "money": 60
+        },
+        "message": "Огненный шторм обрушился на {where}: население −3000, трофей +60.",
+        "icon": "skoll/carpet-bombing"
+      },
+      {
+        "key": "sabotage",
+        "title": "Диверсия",
+        "description": "Агенты в тылу врага: население чужой провинции −1800, трофей +110.",
+        "money_cost": 140,
+        "mana_cost": 0,
+        "effect": {
+          "population_loss": 1800,
+          "money": 110
+        },
+        "message": "Диверсия в {where}: население −1800, трофей +110.",
+        "icon": "delapouite/spy"
+      },
+      {
+        "key": "plague",
+        "title": "Моровая язва",
+        "description": "Тайные эмиссары разносят мор по чужой провинции: население −5000.",
+        "money_cost": 160,
+        "mana_cost": 0,
+        "effect": {
+          "population_loss": 5000
+        },
+        "message": "Моровая язва опустошает {where}: население −5000.",
+        "icon": "delapouite/graveyard"
+      },
+      {
+        "key": "peasant_levy",
+        "title": "Крестьянский призыв",
+        "description": "Сельские старосты сдают рекрутов: крестьяне +4200, горожане +120.",
+        "money_cost": 80,
+        "mana_cost": 0,
+        "effect": {
+          "manpower": {
+            "peasants": 4200,
+            "burghers": 120
+          }
+        },
+        "message": "Крестьянский призыв прошёл: крестьяне +4200, горожане +120.",
+        "icon": "caro-asercion/treehouse"
+      },
+      {
+        "key": "burgher_militia",
+        "title": "Городская милиция",
+        "description": "Городовые дружины встают под ружьё: горожане +1500, крестьяне +900.",
+        "money_cost": 90,
+        "mana_cost": 0,
+        "effect": {
+          "manpower": {
+            "burghers": 1500,
+            "peasants": 900
+          }
+        },
+        "message": "Городская милиция сформирована: горожане +1500, крестьяне +900.",
+        "icon": "skoll/revolver"
+      },
+      {
+        "key": "noble_muster",
+        "title": "Дворянский смотр",
+        "description": "Помещики выставляют всадников: дворяне +90, горожане +180.",
+        "money_cost": 95,
+        "mana_cost": 0,
+        "effect": {
+          "manpower": {
+            "nobles": 90,
+            "burghers": 180
+          }
+        },
+        "message": "Дворянский смотр завершён: дворяне +90, горожане +180.",
+        "icon": "skoll/pickelhaube"
+      },
+      {
+        "key": "clergy_synod",
+        "title": "Церковный собор",
+        "description": "Собор благословляет набор: духовенство +420, дворяне +40.",
+        "money_cost": 90,
+        "mana_cost": 0,
+        "effect": {
+          "manpower": {
+            "clergy": 420,
+            "nobles": 40
+          }
+        },
+        "message": "Церковный собор поддержал армию: духовенство +420, дворяне +40.",
+        "icon": "delapouite/church"
+      },
+      {
+        "key": "reserve_regiment",
+        "title": "Запасной полк",
+        "description": "Резервные батальоны пополняют войско: крестьяне +3500, горожане +600, дворяне +40.",
+        "money_cost": 120,
+        "mana_cost": 0,
+        "effect": {
+          "manpower": {
+            "peasants": 3500,
+            "burghers": 600,
+            "nobles": 40
+          }
+        },
+        "message": "Запасной полк развёрнут: крестьяне +3500, горожане +600, дворяне +40.",
+        "icon": "skoll/thompson-m1928"
+      },
+      {
+        "key": "orphan_shelters",
+        "title": "Сиротские приюты",
+        "description": "Приюты и школы дают людей и грамотных служек: крестьяне +1500, горожане +400, духовенство +120.",
+        "money_cost": 85,
+        "mana_cost": 0,
+        "effect": {
+          "manpower": {
+            "peasants": 1500,
+            "burghers": 400,
+            "clergy": 120
+          }
+        },
+        "message": "Сиротские приюты открыты: крестьяне +1500, горожане +400, духовенство +120.",
+        "icon": "delapouite/hobbit-dwelling"
+      },
+      {
+        "key": "veteran_pensions",
+        "title": "Пенсии ветеранам",
+        "description": "Отставники возвращаются в строй: крестьяне +1000, горожане +800, дворяне +60.",
+        "money_cost": 100,
+        "mana_cost": 0,
+        "effect": {
+          "manpower": {
+            "peasants": 1000,
+            "burghers": 800,
+            "nobles": 60
+          }
+        },
+        "message": "Пенсии ветеранам назначены: крестьяне +1000, горожане +800, дворяне +60.",
+        "icon": "delapouite/home-garage"
+      },
+      {
+        "key": "railway_workers",
+        "title": "Набор железнодорожников",
+        "description": "Ремонтные бригады и станционные служащие: крестьяне +2600, горожане +700.",
+        "money_cost": 105,
+        "mana_cost": 0,
+        "effect": {
+          "manpower": {
+            "peasants": 2600,
+            "burghers": 700
+          }
+        },
+        "message": "Железнодорожники набраны: крестьяне +2600, горожане +700.",
+        "icon": "caro-asercion/bucket-wheel-excavator"
+      },
+      {
+        "key": "mountain_guides",
+        "title": "Горные проводники",
+        "description": "Проводники и егеря для горных застав: крестьяне +1500, горожане +120, дворяне +30.",
+        "money_cost": 75,
+        "mana_cost": 0,
+        "effect": {
+          "manpower": {
+            "peasants": 1500,
+            "burghers": 120,
+            "nobles": 30
+          }
+        },
+        "message": "Горные проводники наняты: крестьяне +1500, горожане +120, дворяне +30.",
+        "icon": "delapouite/3d-stairs"
+      },
+      {
+        "key": "sailor_recruitment",
+        "title": "Морской набор",
+        "description": "Портовые команды и матросы флота: крестьяне +1200, горожане +800.",
+        "money_cost": 85,
+        "mana_cost": 0,
+        "effect": {
+          "manpower": {
+            "peasants": 1200,
+            "burghers": 800
+          }
+        },
+        "message": "Морской набор окончен: крестьяне +1200, горожане +800.",
+        "icon": "delapouite/boat-horizon"
+      },
+      {
+        "key": "monastery_lands",
+        "title": "Монастырские земли",
+        "description": "Монастыри отдают часть людей и доходов: крестьяне +1200, духовенство +360.",
+        "money_cost": 90,
+        "mana_cost": 0,
+        "effect": {
+          "manpower": {
+            "peasants": 1200,
+            "clergy": 360
+          }
+        },
+        "message": "Монастырские земли переданы армии: крестьяне +1200, духовенство +360.",
+        "icon": "delapouite/window-bars"
+      },
+      {
+        "key": "urban_volunteers",
+        "title": "Добровольцы городов",
+        "description": "Патиотические дружины кварталов: горожане +1600, дворяне +50.",
+        "money_cost": 88,
+        "mana_cost": 0,
+        "effect": {
+          "manpower": {
+            "burghers": 1600,
+            "nobles": 50
+          }
+        },
+        "message": "Городские добровольцы записаны: горожане +1600, дворяне +50.",
+        "icon": "skoll/luger"
+      },
+      {
+        "key": "frontline_reinforcements",
+        "title": "Пополнение фронта",
+        "description": "Маршевые роты из тыла: крестьяне +5000, горожане +400, дворяне +60.",
+        "money_cost": 140,
+        "mana_cost": 0,
+        "effect": {
+          "manpower": {
+            "peasants": 5000,
+            "burghers": 400,
+            "nobles": 60
+          }
+        },
+        "message": "Пополнение прибыло на фронт: крестьяне +5000, горожане +400, дворяне +60.",
+        "icon": "delapouite/reload-gun-barrel"
+      },
+      {
+        "key": "hospital_orderlies",
+        "title": "Санитары лазаретов",
+        "description": "Обученные санитары и сёстры милосердия: крестьяне +900, горожане +500, духовенство +180.",
+        "money_cost": 82,
+        "mana_cost": 0,
+        "effect": {
+          "manpower": {
+            "peasants": 900,
+            "burghers": 500,
+            "clergy": 180
+          }
+        },
+        "message": "Санитары лазаретов готовы: крестьяне +900, горожане +500, духовенство +180.",
+        "icon": "delapouite/hospital"
+      },
+      {
+        "key": "cavalry_remounts",
+        "title": "Ремонт кавалерии",
+        "description": "Лошади и обозные команды для эскадронов: дворяне +70, горожане +260, крестьяне +1200.",
+        "money_cost": 112,
+        "mana_cost": 0,
+        "effect": {
+          "manpower": {
+            "nobles": 70,
+            "burghers": 260,
+            "peasants": 1200
+          }
+        },
+        "message": "Кавалерия получила ремонт: дворяне +70, горожане +260, крестьяне +1200.",
+        "icon": "delapouite/stable"
+      },
+      {
+        "key": "imperial_guard_drill",
+        "title": "Смотр гвардии",
+        "description": "Учения гвардейских частей: дворяне +80, горожане +300, духовенство +100.",
+        "money_cost": 110,
+        "mana_cost": 0,
+        "effect": {
+          "manpower": {
+            "nobles": 80,
+            "burghers": 300,
+            "clergy": 100
+          }
+        },
+        "message": "Гвардия прошла смотр: дворяне +80, горожане +300, духовенство +100.",
+        "icon": "sbed/arena"
+      },
+      {
+        "key": "gold_coinage",
+        "title": "Новая чеканка",
+        "description": "Перечеканка монеты пополняет казну: +170 золота за счёт маны.",
+        "money_cost": 0,
+        "mana_cost": 24,
+        "effect": {
+          "money": 170
+        },
+        "message": "Новая чеканка запущена: казна +170 золота.",
+        "icon": "caro-asercion/gyroscope"
+      },
+      {
+        "key": "foreign_credit",
+        "title": "Иностранный кредит",
+        "description": "Заём у заморских банков: +230 золота за счёт маны.",
+        "money_cost": 0,
+        "mana_cost": 32,
+        "effect": {
+          "money": 230
+        },
+        "message": "Иностранный кредит получен: казна +230 золота.",
+        "icon": "delapouite/louvre-pyramid"
+      },
+      {
+        "key": "church_treasury",
+        "title": "Церковная казна",
+        "description": "Собор открывает сундуки: духовенство +260, казна +65 при цене 125 золота.",
+        "money_cost": 125,
+        "mana_cost": 0,
+        "effect": {
+          "money": 65,
+          "manpower": {
+            "clergy": 260
+          }
+        },
+        "message": "Церковная казна открыта: духовенство +260, казна +65 золота.",
+        "icon": "delapouite/great-pyramid"
+      },
+      {
+        "key": "land_sale",
+        "title": "Распродажа казённых земель",
+        "description": "Продажа угодий пополняет казну: +130 золота, население чужой провинции −600.",
+        "money_cost": 0,
+        "mana_cost": 18,
+        "effect": {
+          "money": 130,
+          "population_loss": 600
+        },
+        "message": "Казённые земли проданы: казна +130 золота, население {where} −600.",
+        "icon": "delapouite/sand-castle"
+      },
+      {
+        "key": "arcane_tithes",
+        "title": "Магическая десятина",
+        "description": "Магистры делятся силой: мана +24 за золото.",
+        "money_cost": 90,
+        "mana_cost": 0,
+        "effect": {
+          "mana": 24
+        },
+        "message": "Магическая десятина собрана: мана +24.",
+        "icon": "delapouite/evil-tower"
+      },
+      {
+        "key": "mana_springs",
+        "title": "Освящение источников",
+        "description": "Освящённые ключи дают ману: +20 маны.",
+        "money_cost": 75,
+        "mana_cost": 0,
+        "effect": {
+          "mana": 20
+        },
+        "message": "Источники освящены: мана +20.",
+        "icon": "delapouite/water-fountain"
+      },
+      {
+        "key": "relic_purchase",
+        "title": "Покупка реликвий",
+        "description": "Реликвии для алтарей и духовенства: мана +18, духовенство +80.",
+        "money_cost": 85,
+        "mana_cost": 0,
+        "effect": {
+          "mana": 18,
+          "manpower": {
+            "clergy": 80
+          }
+        },
+        "message": "Реликвии приобретены: мана +18, духовенство +80.",
+        "icon": "delapouite/castle-ruins"
+      },
+      {
+        "key": "alchemy_contract",
+        "title": "Контракт алхимиков",
+        "description": "Алхимические мастерские поставляют эссенции: мана +14.",
+        "money_cost": 60,
+        "mana_cost": 0,
+        "effect": {
+          "mana": 14
+        },
+        "message": "Контракт алхимиков подписан: мана +14.",
+        "icon": "lorc/stone-crafting"
+      },
+      {
+        "key": "secret_archive",
+        "title": "Тайный архив",
+        "description": "Доступ к закрытым фондам: мана +10, дворяне +30.",
+        "money_cost": 60,
+        "mana_cost": 0,
+        "effect": {
+          "mana": 10,
+          "manpower": {
+            "nobles": 30
+          }
+        },
+        "message": "Тайный архив открыт: мана +10, дворяне +30.",
+        "icon": "delapouite/airtight-hatch"
+      },
+      {
+        "key": "salvage_artillery",
+        "title": "Сбор трофейных орудий",
+        "description": "Переплавка трофеев пополняет казну: +95 золота за ману.",
+        "money_cost": 0,
+        "mana_cost": 16,
+        "effect": {
+          "money": 95
+        },
+        "message": "Трофейные орудия переплавлены: казна +95 золота.",
+        "icon": "quoting/artillery-shell"
+      },
+      {
+        "key": "night_raid",
+        "title": "Ночной налёт",
+        "description": "Диверсанты громят чужой тыл: население −2000, трофей +75.",
+        "money_cost": 105,
+        "mana_cost": 0,
+        "effect": {
+          "population_loss": 2000,
+          "money": 75
+        },
+        "message": "Ночной налёт на {where}: население −2000, трофей +75.",
+        "icon": "delapouite/flashlight"
+      },
+      {
+        "key": "well_poisoning",
+        "title": "Отравление колодцев",
+        "description": "Тайные агенты портят воду в чужой провинции: население −2800.",
+        "money_cost": 120,
+        "mana_cost": 0,
+        "effect": {
+          "population_loss": 2800
+        },
+        "message": "Колодцы в {where} отравлены: население −2800.",
+        "icon": "sbed/snorkel"
+      },
+      {
+        "key": "famine_blockade",
+        "title": "Голодная блокада",
+        "description": "Блокада перекрывает подвоз: население −3200, трофей +80.",
+        "money_cost": 135,
+        "mana_cost": 0,
+        "effect": {
+          "population_loss": 3200,
+          "money": 80
+        },
+        "message": "Голодная блокада {where}: население −3200, трофей +80.",
+        "icon": "delapouite/broken-wall"
+      },
+      {
+        "key": "uprising_sponsor",
+        "title": "Подстрекательство к бунту",
+        "description": "Эмиссары сеют смуту в чужой провинции: население −2000, трофей +65.",
+        "money_cost": 110,
+        "mana_cost": 0,
+        "effect": {
+          "population_loss": 2000,
+          "money": 65
+        },
+        "message": "Бунт в {where}: население −2000, трофей +65.",
+        "icon": "delapouite/chalk-outline-murder"
+      }
+    ]
+  },
+  "category_icons": {
+    "Казна": "delapouite/stockpiles",
+    "Провинции": "delapouite/village",
+    "Армия": "cathelineau/great-war-tank",
+    "Магия": "sbed/tesla",
+    "Указы": "lorc/tattered-banner",
+    "Ведомства": "lorc/capitol"
+  },
+  "unknown": "Неизвестное решение.",
+  "funding": {
+    "money_cost": 12,
+    "mana_cost": 0,
+    "increase_title": "Увеличить финансирование: {name}",
+    "decrease_title": "Уменьшить финансирование: {name}",
+    "increase_detail": "Уровень {level} → {next} из {max_level}. Содержание: {upkeep} → {next_upkeep} золота каждый ход. Эффект: {effects}.",
+    "decrease_detail": "Уровень {level} → {next} из {max_level}. Содержание: {upkeep} → {next_upkeep} золота каждый ход. Эффект: {effects}.",
+    "changed": "Финансирование ведомства «{name}»: уровень {level} из {max_level}, содержание {upkeep} золота каждый ход.",
+    "max_reason": "Достигнут максимальный уровень финансирования.",
+    "min_reason": "Финансирование уже минимальное.",
+    "unavailable": "Это ведомство нельзя финансировать."
+  }
+}

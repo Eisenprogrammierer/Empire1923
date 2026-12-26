@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Component Diagrams | Component diagrams</title>
+<style>
+:root{--cb-bg:#020617;--cb-stage:#030a1c;--cb-panel:#0b1224;--cb-panel2:#111c33;--cb-ink:#f8fafc;--cb-muted:#94a3b8;--cb-faint:#475569;--cb-border:#1e293b;--cb-accent:#22d3ee;--cb-accent2:#f472b6;--cb-chip:#111c33;--cb-glow:rgba(34,211,238,.16)}
+html[data-theme="light"]{--cb-bg:#f8fafc;--cb-stage:#eef2f7;--cb-panel:#ffffff;--cb-panel2:#f1f5f9;--cb-ink:#0f172a;--cb-muted:#475569;--cb-faint:#94a3b8;--cb-border:#e2e8f0;--cb-accent:#0891b2;--cb-accent2:#db2777;--cb-chip:#f1f5f9;--cb-glow:rgba(8,145,178,.10)}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1240px;padding:20px;background:var(--cb-bg);color:var(--cb-ink);font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.6}
+a{color:var(--cb-accent)}
+.topbar{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.brand{font-weight:700;background:linear-gradient(90deg,var(--cb-ink),var(--cb-accent) 70%,var(--cb-accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.spacer{flex:1}
+.home,.topbar button{font:inherit;font-size:12px;text-decoration:none;border:1px solid var(--cb-border);border-radius:9px;padding:6px 10px;color:var(--cb-ink);background:var(--cb-panel);cursor:pointer}
+.home:hover,.topbar button:hover{border-color:var(--cb-accent)}
+h1{margin:.4em 0 .2em;font-size:22px}
+h2{font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--cb-muted);margin:26px 0 8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.chips span{background:var(--cb-chip);border:1px solid var(--cb-border);border-radius:999px;padding:2px 10px;font-size:12px;color:var(--cb-muted)}
+.chips span b{color:var(--cb-accent)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:10px 0 2px;font-size:12px;color:var(--cb-muted)}
+.legend-title{letter-spacing:.12em;text-transform:uppercase;font-size:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;box-shadow:0 0 8px currentColor}
+.diagram-controls{margin:10px 0;text-align:center}
+.diagram-controls button{font:inherit;margin:0 5px;padding:8px 16px;background:var(--cb-panel);color:var(--cb-ink);border:1px solid var(--cb-border);border-radius:9px;cursor:pointer}
+.diagram-controls button:hover{border-color:var(--cb-accent)}
+.cb-wrap{border:1px solid var(--cb-border);border-radius:12px;background:radial-gradient(900px 400px at 20% 0%,var(--cb-glow),transparent 70%),var(--cb-stage);overflow:hidden}
+svg.cb-diagram{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
+.cb-node rect{fill:var(--cb-panel2)}
+.cb-node:hover rect{stroke:var(--cb-accent)!important;stroke-width:3}
+.cb-node.hub rect{filter:drop-shadow(0 0 10px var(--cb-glow))}
+.cb-node a{text-decoration:none}
+.cb-node-label{fill:var(--cb-ink);font-size:13px;font-weight:700}
+.cb-node-sub{fill:var(--cb-muted);font-size:10px}
+.cb-node-layer{fill:var(--cb-muted);font-size:10px}
+.cb-node-sym{fill:var(--cb-accent);font-size:10.5px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.cb-node-hub{fill:var(--cb-accent2);font-size:9px;font-weight:700;text-anchor:end;letter-spacing:.1em}
+.cb-edge{fill:none;stroke:#38bdf8;stroke-opacity:.75}
+.cb-arrow{fill:#38bdf8;fill-opacity:.9}
+.cb-edge-label{fill:var(--cb-ink);font-size:10.5px;text-anchor:middle;paint-order:stroke;stroke:var(--cb-stage);stroke-width:4px}
+.cb-edge-sub{fill:var(--cb-muted);font-size:9px;text-anchor:middle;paint-order:stroke;stroke:var(--cb-stage);stroke-width:4px}
+.component{border:1px solid var(--cb-border);border-left:3px solid var(--cb-accent);background:var(--cb-panel);padding:15px;border-radius:10px;margin-bottom:20px}
+.component h3{color:var(--cb-ink);margin-top:0}
+.component h4{color:var(--cb-muted);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.rellist{list-style:none;padding-left:0}
+.rellist li{background:var(--cb-panel);border:1px solid var(--cb-border);border-radius:8px;padding:8px 12px;margin:6px 0;font-size:12px}
+.rellist b{color:var(--cb-accent)}
+.references{list-style:none;padding-left:0;margin:10px 0}
+.references li{margin:4px 0}
+code{background:var(--cb-chip);border:1px solid var(--cb-border);padding:1px 6px;border-radius:6px;font-size:12px}
+.muted{color:var(--cb-muted)}
+footer{color:var(--cb-muted);font-size:12px;margin:24px 0}
+#cb-tip{position:fixed;z-index:50;pointer-events:none;display:none;max-width:340px;background:var(--cb-panel);color:var(--cb-ink);border:1px solid var(--cb-border);border-radius:10px;padding:8px 10px;font-size:12px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><span class="brand">Component diagrams</span>
+<a class="home" href="index.html">← Maps gallery</a>
+<span class="spacer"></span>
+<button type="button" id="cb-theme" title="Toggle light and dark theme">Theme</button></div>
+<main>
+<h1>Component Diagrams</h1>
+<div class="chips"><span>8 components</span><span>40 relations</span><span>156 files</span></div>
+<div class="legend"><span class="legend-title">Layer</span><span><i style="background:#22d3ee"></i>presentation</span><span><i style="background:#fb923c"></i>testing</span><span><i style="background:#94a3b8"></i>utility</span></div>
+<div class="diagram-controls"><button type="button" id="cb-reset" title="Reset pan and zoom">Reset Layout</button><button type="button" id="cb-fit" title="Fit the diagram to the view">Fit to View</button><button type="button" id="cb-png" title="Export the diagram as PNG">Export PNG</button></div>
+<div class="cb-wrap"><svg id="cb-diagram" class="cb-diagram" viewBox="0 0 21950 1204" role="img" aria-label="Component diagram"><defs><marker id="cb-diagram-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="cb-arrow"/></marker></defs><path d="M21910.0 107.0 C21960.0 107.0 21590.0 305.0 21640.0 305.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:5.0"/><text x="21775.0" y="198.0" class="cb-edge-label">calls into</text><text x="21775.0" y="212.0" class="cb-edge-sub">21 calls · 11 imports</text><path d="M21910.0 107.0 C21960.0 107.0 21590.0 503.0 21640.0 503.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:4.8"/><text x="21775.0" y="297.0" class="cb-edge-label">depends on</text><text x="21775.0" y="311.0" class="cb-edge-sub">3 calls · 6 imports</text><path d="M21910.0 107.0 C21960.0 107.0 21590.0 701.0 21640.0 701.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:5.0"/><text x="21775.0" y="396.0" class="cb-edge-label">calls into</text><text x="21775.0" y="410.0" class="cb-edge-sub">220 calls · 31 imports</text><path d="M21910.0 107.0 C21960.0 107.0 21110.0 503.0 21160.0 503.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:3.8"/><text x="21535.0" y="297.0" class="cb-edge-label">calls into</text><text x="21535.0" y="311.0" class="cb-edge-sub">4 calls · 0 imports</text><path d="M21910.0 107.0 C21960.0 107.0 21110.0 701.0 21160.0 701.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:5.0"/><text x="21535.0" y="396.0" class="cb-edge-label">depends on</text><text x="21535.0" y="410.0" class="cb-edge-sub">0 calls · 10 imports</text><path d="M21910.0 107.0 C21960.0 107.0 21590.0 1097.0 21640.0 1097.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:5.0"/><text x="21775.0" y="594.0" class="cb-edge-label">calls into</text><text x="21775.0" y="608.0" class="cb-edge-sub">11 calls · 0 imports</text><path d="M21910.0 305.0 C21960.0 305.0 21590.0 107.0 21640.0 107.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:5.0"/><text x="21775.0" y="198.0" class="cb-edge-label">calls into</text><text x="21775.0" y="212.0" class="cb-edge-sub">215 calls · 19 imports</text><path d="M21910.0 305.0 C21960.0 305.0 21590.0 503.0 21640.0 503.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:3.5"/><text x="21775.0" y="396.0" class="cb-edge-label">depends on</text><text x="21775.0" y="410.0" class="cb-edge-sub">1 calls · 2 imports</text><path d="M21910.0 305.0 C21960.0 305.0 21590.0 701.0 21640.0 701.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:5.0"/><text x="21775.0" y="495.0" class="cb-edge-label">calls into</text><text x="21775.0" y="509.0" class="cb-edge-sub">71 calls · 13 imports</text><path d="M21910.0 305.0 C21960.0 305.0 21590.0 899.0 21640.0 899.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:5.0"/><text x="21775.0" y="594.0" class="cb-edge-label">calls into</text><text x="21775.0" y="608.0" class="cb-edge-sub">19 calls · 3 imports</text><path d="M21910.0 305.0 C21960.0 305.0 21110.0 503.0 21160.0 503.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:5.0"/><text x="21535.0" y="396.0" class="cb-edge-label">calls into</text><text x="21535.0" y="410.0" class="cb-edge-sub">8 calls · 3 imports</text><path d="M21910.0 305.0 C21960.0 305.0 21110.0 701.0 21160.0 701.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:3.8"/><text x="21535.0" y="495.0" class="cb-edge-label">depends on</text><text x="21535.0" y="509.0" class="cb-edge-sub">1 calls · 3 imports</text><path d="M21910.0 305.0 C21960.0 305.0 21590.0 1097.0 21640.0 1097.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:5.0"/><text x="21775.0" y="693.0" class="cb-edge-label">calls into</text><text x="21775.0" y="707.0" class="cb-edge-sub">125 calls · 0 imports</text><path d="M21910.0 503.0 C21960.0 503.0 21590.0 107.0 21640.0 107.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:5.0"/><text x="21775.0" y="297.0" class="cb-edge-label">calls into</text><text x="21775.0" y="311.0" class="cb-edge-sub">596 calls · 7 imports</text><path d="M21910.0 503.0 C21960.0 503.0 21590.0 305.0 21640.0 305.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:5.0"/><text x="21775.0" y="396.0" class="cb-edge-label">calls into</text><text x="21775.0" y="410.0" class="cb-edge-sub">196 calls · 7 imports</text><path d="M21910.0 503.0 C21960.0 503.0 21590.0 701.0 21640.0 701.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:5.0"/><text x="21775.0" y="594.0" class="cb-edge-label">calls into</text><text x="21775.0" y="608.0" class="cb-edge-sub">135 calls · 3 imports</text><path d="M21910.0 503.0 C21960.0 503.0 21590.0 899.0 21640.0 899.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:2.5"/><text x="21775.0" y="693.0" class="cb-edge-label">calls into</text><text x="21775.0" y="707.0" class="cb-edge-sub">1 calls · 0 imports</text><path d="M21910.0 503.0 C21960.0 503.0 21110.0 503.0 21160.0 503.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:5.0"/><text x="21535.0" y="495.0" class="cb-edge-label">calls into</text><text x="21535.0" y="509.0" class="cb-edge-sub">65 calls · 0 imports</text><path d="M21910.0 503.0 C21960.0 503.0 21110.0 701.0 21160.0 701.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:5.0"/><text x="21535.0" y="594.0" class="cb-edge-label">calls into</text><text x="21535.0" y="608.0" class="cb-edge-sub">10 calls · 0 imports</text><path d="M21910.0 503.0 C21960.0 503.0 21590.0 1097.0 21640.0 1097.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:5.0"/><text x="21775.0" y="792.0" class="cb-edge-label">calls into</text><text x="21775.0" y="806.0" class="cb-edge-sub">70 calls · 0 imports</text><path d="M21910.0 701.0 C21960.0 701.0 21590.0 107.0 21640.0 107.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:5.0"/><text x="21775.0" y="396.0" class="cb-edge-label">calls into</text><text x="21775.0" y="410.0" class="cb-edge-sub">747 calls · 19 imports</text><path d="M21910.0 701.0 C21960.0 701.0 21590.0 305.0 21640.0 305.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:5.0"/><text x="21775.0" y="495.0" class="cb-edge-label">calls into</text><text x="21775.0" y="509.0" class="cb-edge-sub">140 calls · 13 imports</text><path d="M21910.0 701.0 C21960.0 701.0 21590.0 503.0 21640.0 503.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:5.0"/><text x="21775.0" y="594.0" class="cb-edge-label">calls into</text><text x="21775.0" y="608.0" class="cb-edge-sub">23 calls · 5 imports</text><path d="M21910.0 701.0 C21960.0 701.0 21110.0 503.0 21160.0 503.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:5.0"/><text x="21535.0" y="594.0" class="cb-edge-label">calls into</text><text x="21535.0" y="608.0" class="cb-edge-sub">30 calls · 0 imports</text><path d="M21910.0 701.0 C21960.0 701.0 21110.0 701.0 21160.0 701.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:2.5"/><text x="21535.0" y="693.0" class="cb-edge-label">depends on</text><text x="21535.0" y="707.0" class="cb-edge-sub">0 calls · 1 imports</text><path d="M21910.0 701.0 C21960.0 701.0 21590.0 1097.0 21640.0 1097.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:5.0"/><text x="21775.0" y="891.0" class="cb-edge-label">calls into</text><text x="21775.0" y="905.0" class="cb-edge-sub">10 calls · 0 imports</text><path d="M21910.0 899.0 C21960.0 899.0 21590.0 107.0 21640.0 107.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:5.0"/><text x="21775.0" y="495.0" class="cb-edge-label">calls into</text><text x="21775.0" y="509.0" class="cb-edge-sub">75 calls · 10 imports</text><path d="M21910.0 899.0 C21960.0 899.0 21590.0 305.0 21640.0 305.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:5.0"/><text x="21775.0" y="594.0" class="cb-edge-label">calls into</text><text x="21775.0" y="608.0" class="cb-edge-sub">50 calls · 13 imports</text><path d="M21910.0 899.0 C21960.0 899.0 21590.0 503.0 21640.0 503.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:3.5"/><text x="21775.0" y="693.0" class="cb-edge-label">depends on</text><text x="21775.0" y="707.0" class="cb-edge-sub">0 calls · 3 imports</text><path d="M21910.0 899.0 C21960.0 899.0 21590.0 701.0 21640.0 701.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:4.8"/><text x="21775.0" y="792.0" class="cb-edge-label">calls into</text><text x="21775.0" y="806.0" class="cb-edge-sub">5 calls · 4 imports</text><path d="M21910.0 899.0 C21960.0 899.0 21110.0 503.0 21160.0 503.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:4.7"/><text x="21535.0" y="693.0" class="cb-edge-label">calls into</text><text x="21535.0" y="707.0" class="cb-edge-sub">8 calls · 0 imports</text><path d="M21910.0 899.0 C21960.0 899.0 21590.0 1097.0 21640.0 1097.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:5.0"/><text x="21775.0" y="990.0" class="cb-edge-label">calls into</text><text x="21775.0" y="1004.0" class="cb-edge-sub">10 calls · 0 imports</text><path d="M21430.0 503.0 C21535.0 503.0 21535.0 107.0 21640.0 107.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:5.0"/><text x="21535.0" y="297.0" class="cb-edge-label">calls into</text><text x="21535.0" y="311.0" class="cb-edge-sub">15 calls · 0 imports</text><path d="M21430.0 503.0 C21535.0 503.0 21535.0 305.0 21640.0 305.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:5.0"/><text x="21535.0" y="396.0" class="cb-edge-label">calls into</text><text x="21535.0" y="410.0" class="cb-edge-sub">120 calls · 1 imports</text><path d="M21430.0 503.0 C21535.0 503.0 21535.0 503.0 21640.0 503.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:4.1"/><text x="21535.0" y="495.0" class="cb-edge-label">depends on</text><text x="21535.0" y="509.0" class="cb-edge-sub">0 calls · 5 imports</text><path d="M21430.0 503.0 C21535.0 503.0 21535.0 899.0 21640.0 899.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:3.5"/><text x="21535.0" y="693.0" class="cb-edge-label">calls into</text><text x="21535.0" y="707.0" class="cb-edge-sub">2 calls · 1 imports</text><path d="M21430.0 503.0 C21535.0 503.0 21535.0 1097.0 21640.0 1097.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:4.5"/><text x="21535.0" y="792.0" class="cb-edge-label">calls into</text><text x="21535.0" y="806.0" class="cb-edge-sub">7 calls · 0 imports</text><path d="M21430.0 701.0 C21535.0 701.0 21535.0 107.0 21640.0 107.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:5.0"/><text x="21535.0" y="396.0" class="cb-edge-label">calls into</text><text x="21535.0" y="410.0" class="cb-edge-sub">45 calls · 6 imports</text><path d="M21430.0 701.0 C21535.0 701.0 21535.0 305.0 21640.0 305.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:5.0"/><text x="21535.0" y="495.0" class="cb-edge-label">calls into</text><text x="21535.0" y="509.0" class="cb-edge-sub">98 calls · 5 imports</text><path d="M21430.0 701.0 C21535.0 701.0 21535.0 701.0 21640.0 701.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:5.0"/><text x="21535.0" y="693.0" class="cb-edge-label">calls into</text><text x="21535.0" y="707.0" class="cb-edge-sub">17 calls · 4 imports</text><g class="cb-node linked hub" data-desc="game/campaign/state groups 40 files (py) around number, integer, boolean, text, mapping. Примитивный UtilityAI для соседних держав.  Каждая неигровая держава в конце хода..."><a href="#comp-1"><rect x="21640.0" y="40.0" width="270" height="134" rx="10" stroke="#94a3b8" stroke-width="3"/><text x="21654.0" y="64.0" class="cb-node-label">game/campaign/state</text><text x="21654.0" y="80.0" class="cb-node-sub">40 files · 787 symbols</text><circle cx="21660.0" cy="92.0" r="4" fill="#94a3b8"/><text x="21670.0" y="96.0" class="cb-node-layer">utility</text><text x="21654.0" y="112.0" class="cb-node-sym">number</text><text x="21654.0" y="126.0" class="cb-node-sym">integer</text><text x="21654.0" y="140.0" class="cb-node-sym">boolean</text><text x="21654.0" y="154.0" class="cb-node-sub">+711 more</text><text x="21896.0" y="60.0" class="cb-node-hub">HUB</text></a></g><g class="cb-node linked" data-desc="game/screens/politics groups 28 files (py) around Ruler, display, AiProfile, Nation, is_player. Дипломатия: подарки, торговые пакты, перемирия и требование дани.  Действия влияют на..."><a href="#comp-2"><rect x="21640.0" y="238.0" width="270" height="134" rx="10" stroke="#22d3ee" stroke-width="3"/><text x="21654.0" y="262.0" class="cb-node-label">game/screens/politics</text><text x="21654.0" y="278.0" class="cb-node-sub">28 files · 495 symbols</text><circle cx="21660.0" cy="290.0" r="4" fill="#22d3ee"/><text x="21670.0" y="294.0" class="cb-node-layer">presentation</text><text x="21654.0" y="310.0" class="cb-node-sym">Ruler</text><text x="21654.0" y="324.0" class="cb-node-sym">display</text><text x="21654.0" y="338.0" class="cb-node-sym">AiProfile</text><text x="21654.0" y="352.0" class="cb-node-sub">+346 more</text></a></g><g class="cb-node linked" data-desc="game/screens/politics/laws groups 22 files (py) around _AliasLoader, __init__, create_module, exec_module, _AliasFinder. Пакет игры: состояние, интерфейс, экраны.  Реализация разложена по подпакетам (core..."><a href="#comp-3"><rect x="21640.0" y="436.0" width="270" height="134" rx="10" stroke="#fb923c" stroke-width="3"/><text x="21654.0" y="460.0" class="cb-node-label">game/screens/politics/laws</text><text x="21654.0" y="476.0" class="cb-node-sub">22 files · 269 symbols</text><circle cx="21660.0" cy="488.0" r="4" fill="#fb923c"/><text x="21670.0" y="492.0" class="cb-node-layer">testing</text><text x="21654.0" y="508.0" class="cb-node-sym">_AliasLoader</text><text x="21654.0" y="522.0" class="cb-node-sym">__init__</text><text x="21654.0" y="536.0" class="cb-node-sym">create_module</text><text x="21654.0" y="550.0" class="cb-node-sub">+261 more</text></a></g><g class="cb-node linked" data-desc="game/screens/realm/projects groups 20 files (py) around config_dir, defaults_dir, read_json_object, load_packaged, load_shipped. Загрузка игровых данных из JSON с фоллбеком на встроенные значения.  Все игровые..."><a href="#comp-4"><rect x="21640.0" y="634.0" width="270" height="134" rx="10" stroke="#fb923c" stroke-width="3"/><text x="21654.0" y="658.0" class="cb-node-label">game/screens/realm/projects</text><text x="21654.0" y="674.0" class="cb-node-sub">20 files · 295 symbols</text><circle cx="21660.0" cy="686.0" r="4" fill="#fb923c"/><text x="21670.0" y="690.0" class="cb-node-layer">testing</text><text x="21654.0" y="706.0" class="cb-node-sym">config_dir</text><text x="21654.0" y="720.0" class="cb-node-sym">defaults_dir</text><text x="21654.0" y="734.0" class="cb-node-sym">read_json_object</text><text x="21654.0" y="748.0" class="cb-node-sub">+266 more</text></a></g><g class="cb-node linked" data-desc="game/screens/core/map_screen groups 15 files (py) around _point, _polygon, _sprites, _rivers, _parse_map. Диагностика геометрии карты для ручной правки конфигов.  Запуск из корня проекта..."><a href="#comp-5"><rect x="21640.0" y="832.0" width="270" height="134" rx="10" stroke="#94a3b8" stroke-width="3"/><text x="21654.0" y="856.0" class="cb-node-label">game/screens/core/map_screen</text><text x="21654.0" y="872.0" class="cb-node-sub">15 files · 159 symbols</text><circle cx="21660.0" cy="884.0" r="4" fill="#94a3b8"/><text x="21670.0" y="888.0" class="cb-node-layer">utility</text><text x="21654.0" y="904.0" class="cb-node-sym">_point</text><text x="21654.0" y="918.0" class="cb-node-sym">_polygon</text><text x="21654.0" y="932.0" class="cb-node-sym">_sprites</text><text x="21654.0" y="946.0" class="cb-node-sub">+144 more</text></a></g><g class="cb-node linked" data-desc="game/core groups 9 files (py) around data_dir, saves_dir, settings_path, write_json_atomic, __getattr__. SettingsStore: ``path=None`` означает стандартный ``settings_path()`` на момент вызова;"><a href="#comp-6"><rect x="21160.0" y="436.0" width="270" height="134" rx="10" stroke="#fb923c" stroke-width="3"/><text x="21174.0" y="460.0" class="cb-node-label">game/core</text><text x="21174.0" y="476.0" class="cb-node-sub">9 files · 83 symbols</text><circle cx="21180.0" cy="488.0" r="4" fill="#fb923c"/><text x="21190.0" y="492.0" class="cb-node-layer">testing</text><text x="21174.0" y="508.0" class="cb-node-sym">data_dir</text><text x="21174.0" y="522.0" class="cb-node-sym">saves_dir</text><text x="21174.0" y="536.0" class="cb-node-sym">settings_path</text><text x="21174.0" y="550.0" class="cb-node-sub">+79 more</text></a></g><g class="cb-node" data-desc="game/screens/command/military groups 8 files (py) around MilitaryScreenBase, __init__, _build_tabs, _set_button_label, _context. ruff: noqa: F401"><a href="#comp-7"><rect x="21160.0" y="634.0" width="270" height="134" rx="10" stroke="#22d3ee" stroke-width="2.5"/><text x="21174.0" y="658.0" class="cb-node-label">game/screens/command/milita…</text><text x="21174.0" y="674.0" class="cb-node-sub">8 files · 79 symbols</text><circle cx="21180.0" cy="686.0" r="4" fill="#22d3ee"/><text x="21190.0" y="690.0" class="cb-node-layer">presentation</text><text x="21174.0" y="706.0" class="cb-node-sym">MilitaryScreenBase</text><text x="21174.0" y="720.0" class="cb-node-sym">__init__</text><text x="21174.0" y="734.0" class="cb-node-sym">_build_tabs</text><text x="21174.0" y="748.0" class="cb-node-sub">+76 more</text></a></g><g class="cb-node" data-desc="game/presentation groups 2 files (py) around asset_path, clear_cache, raw, exists, coat_file. Таблицы ассетов: координаты спрайтов, пути гербов и значки.  Выделено из..."><a href="#comp-8"><rect x="21640.0" y="1030.0" width="270" height="134" rx="10" stroke="#22d3ee" stroke-width="2.5"/><text x="21654.0" y="1054.0" class="cb-node-label">game/presentation</text><text x="21654.0" y="1070.0" class="cb-node-sub">2 files · 42 symbols</text><circle cx="21660.0" cy="1082.0" r="4" fill="#22d3ee"/><text x="21670.0" y="1086.0" class="cb-node-layer">presentation</text><text x="21654.0" y="1102.0" class="cb-node-sym">asset_path</text><text x="21654.0" y="1116.0" class="cb-node-sym">clear_cache</text><text x="21654.0" y="1130.0" class="cb-node-sym">raw</text><text x="21654.0" y="1144.0" class="cb-node-sub">+39 more</text></a></g></svg></div>
+<h2>Details</h2>
+<p>Static architecture map of 156 files (py) in 8 components: game/campaign/state, game/screens/politics, game/screens/politics/laws, game/screens/realm/projects, game/screens/core/map_screen, game/core, game/screens/command/military, game/presentation. Structure is extracted statically without LLM calls; component prose may be enriched locally.</p>
+<h2>Relations</h2>
+<ul class="rellist">
+<li><b>game/campaign/state</b> calls into <b>game/screens/politics</b> — 11 imports, 21 calls across the boundary
+<br><code>game/agents/fsm.py::build_context@532 → game/world/nations.py::nation_name</code> · <code>game/agents/fsm.py::build_context@575 → game/world/nations.py::nation_name</code> · <code>game/agents/fsm.py::build_context@580 → game/world/nations.py::nation_name</code>
+</li>
+<li><b>game/campaign/state</b> depends on <b>game/screens/politics/laws</b> — 6 imports, 3 calls across the boundary
+<br><code>game/army/military/runtime.py::_formation_stat@174 → game/politics/laws/effects.py::unit_stat_multiplier</code> · <code>game/campaign/state/base.py::political_rule_effects@349 → game/politics/laws/effects.py::law_rule_totals</code> · <code>game/campaign/state/base.py::army_power@787 → game/politics/laws/effects.py::unit_stat_multiplier</code>
+</li>
+<li><b>game/campaign/state</b> calls into <b>game/screens/realm/projects</b> — 31 imports, 220 calls across the boundary
+<br><code>game/agents/ai.py@35 → game/core/content.py::load_packaged</code> · <code>game/agents/ai.py@175 → game/core/content.py::load_validated</code> · <code>game/agents/ai.py::evaluate_actions@262 → game/core/content.py::render</code>
+</li>
+<li><b>game/campaign/state</b> calls into <b>game/core</b> — 0 imports, 4 calls across the boundary
+<br><code>tests/test_text_fit.py::test_army_unit_descriptions_and_costs_fit@96 → tests/conftest.py::start_game</code> · <code>tests/test_text_fit.py::test_magic_descriptions_fit_while_scrolling@126 → tests/conftest.py::start_game</code> · <code>tests/test_text_fit.py::test_project_descriptions_fit_on_all_tabs@150 → tests/conftest.py::start_game</code>
+</li>
+<li><b>game/campaign/state</b> depends on <b>game/screens/command/military</b> — 10 imports, 0 calls across the boundary
+</li>
+<li><b>game/campaign/state</b> calls into <b>game/presentation</b> — 0 imports, 11 calls across the boundary
+<br><code>tests/test_paid_content.py::test_every_unit_spell_and_order_is_paid_and_has_an_icon@31 → game/presentation/assets.py::icon</code> · <code>tests/test_paid_content.py::test_every_unit_spell_and_order_is_paid_and_has_an_icon@34 → game/presentation/assets.py::icon</code> · <code>tests/test_paid_content.py::test_every_unit_spell_and_order_is_paid_and_has_an_icon@40 → game/presentation/assets.py::icon</code>
+</li>
+<li><b>game/screens/politics</b> calls into <b>game/campaign/state</b> — 19 imports, 215 calls across the boundary
+<br><code>game/agents/diplomacy.py::_parse_diplomacy@76 → game/core/validation.py::string_sequence</code> · <code>game/agents/diplomacy.py::_parse_diplomacy@81 → game/core/validation.py::mapping</code> · <code>game/agents/diplomacy.py::_parse_diplomacy@82 → game/core/validation.py::mapping</code>
+</li>
+<li><b>game/screens/politics</b> depends on <b>game/screens/politics/laws</b> — 2 imports, 1 calls across the boundary
+<br><code>game/presentation/app.py::__init__@97 → game/screens/politics/laws/__init__.py::LawsScreen</code>
+</li>
+<li><b>game/screens/politics</b> calls into <b>game/screens/realm/projects</b> — 13 imports, 71 calls across the boundary
+<br><code>game/agents/diplomacy.py@29 → game/core/content.py::load_packaged</code> · <code>game/agents/diplomacy.py@114 → game/core/content.py::load_validated</code> · <code>game/agents/diplomacy.py::_not_enough_gold@170 → game/core/content.py::render</code>
+</li>
+<li><b>game/screens/politics</b> calls into <b>game/screens/core/map_screen</b> — 3 imports, 19 calls across the boundary
+<br><code>game/presentation/app.py::__init__@82 → game/screens/core/map_screen/__init__.py::MapScreen</code> · <code>game/screens/command/world.py::_shade@26 → game/mapping/mapview/geometry.py::shade</code> · <code>game/screens/command/world.py::__init__@37 → game/mapping/mapview/core.py::MapViewport</code>
+</li>
+<li><b>game/screens/politics</b> calls into <b>game/core</b> — 3 imports, 8 calls across the boundary
+<br><code>game/campaign/saves.py::directory@123 → game/core/storage.py::saves_dir</code> · <code>game/campaign/saves.py::save@251 → game/core/storage.py::write_json_atomic</code> · <code>game/presentation/app.py::__init__@60 → game/core/settings.py::SettingsStore</code>
+</li>
+<li><b>game/screens/politics</b> depends on <b>game/screens/command/military</b> — 3 imports, 1 calls across the boundary
+<br><code>game/presentation/app.py::__init__@85 → game/screens/command/military/__init__.py::MilitaryScreen</code>
+</li>
+<li><b>game/screens/politics</b> calls into <b>game/presentation</b> — 0 imports, 125 calls across the boundary
+<br><code>game/campaign/saves.py::get@212 → game/presentation/assets.py::exists</code> · <code>game/campaign/saves.py::load@260 → game/presentation/assets.py::exists</code> · <code>game/presentation/app.py::_draw_topbar@512 → game/presentation/assets.py::draw_cover</code>
+</li>
+<li><b>game/screens/politics/laws</b> calls into <b>game/campaign/state</b> — 7 imports, 596 calls across the boundary
+<br><code>game/politics/laws/effects.py::law_rule_totals@46 → game/politics/laws/catalog.py::law</code> · <code>game/politics/laws/effects.py::law_rule_totals@49 → game/politics/laws/catalog.py::effect_scale</code> · <code>game/politics/laws/effects.py::unit_modifier_value@70 → game/politics/laws/catalog.py::law</code>
+</li>
+<li><b>game/screens/politics/laws</b> calls into <b>game/screens/politics</b> — 7 imports, 196 calls across the boundary
+<br><code>game/screens/politics/laws/base.py::__init__@90 → game/presentation/ui/widgets.py::Button</code> · <code>game/screens/politics/laws/base.py::__init__@98 → game/presentation/ui/widgets.py::Button</code> · <code>game/screens/politics/laws/base.py::_build_section_tabs@123 → game/presentation/ui/widgets.py::required_width</code>
+</li>
+<li><b>game/screens/politics/laws</b> calls into <b>game/screens/realm/projects</b> — 3 imports, 135 calls across the boundary
+<br><code>game/screens/politics/laws/base.py::_cost_text@244 → game/core/content.py::render</code> · <code>game/screens/politics/laws/base.py::_cost_text@246 → game/core/content.py::render</code> · <code>game/screens/politics/laws/base.py::_cost_text@247 → game/core/content.py::render</code>
+</li>
+<li><b>game/screens/politics/laws</b> calls into <b>game/screens/core/map_screen</b> — 0 imports, 1 calls across the boundary
+<br><code>tests/test_military.py::test_map_screen_shows_military_districts_and_formations@1071 → game/screens/core/map_screen/map_view.py::_military_formations_by_district</code>
+</li>
+<li><b>game/screens/politics/laws</b> calls into <b>game/core</b> — 0 imports, 65 calls across the boundary
+<br><code>tests/test_army_screen.py::test_army_quantity_field_steps_clamps_blur_and_escape@45 → tests/conftest.py::start_game</code> · <code>tests/test_army_screen.py::test_army_quantity_field_steps_clamps_blur_and_escape@56 → tests/conftest.py::click</code> · <code>tests/test_army_screen.py::test_army_quantity_field_steps_clamps_blur_and_escape@59 → tests/conftest.py::press</code>
+</li>
+<li><b>game/screens/politics/laws</b> calls into <b>game/screens/command/military</b> — 0 imports, 10 calls across the boundary
+<br><code>tests/test_demography.py::test_military_screen_composition_controls_change_proportions@329 → game/screens/command/military/base.py::cycle_sex_shares</code> · <code>tests/test_demography.py::test_military_screen_composition_controls_change_proportions@332 → game/screens/command/military/base.py::adjust_age_share</code> · <code>tests/test_demography.py::test_military_screen_composition_controls_change_proportions@334 → game/screens/command/military/base.py::set_composition</code>
+</li>
+<li><b>game/screens/politics/laws</b> calls into <b>game/presentation</b> — 0 imports, 70 calls across the boundary
+<br><code>tests/test_assets.py::test_all_mapped_icons_exist_and_load@29 → game/presentation/assets.py::clear_cache</code> · <code>tests/test_assets.py::test_all_mapped_icons_exist_and_load@32 → game/presentation/assets.py::icon</code> · <code>tests/test_assets.py::test_all_mapped_icons_exist_and_load@36 → game/presentation/assets.py::icon</code>
+</li>
+<li><b>game/screens/realm/projects</b> calls into <b>game/campaign/state</b> — 19 imports, 747 calls across the boundary
+<br><code>game/politics/projects/catalog.py::_parse_screen@373 → game/core/validation.py::mapping</code> · <code>game/politics/projects/catalog.py::_parse_screen@374 → game/core/validation.py::require_keys</code> · <code>game/politics/projects/catalog.py::_parse_screen@378 → game/core/validation.py::text</code>
+</li>
+<li><b>game/screens/realm/projects</b> calls into <b>game/screens/politics</b> — 13 imports, 140 calls across the boundary
+<br><code>game/screens/politics/support/screen.py::_build_tabs@103 → game/presentation/ui/widgets.py::required_width</code> · <code>game/screens/politics/support/screen.py::_build_tabs@122 → game/presentation/ui/widgets.py::Button</code> · <code>game/screens/politics/support/screen.py::_body_rect@149 → game/screens/core/base.py::content_rect</code>
+</li>
+<li><b>game/screens/realm/projects</b> calls into <b>game/screens/politics/laws</b> — 5 imports, 23 calls across the boundary
+<br><code>game/core/content.py::load_shipped@87 → tests/test_content.py::parser</code> · <code>game/core/content.py::load_shipped@97 → tests/test_content.py::parser</code> · <code>game/core/content.py::load_validated@214 → tests/test_content.py::parser</code>
+</li>
+<li><b>game/screens/realm/projects</b> calls into <b>game/core</b> — 0 imports, 30 calls across the boundary
+<br><code>tests/test_laws.py::test_laws_screen_sections_modes_scroll_and_actions@1104 → tests/conftest.py::start_game</code> · <code>tests/test_politics_overview_ui.py::test_faction_entries_update_from_support_and_level_thresholds@80 → tests/conftest.py::start_game</code> · <code>tests/test_politics_overview_ui.py::test_factions_tab_draws_cards_debuffs_and_icons@132 → tests/conftest.py::start_game</code>
+</li>
+<li><b>game/screens/realm/projects</b> depends on <b>game/screens/command/military</b> — 1 imports, 0 calls across the boundary
+</li>
+<li><b>game/screens/realm/projects</b> calls into <b>game/presentation</b> — 0 imports, 10 calls across the boundary
+<br><code>tests/test_laws.py::test_catalog_sections_laws_initial_and_icons@46 → game/presentation/assets.py::icon</code> · <code>tests/test_laws.py::test_catalog_sections_laws_initial_and_icons@59 → game/presentation/assets.py::icon</code> · <code>tests/test_laws.py::test_catalog_sections_laws_initial_and_icons@73 → game/presentation/assets.py::icon</code>
+</li>
+<li><b>game/screens/core/map_screen</b> calls into <b>game/campaign/state</b> — 10 imports, 75 calls across the boundary
+<br><code>game/mapping/audit.py::_check_provinces@136 → game/campaign/state/__init__.py::GameState</code> · <code>game/mapping/audit.py::_check_settlements@156 → game/campaign/state/__init__.py::GameState</code> · <code>game/screens/core/map_screen/base.py::_selected@235 → game/campaign/state/base.py::get_province</code>
+</li>
+<li><b>game/screens/core/map_screen</b> calls into <b>game/screens/politics</b> — 13 imports, 50 calls across the boundary
+<br><code>game/mapping/map_labels.py::_fits@235 → game/presentation/ui/widgets.py::contains</code> · <code>game/mapping/mapview/scene.py::_draw_relief_sprite@652 → game/presentation/ui/drawing.py::draw_placeholder</code> · <code>game/mapping/mapview/scene.py::_draw_relief_sprite@656 → game/presentation/ui/drawing.py::sprite_label</code>
+</li>
+<li><b>game/screens/core/map_screen</b> depends on <b>game/screens/politics/laws</b> — 3 imports, 0 calls across the boundary
+</li>
+<li><b>game/screens/core/map_screen</b> calls into <b>game/screens/realm/projects</b> — 4 imports, 5 calls across the boundary
+<br><code>game/mapping/audit.py::_check_config_sync@82 → game/core/content.py::load_packaged</code> · <code>game/world/mapdata.py::_load_default_map@144 → game/core/content.py::load_shipped</code> · <code>game/world/mapdata.py@150 → game/core/content.py::load_validated</code>
+</li>
+<li><b>game/screens/core/map_screen</b> calls into <b>game/core</b> — 0 imports, 8 calls across the boundary
+<br><code>tests/test_map_features.py::test_map_screen_zoom_pan_reset_and_lod_plates@119 → tests/conftest.py::start_game</code> · <code>tests/test_map_features.py::test_map_screen_hidden_province_still_selectable_at_low_zoom@153 → tests/conftest.py::start_game</code> · <code>tests/test_map_features.py::test_map_screen_hidden_province_still_selectable_at_low_zoom@166 → tests/conftest.py::click</code>
+</li>
+<li><b>game/screens/core/map_screen</b> calls into <b>game/presentation</b> — 0 imports, 10 calls across the boundary
+<br><code>game/mapping/mapview/scene.py::_sprite_rect@46 → game/presentation/assets.py::tile</code> · <code>game/mapping/mapview/scene.py::_backdrop_world@406 → game/presentation/assets.py::raw</code> · <code>game/mapping/mapview/scene.py::_draw_relief_sprite@647 → game/presentation/assets.py::draw_tile</code>
+</li>
+<li><b>game/core</b> calls into <b>game/campaign/state</b> — 0 imports, 15 calls across the boundary
+<br><code>tests/test_app_flow.py::test_magic_screen_selects_target_and_casts@263 → game/campaign/state/base.py::effect_active</code> · <code>tests/test_app_flow.py::test_load_slot_restores_a_fresh_state@482 → game/campaign/state/__init__.py::GameState</code> · <code>tests/test_app_flow.py::test_economy_screen_scrolls_overflowing_province_list@542 → game/campaign/state/base.py::get_province</code>
+</li>
+<li><b>game/core</b> calls into <b>game/screens/politics</b> — 1 imports, 120 calls across the boundary
+<br><code>main.py::main@19 → game/presentation/app.py::App</code> · <code>tests/conftest.py::app@25 → game/presentation/app.py::App</code> · <code>tests/conftest.py::_click@39 → game/presentation/app.py::_handle_events</code>
+</li>
+<li><b>game/core</b> depends on <b>game/screens/politics/laws</b> — 5 imports, 0 calls across the boundary
+</li>
+<li><b>game/core</b> calls into <b>game/screens/core/map_screen</b> — 1 imports, 2 calls across the boundary
+<br><code>game/map_audit.py@11 → game/mapping/audit.py::main</code> · <code>tests/test_app_flow.py::test_map_develop_button_respects_development_limit@502 → game/screens/core/map_screen/base.py::_selected</code>
+</li>
+<li><b>game/core</b> calls into <b>game/presentation</b> — 0 imports, 7 calls across the boundary
+<br><code>tests/test_app_flow.py::test_saves_screen_saves_and_loads_slot@104 → game/presentation/assets.py::exists</code> · <code>tests/test_app_flow.py::test_all_screens_render_without_any_assets@567 → game/presentation/assets.py::clear_cache</code> · <code>tests/test_app_flow.py::test_all_screens_render_without_any_assets@595 → game/presentation/assets.py::clear_cache</code>
+</li>
+<li><b>game/screens/command/military</b> calls into <b>game/campaign/state</b> — 6 imports, 45 calls across the boundary
+<br><code>game/screens/command/military/base.py::__init__@76 → game/society/demography_profile.py::default_shares</code> · <code>game/screens/command/military/base.py::__init__@77 → game/society/demography_profile.py::default_shares</code> · <code>game/screens/command/military/base.py::__init__@216 → game/society/demography_profile.py::shares_order</code>
+</li>
+<li><b>game/screens/command/military</b> calls into <b>game/screens/politics</b> — 5 imports, 98 calls across the boundary
+<br><code>game/screens/command/military/base.py::__init__@145 → game/presentation/ui/widgets.py::Button</code> · <code>game/screens/command/military/base.py::__init__@151 → game/presentation/ui/widgets.py::Button</code> · <code>game/screens/command/military/base.py::__init__@162 → game/presentation/ui/widgets.py::Button</code>
+</li>
+<li><b>game/screens/command/military</b> calls into <b>game/screens/realm/projects</b> — 4 imports, 17 calls across the boundary
+<br><code>game/screens/command/military/base.py::_shares_text@506 → game/core/content.py::render</code> · <code>game/screens/command/military/draw.py::_draw_header@49 → game/core/content.py::render</code> · <code>game/screens/command/military/draw.py::_draw_hint@87 → game/core/content.py::render</code>
+</li>
+</ul>
+<section class="component" id="comp-1">
+<h3>game/campaign/state (1)
+ <a href="#comp-1-children">[Expand]</a>
+</h3>
+<p>game/campaign/state groups 40 files (py) around number, integer, boolean, text, mapping. Примитивный UtilityAI для соседних держав.  Каждая неигровая держава в конце хода...</p>
+<h4>Related Classes/Methods:</h4>
+<ul class="references">
+<li><code>game/core/validation.py::number#L20-L40</code></li>
+<li><code>game/core/validation.py::integer#L41-L58</code></li>
+<li><code>game/core/validation.py::boolean#L59-L66</code></li>
+<li><code>game/core/validation.py::text#L67-L76</code></li>
+<li><code>game/core/validation.py::mapping#L77-L86</code></li>
+<li><code>game/core/validation.py::sequence#L87-L96</code></li>
+<li><code>game/core/validation.py::string_sequence#L97-L105</code></li>
+<li><code>game/core/validation.py::require_keys#L106-L117</code></li>
+</ul>
+<h4 id="comp-1-children">Sub-components</h4>
+<div class="cb-wrap"><svg id="cb-sub-comp-1" class="cb-diagram" viewBox="0 0 830 214" role="img" aria-label="Component diagram"><defs><marker id="cb-sub-comp-1-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="cb-arrow"/></marker></defs><path d="M310.0 107.0 C415.0 107.0 415.0 107.0 520.0 107.0" class="cb-edge" marker-end="url(#cb-sub-comp-1-arrow)" style="stroke-width:5.0"/><text x="415.0" y="99.0" class="cb-edge-label">calls into</text><text x="415.0" y="113.0" class="cb-edge-sub">488 calls · 22 imports</text><g class="cb-node" data-desc="game groups 30 files (py) around number, integer, boolean, text, mapping. Примитивный UtilityAI для соседних держав.  Каждая неигровая держава в конце хода..."><a href="#comp-1-1"><rect x="520.0" y="40.0" width="270" height="134" rx="10" stroke="#94a3b8" stroke-width="2.5"/><text x="534.0" y="64.0" class="cb-node-label">game</text><text x="534.0" y="80.0" class="cb-node-sub">30 files · 652 symbols</text><circle cx="540.0" cy="92.0" r="4" fill="#94a3b8"/><text x="550.0" y="96.0" class="cb-node-layer">utility</text><text x="534.0" y="112.0" class="cb-node-sym">number</text><text x="534.0" y="126.0" class="cb-node-sym">integer</text><text x="534.0" y="140.0" class="cb-node-sym">boolean</text><text x="534.0" y="154.0" class="cb-node-sub">+578 more</text></a></g><g class="cb-node" data-desc="tests groups 10 files (py) around _action, test_all_actions_are_evaluated_and_sorted_by_score, test_initial_neighbours_choose_expected_first_actions, test_choice_is_deterministic, test_recruit_spends_money_and_adds_troops."><a href="#comp-1-2"><rect x="40.0" y="40.0" width="270" height="134" rx="10" stroke="#fb923c" stroke-width="2.5"/><text x="54.0" y="64.0" class="cb-node-label">tests</text><text x="54.0" y="80.0" class="cb-node-sub">10 files · 135 symbols</text><circle cx="60.0" cy="92.0" r="4" fill="#fb923c"/><text x="70.0" y="96.0" class="cb-node-layer">testing</text><text x="54.0" y="112.0" class="cb-node-sym">_action</text><text x="54.0" y="126.0" class="cb-node-sym">test_all_actions_are_ev…</text><text x="54.0" y="140.0" class="cb-node-sym">test_initial_neighbours…</text><text x="54.0" y="154.0" class="cb-node-sub">+131 more</text></a></g></svg></div>
+<h5 id="comp-1-1">game (1.1)</h5>
+<p>game groups 30 files (py) around number, integer, boolean, text, mapping. Примитивный UtilityAI для соседних держав.  Каждая неигровая держава в конце хода...</p>
+<h5 id="comp-1-2">tests (1.2)</h5>
+<p>tests groups 10 files (py) around _action, test_all_actions_are_evaluated_and_sorted_by_score, test_initial_neighbours_choose_expected_first_actions, test_choice_is_deterministic, test_recruit_spends_money_and_adds_troops.</p>
+<h4>Files</h4>
+<ul class="references">
+<li><code>game/agents/ai.py</code></li>
+<li><code>game/agents/fsm.py</code></li>
+<li><code>game/army/military/catalog.py</code></li>
+<li><code>game/army/military/models.py</code></li>
+<li><code>game/army/military/operations.py</code></li>
+<li><code>game/army/military/runtime.py</code></li>
+<li><code>game/army/units.py</code></li>
+<li><code>game/campaign/spells.py</code></li>
+<li><code>game/campaign/state/__init__.py</code></li>
+<li><code>game/campaign/state/actions.py</code></li>
+<li><code>game/campaign/state/base.py</code></li>
+<li><code>game/campaign/state/models.py</code></li>
+<li><code>game/campaign/state/serialization.py</code></li>
+<li><code>game/core/validation.py</code></li>
+<li><code>game/politics/actions.py</code></li>
+<li><code>game/politics/decisions.py</code></li>
+<li><code>game/politics/factions/__init__.py</code></li>
+<li><code>game/politics/factions/catalog.py</code></li>
+<li><code>game/politics/factions/coup.py</code></li>
+<li><code>game/politics/factions/state.py</code></li>
+<li><code>game/politics/institutions.py</code></li>
+<li><code>game/politics/laws/catalog.py</code></li>
+<li><code>game/politics/laws/consequences.py</code></li>
+<li><code>game/politics/laws/state.py</code></li>
+<li><code>game/politics/strategy.py</code></li>
+<li><code>game/society/demography.py</code></li>
+<li><code>game/society/demography_catalog.py</code></li>
+<li><code>game/society/demography_core.py</code></li>
+<li><code>game/society/demography_profile.py</code></li>
+<li><code>game/world/__init__.py</code></li>
+<li><code>tests/test_ai.py</code></li>
+<li><code>tests/test_magic.py</code></li>
+<li><code>tests/test_paid_content.py</code></li>
+<li><code>tests/test_politics_coup.py</code></li>
+<li><code>tests/test_politics_discontent.py</code></li>
+<li><code>tests/test_politics_enactment.py</code></li>
+<li><code>tests/test_politics_factions.py</code></li>
+<li><code>tests/test_strategy.py</code></li>
+<li><code>tests/test_text_fit.py</code></li>
+<li><code>tests/test_validation.py</code></li>
+</ul>
+</section>
+<section class="component" id="comp-2">
+<h3>game/screens/politics (2)
+ <a href="#comp-2-children">[Expand]</a>
+</h3>
+<p>game/screens/politics groups 28 files (py) around Ruler, display, AiProfile, Nation, is_player. Дипломатия: подарки, торговые пакты, перемирия и требование дани.  Действия влияют на...</p>
+<h4>Related Classes/Methods:</h4>
+<ul class="references">
+<li><code>game/world/nations.py::Ruler#L25-L32</code></li>
+<li><code>game/world/nations.py::display#L33-L39</code></li>
+<li><code>game/world/nations.py::AiProfile#L40-L52</code></li>
+<li><code>game/world/nations.py::Nation#L53-L69</code></li>
+<li><code>game/world/nations.py::is_player#L70-L75</code></li>
+<li><code>game/world/nations.py::_optional_asset#L76-L119</code></li>
+<li><code>game/world/nations.py::_nation_to_data#L120-L147</code></li>
+<li><code>game/world/nations.py::_parse_nations#L148-L246</code></li>
+</ul>
+<h4 id="comp-2-children">Sub-components</h4>
+<div class="cb-wrap"><svg id="cb-sub-comp-2" class="cb-diagram" viewBox="0 0 830 214" role="img" aria-label="Component diagram"><defs><marker id="cb-sub-comp-2-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="cb-arrow"/></marker></defs><path d="M310.0 107.0 C415.0 107.0 415.0 107.0 520.0 107.0" class="cb-edge" marker-end="url(#cb-sub-comp-2-arrow)" style="stroke-width:5.0"/><text x="415.0" y="99.0" class="cb-edge-label">calls into</text><text x="415.0" y="113.0" class="cb-edge-sub">11 calls · 2 imports</text><g class="cb-node" data-desc="game groups 27 files (py) around Ruler, display, AiProfile, Nation, is_player. Дипломатия: подарки, торговые пакты, перемирия и требование дани.  Действия влияют на..."><a href="#comp-2-1"><rect x="520.0" y="40.0" width="270" height="134" rx="10" stroke="#22d3ee" stroke-width="2.5"/><text x="534.0" y="64.0" class="cb-node-label">game</text><text x="534.0" y="80.0" class="cb-node-sub">27 files · 484 symbols</text><circle cx="540.0" cy="92.0" r="4" fill="#22d3ee"/><text x="550.0" y="96.0" class="cb-node-layer">presentation</text><text x="534.0" y="112.0" class="cb-node-sym">Ruler</text><text x="534.0" y="126.0" class="cb-node-sym">display</text><text x="534.0" y="140.0" class="cb-node-sym">AiProfile</text><text x="534.0" y="154.0" class="cb-node-sub">+337 more</text></a></g><g class="cb-node" data-desc="tests groups 1 files (py) around _prepare_state, _court_screen, _rulings, test_court_tab_lists_statuses_and_judicial_decisions, test_court_tab_draws_statuses_decisions_and_scrolls."><a href="#comp-2-2"><rect x="40.0" y="40.0" width="270" height="134" rx="10" stroke="#fb923c" stroke-width="2.5"/><text x="54.0" y="64.0" class="cb-node-label">tests</text><text x="54.0" y="80.0" class="cb-node-sub">1 files · 11 symbols</text><circle cx="60.0" cy="92.0" r="4" fill="#fb923c"/><text x="70.0" y="96.0" class="cb-node-layer">testing</text><text x="54.0" y="112.0" class="cb-node-sym">_prepare_state</text><text x="54.0" y="126.0" class="cb-node-sym">_court_screen</text><text x="54.0" y="140.0" class="cb-node-sym">_rulings</text><text x="54.0" y="154.0" class="cb-node-sub">+6 more</text></a></g></svg></div>
+<h5 id="comp-2-1">game (2.1)</h5>
+<p>game groups 27 files (py) around Ruler, display, AiProfile, Nation, is_player. Дипломатия: подарки, торговые пакты, перемирия и требование дани.  Действия влияют на...</p>
+<h5 id="comp-2-2">tests (2.2)</h5>
+<p>tests groups 1 files (py) around _prepare_state, _court_screen, _rulings, test_court_tab_lists_statuses_and_judicial_decisions, test_court_tab_draws_statuses_decisions_and_scrolls.</p>
+<h4>Files</h4>
+<ul class="references">
+<li><code>game/agents/diplomacy.py</code></li>
+<li><code>game/campaign/saves.py</code></li>
+<li><code>game/campaign/story.py</code></li>
+<li><code>game/config.py</code></li>
+<li><code>game/presentation/__init__.py</code></li>
+<li><code>game/presentation/app.py</code></li>
+<li><code>game/presentation/ui/__init__.py</code></li>
+<li><code>game/presentation/ui/drawing.py</code></li>
+<li><code>game/presentation/ui/text.py</code></li>
+<li><code>game/presentation/ui/widgets.py</code></li>
+<li><code>game/screens/command/magic.py</code></li>
+<li><code>game/screens/command/strategy.py</code></li>
+<li><code>game/screens/command/world.py</code></li>
+<li><code>game/screens/core/base.py</code></li>
+<li><code>game/screens/core/main_menu.py</code></li>
+<li><code>game/screens/core/saves.py</code></li>
+<li><code>game/screens/narrative/demography.py</code></li>
+<li><code>game/screens/narrative/story.py</code></li>
+<li><code>game/screens/politics/council.py</code></li>
+<li><code>game/screens/politics/decisions.py</code></li>
+<li><code>game/screens/politics/diplomacy.py</code></li>
+<li><code>game/screens/politics/nations.py</code></li>
+<li><code>game/screens/realm/army.py</code></li>
+<li><code>game/screens/realm/court.py</code></li>
+<li><code>game/screens/realm/economy.py</code></li>
+<li><code>game/screens/realm/institutions.py</code></li>
+<li><code>game/world/nations.py</code></li>
+<li><code>tests/test_politics_ui.py</code></li>
+</ul>
+</section>
+<section class="component" id="comp-3">
+<h3>game/screens/politics/laws (3)
+ <a href="#comp-3-children">[Expand]</a>
+</h3>
+<p>game/screens/politics/laws groups 22 files (py) around _AliasLoader, __init__, create_module, exec_module, _AliasFinder. Пакет игры: состояние, интерфейс, экраны.  Реализация разложена по подпакетам (core...</p>
+<h4>Related Classes/Methods:</h4>
+<ul class="references">
+<li><code>game/__init__.py::_AliasLoader#L49-L51</code></li>
+<li><code>game/__init__.py::__init__#L52-L54</code></li>
+<li><code>game/__init__.py::create_module#L55-L57</code></li>
+<li><code>game/__init__.py::exec_module#L58-L61</code></li>
+<li><code>game/__init__.py::_AliasFinder#L62-L64</code></li>
+<li><code>game/__init__.py::__init__#L65-L68</code></li>
+<li><code>game/__init__.py::find_spec#L69-L81</code></li>
+<li><code>game/__init__.py::register_aliases#L82-L91</code></li>
+</ul>
+<h4 id="comp-3-children">Sub-components</h4>
+<div class="cb-wrap"><svg id="cb-sub-comp-3" class="cb-diagram" viewBox="0 0 830 214" role="img" aria-label="Component diagram"><defs><marker id="cb-sub-comp-3-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="cb-arrow"/></marker></defs><path d="M310.0 107.0 C415.0 107.0 415.0 107.0 520.0 107.0" class="cb-edge" marker-end="url(#cb-sub-comp-3-arrow)" style="stroke-width:5.0"/><text x="415.0" y="99.0" class="cb-edge-label">depends on</text><text x="415.0" y="113.0" class="cb-edge-sub">4 calls · 19 imports</text><g class="cb-node" data-desc="game groups 8 files (py) around _AliasLoader, __init__, create_module, exec_module, _AliasFinder. Пакет игры: состояние, интерфейс, экраны.  Реализация разложена по подпакетам (core..."><a href="#comp-3-1"><rect x="520.0" y="40.0" width="270" height="134" rx="10" stroke="#22d3ee" stroke-width="2.5"/><text x="534.0" y="64.0" class="cb-node-label">game</text><text x="534.0" y="80.0" class="cb-node-sub">8 files · 52 symbols</text><circle cx="540.0" cy="92.0" r="4" fill="#22d3ee"/><text x="550.0" y="96.0" class="cb-node-layer">presentation</text><text x="534.0" y="112.0" class="cb-node-sym">_AliasLoader</text><text x="534.0" y="126.0" class="cb-node-sym">__init__</text><text x="534.0" y="140.0" class="cb-node-sym">create_module</text><text x="534.0" y="154.0" class="cb-node-sub">+47 more</text></a></g><g class="cb-node" data-desc="tests groups 14 files (py) around _assert_fits, test_army_quantity_controls_initial_state_and_disabled_without_game, test_army_quantity_field_steps_clamps_blur_and_escape, test_army_multiple_recruit_from_ui_scales_price_reason_and_units, test_army_quantity_resets_on_enter_and_new_game. Новые значки из ``assets/icons``: загрузка, кэш и фоллбек."><a href="#comp-3-2"><rect x="40.0" y="40.0" width="270" height="134" rx="10" stroke="#fb923c" stroke-width="2.5"/><text x="54.0" y="64.0" class="cb-node-label">tests</text><text x="54.0" y="80.0" class="cb-node-sub">14 files · 217 symbols</text><circle cx="60.0" cy="92.0" r="4" fill="#fb923c"/><text x="70.0" y="96.0" class="cb-node-layer">testing</text><text x="54.0" y="112.0" class="cb-node-sym">_assert_fits</text><text x="54.0" y="126.0" class="cb-node-sym">test_army_quantity_cont…</text><text x="54.0" y="140.0" class="cb-node-sym">test_army_quantity_fiel…</text><text x="54.0" y="154.0" class="cb-node-sub">+211 more</text></a></g></svg></div>
+<h5 id="comp-3-1">game (3.1)</h5>
+<p>game groups 8 files (py) around _AliasLoader, __init__, create_module, exec_module, _AliasFinder. Пакет игры: состояние, интерфейс, экраны.  Реализация разложена по подпакетам (core...</p>
+<h5 id="comp-3-2">tests (3.2)</h5>
+<p>tests groups 14 files (py) around _assert_fits, test_army_quantity_controls_initial_state_and_disabled_without_game, test_army_quantity_field_steps_clamps_blur_and_escape, test_army_multiple_recruit_from_ui_scales_price_reason_and_units, test_army_quantity_resets_on_enter_and_new_game. Новые значки из ``assets/icons``: загрузка, кэш и фоллбек.</p>
+<h4>Files</h4>
+<ul class="references">
+<li><code>game/__init__.py</code></li>
+<li><code>game/politics/laws/__init__.py</code></li>
+<li><code>game/politics/laws/effects.py</code></li>
+<li><code>game/screens/__init__.py</code></li>
+<li><code>game/screens/politics/laws/__init__.py</code></li>
+<li><code>game/screens/politics/laws/base.py</code></li>
+<li><code>game/screens/politics/laws/draw.py</code></li>
+<li><code>game/screens/politics/laws/events.py</code></li>
+<li><code>tests/test_army_screen.py</code></li>
+<li><code>tests/test_assets.py</code></li>
+<li><code>tests/test_content.py</code></li>
+<li><code>tests/test_decisions.py</code></li>
+<li><code>tests/test_demography.py</code></li>
+<li><code>tests/test_fsm.py</code></li>
+<li><code>tests/test_inflation.py</code></li>
+<li><code>tests/test_institutions.py</code></li>
+<li><code>tests/test_military.py</code></li>
+<li><code>tests/test_ministries.py</code></li>
+<li><code>tests/test_projects.py</code></li>
+<li><code>tests/test_state.py</code></li>
+<li><code>tests/test_story.py</code></li>
+<li><code>tests/test_ui_buttons.py</code></li>
+</ul>
+</section>
+<section class="component" id="comp-4">
+<h3>game/screens/realm/projects (4)
+ <a href="#comp-4-children">[Expand]</a>
+</h3>
+<p>game/screens/realm/projects groups 20 files (py) around config_dir, defaults_dir, read_json_object, load_packaged, load_shipped. Загрузка игровых данных из JSON с фоллбеком на встроенные значения.  Все игровые...</p>
+<h4>Related Classes/Methods:</h4>
+<ul class="references">
+<li><code>game/core/content.py::config_dir#L29-L35</code></li>
+<li><code>game/core/content.py::defaults_dir#L36-L41</code></li>
+<li><code>game/core/content.py::read_json_object#L42-L51</code></li>
+<li><code>game/core/content.py::load_packaged#L52-L66</code></li>
+<li><code>game/core/content.py::load_shipped#L67-L100</code></li>
+<li><code>game/core/content.py::deep_merge#L101-L114</code></li>
+<li><code>game/core/content.py::ConfigLoader#L115-L122</code></li>
+<li><code>game/core/content.py::__init__#L123-L129</code></li>
+</ul>
+<h4 id="comp-4-children">Sub-components</h4>
+<div class="cb-wrap"><svg id="cb-sub-comp-4" class="cb-diagram" viewBox="0 0 830 214" role="img" aria-label="Component diagram"><defs><marker id="cb-sub-comp-4-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="cb-arrow"/></marker></defs><path d="M310.0 107.0 C415.0 107.0 415.0 107.0 520.0 107.0" class="cb-edge" marker-end="url(#cb-sub-comp-4-arrow)" style="stroke-width:5.0"/><text x="415.0" y="99.0" class="cb-edge-label">calls into</text><text x="415.0" y="113.0" class="cb-edge-sub">114 calls · 15 imports</text><g class="cb-node" data-desc="game groups 13 files (py) around config_dir, defaults_dir, read_json_object, load_packaged, load_shipped. Загрузка игровых данных из JSON с фоллбеком на встроенные значения.  Все игровые..."><a href="#comp-4-1"><rect x="520.0" y="40.0" width="270" height="134" rx="10" stroke="#22d3ee" stroke-width="2.5"/><text x="534.0" y="64.0" class="cb-node-label">game</text><text x="534.0" y="80.0" class="cb-node-sub">13 files · 170 symbols</text><circle cx="540.0" cy="92.0" r="4" fill="#22d3ee"/><text x="550.0" y="96.0" class="cb-node-layer">presentation</text><text x="534.0" y="112.0" class="cb-node-sym">config_dir</text><text x="534.0" y="126.0" class="cb-node-sym">defaults_dir</text><text x="534.0" y="140.0" class="cb-node-sym">read_json_object</text><text x="534.0" y="154.0" class="cb-node-sub">+148 more</text></a></g><g class="cb-node" data-desc="tests groups 7 files (py) around _parse, test_catalog_sections_laws_initial_and_icons, test_laws_json_is_pretty_printed_and_synced_with_snapshot, test_parser_rejects_unknown_invalid_and_unpaid_content, test_effect_model_fields_ranges_modes_and_one_time_only_law. Политические действия и каталог политики: JSON, режимы, суд и контекст."><a href="#comp-4-2"><rect x="40.0" y="40.0" width="270" height="134" rx="10" stroke="#fb923c" stroke-width="2.5"/><text x="54.0" y="64.0" class="cb-node-label">tests</text><text x="54.0" y="80.0" class="cb-node-sub">7 files · 125 symbols</text><circle cx="60.0" cy="92.0" r="4" fill="#fb923c"/><text x="70.0" y="96.0" class="cb-node-layer">testing</text><text x="54.0" y="112.0" class="cb-node-sym">_parse</text><text x="54.0" y="126.0" class="cb-node-sym">test_catalog_sections_l…</text><text x="54.0" y="140.0" class="cb-node-sym">test_laws_json_is_prett…</text><text x="54.0" y="154.0" class="cb-node-sub">+115 more</text></a></g></svg></div>
+<h5 id="comp-4-1">game (4.1)</h5>
+<p>game groups 13 files (py) around config_dir, defaults_dir, read_json_object, load_packaged, load_shipped. Загрузка игровых данных из JSON с фоллбеком на встроенные значения.  Все игровые...</p>
+<h5 id="comp-4-2">tests (4.2)</h5>
+<p>tests groups 7 files (py) around _parse, test_catalog_sections_laws_initial_and_icons, test_laws_json_is_pretty_printed_and_synced_with_snapshot, test_parser_rejects_unknown_invalid_and_unpaid_content, test_effect_model_fields_ranges_modes_and_one_time_only_law. Политические действия и каталог политики: JSON, режимы, суд и контекст.</p>
+<h4>Files</h4>
+<ul class="references">
+<li><code>game/core/content.py</code></li>
+<li><code>game/politics/__init__.py</code></li>
+<li><code>game/politics/projects/__init__.py</code></li>
+<li><code>game/politics/projects/catalog.py</code></li>
+<li><code>game/politics/projects/inflation.py</code></li>
+<li><code>game/politics/projects/operations.py</code></li>
+<li><code>game/screens/politics/support/__init__.py</code></li>
+<li><code>game/screens/politics/support/screen.py</code></li>
+<li><code>game/screens/realm/projects/__init__.py</code></li>
+<li><code>game/screens/realm/projects/base.py</code></li>
+<li><code>game/screens/realm/projects/draw.py</code></li>
+<li><code>game/screens/realm/projects/events.py</code></li>
+<li><code>game/world/rules.py</code></li>
+<li><code>tests/test_laws.py</code></li>
+<li><code>tests/test_politics.py</code></li>
+<li><code>tests/test_politics_court.py</code></li>
+<li><code>tests/test_politics_overview_ui.py</code></li>
+<li><code>tests/test_politics_support.py</code></li>
+<li><code>tests/test_politics_support_ui.py</code></li>
+<li><code>tests/test_projects_recruit_quantity.py</code></li>
+</ul>
+</section>
+<section class="component" id="comp-5">
+<h3>game/screens/core/map_screen (5)
+ <a href="#comp-5-children">[Expand]</a>
+</h3>
+<p>game/screens/core/map_screen groups 15 files (py) around _point, _polygon, _sprites, _rivers, _parse_map. Диагностика геометрии карты для ручной правки конфигов.  Запуск из корня проекта...</p>
+<h4>Related Classes/Methods:</h4>
+<ul class="references">
+<li><code>game/world/mapdata.py::_point#L17-L28</code></li>
+<li><code>game/world/mapdata.py::_polygon#L29-L40</code></li>
+<li><code>game/world/mapdata.py::_sprites#L41-L57</code></li>
+<li><code>game/world/mapdata.py::_rivers#L58-L69</code></li>
+<li><code>game/world/mapdata.py::_parse_map#L70-L134</code></li>
+<li><code>game/world/mapdata.py::_load_default_map#L135-L179</code></li>
+<li><code>game/world/mapdata.py::_decor#L180-L204</code></li>
+<li><code>game/mapping/audit.py::MapIssue#L36-L42</code></li>
+</ul>
+<h4 id="comp-5-children">Sub-components</h4>
+<div class="cb-wrap"><svg id="cb-sub-comp-5" class="cb-diagram" viewBox="0 0 830 214" role="img" aria-label="Component diagram"><defs><marker id="cb-sub-comp-5-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="cb-arrow"/></marker></defs><path d="M310.0 107.0 C415.0 107.0 415.0 107.0 520.0 107.0" class="cb-edge" marker-end="url(#cb-sub-comp-5-arrow)" style="stroke-width:5.0"/><text x="415.0" y="99.0" class="cb-edge-label">calls into</text><text x="415.0" y="113.0" class="cb-edge-sub">66 calls · 9 imports</text><g class="cb-node" data-desc="game groups 13 files (py) around _point, _polygon, _sprites, _rivers, _parse_map. Диагностика геометрии карты для ручной правки конфигов.  Запуск из корня проекта..."><a href="#comp-5-1"><rect x="520.0" y="40.0" width="270" height="134" rx="10" stroke="#94a3b8" stroke-width="2.5"/><text x="534.0" y="64.0" class="cb-node-label">game</text><text x="534.0" y="80.0" class="cb-node-sub">13 files · 136 symbols</text><circle cx="540.0" cy="92.0" r="4" fill="#94a3b8"/><text x="550.0" y="96.0" class="cb-node-layer">utility</text><text x="534.0" y="112.0" class="cb-node-sym">_point</text><text x="534.0" y="126.0" class="cb-node-sym">_polygon</text><text x="534.0" y="140.0" class="cb-node-sym">_sprites</text><text x="534.0" y="154.0" class="cb-node-sub">+121 more</text></a></g><g class="cb-node" data-desc="tests groups 2 files (py) around test_map_issue_string_format, test_clean_map_audit_has_no_errors_or_warnings, test_audit_reports_missing_extra_regions_and_capitals, test_audit_reports_config_and_point_problems, test_audit_reports_settlement_spacing."><a href="#comp-5-2"><rect x="40.0" y="40.0" width="270" height="134" rx="10" stroke="#fb923c" stroke-width="2.5"/><text x="54.0" y="64.0" class="cb-node-label">tests</text><text x="54.0" y="80.0" class="cb-node-sub">2 files · 23 symbols</text><circle cx="60.0" cy="92.0" r="4" fill="#fb923c"/><text x="70.0" y="96.0" class="cb-node-layer">testing</text><text x="54.0" y="112.0" class="cb-node-sym">test_map_issue_string_f…</text><text x="54.0" y="126.0" class="cb-node-sym">test_clean_map_audit_ha…</text><text x="54.0" y="140.0" class="cb-node-sym">test_audit_reports_miss…</text><text x="54.0" y="154.0" class="cb-node-sub">+20 more</text></a></g></svg></div>
+<h5 id="comp-5-1">game (5.1)</h5>
+<p>game groups 13 files (py) around _point, _polygon, _sprites, _rivers, _parse_map. Диагностика геометрии карты для ручной правки конфигов.  Запуск из корня проекта...</p>
+<h5 id="comp-5-2">tests (5.2)</h5>
+<p>tests groups 2 files (py) around test_map_issue_string_format, test_clean_map_audit_has_no_errors_or_warnings, test_audit_reports_missing_extra_regions_and_capitals, test_audit_reports_config_and_point_problems, test_audit_reports_settlement_spacing.</p>
+<h4>Files</h4>
+<ul class="references">
+<li><code>game/mapping/__init__.py</code></li>
+<li><code>game/mapping/audit.py</code></li>
+<li><code>game/mapping/map_labels.py</code></li>
+<li><code>game/mapping/mapview/__init__.py</code></li>
+<li><code>game/mapping/mapview/core.py</code></li>
+<li><code>game/mapping/mapview/geometry.py</code></li>
+<li><code>game/mapping/mapview/scene.py</code></li>
+<li><code>game/screens/core/map_screen/__init__.py</code></li>
+<li><code>game/screens/core/map_screen/base.py</code></li>
+<li><code>game/screens/core/map_screen/map_view.py</code></li>
+<li><code>game/screens/core/map_screen/side.py</code></li>
+<li><code>game/world/mapdata.py</code></li>
+<li><code>game/world/settlements.py</code></li>
+<li><code>tests/test_map_audit.py</code></li>
+<li><code>tests/test_map_features.py</code></li>
+</ul>
+</section>
+<section class="component" id="comp-6">
+<h3>game/core (6)
+ <a href="#comp-6-children">[Expand]</a>
+</h3>
+<p>game/core groups 9 files (py) around data_dir, saves_dir, settings_path, write_json_atomic, __getattr__. SettingsStore: ``path=None`` означает стандартный ``settings_path()`` на момент вызова;</p>
+<h4>Related Classes/Methods:</h4>
+<ul class="references">
+<li><code>game/core/storage.py::data_dir#L18-L26</code></li>
+<li><code>game/core/storage.py::saves_dir#L27-L34</code></li>
+<li><code>game/core/storage.py::settings_path#L35-L40</code></li>
+<li><code>game/core/storage.py::write_json_atomic#L41-L61</code></li>
+<li><code>game/app.py::__getattr__#L12-L17</code></li>
+<li><code>game/app.py::__dir__#L18-L19</code></li>
+<li><code>game/core/settings.py::Settings#L17-L21</code></li>
+<li><code>game/core/settings.py::to_dict#L22-L27</code></li>
+</ul>
+<h4 id="comp-6-children">Sub-components</h4>
+<div class="cb-wrap"><svg id="cb-sub-comp-6" class="cb-diagram" viewBox="0 0 830 412" role="img" aria-label="Component diagram"><defs><marker id="cb-sub-comp-6-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="cb-arrow"/></marker></defs><path d="M310.0 107.0 C415.0 107.0 415.0 206.0 520.0 206.0" class="cb-edge" marker-end="url(#cb-sub-comp-6-arrow)" style="stroke-width:2.5"/><text x="415.0" y="148.5" class="cb-edge-label">depends on</text><text x="415.0" y="162.5" class="cb-edge-sub">0 calls · 1 imports</text><path d="M310.0 305.0 C415.0 305.0 415.0 206.0 520.0 206.0" class="cb-edge" marker-end="url(#cb-sub-comp-6-arrow)" style="stroke-width:5.0"/><text x="415.0" y="247.5" class="cb-edge-label">calls into</text><text x="415.0" y="261.5" class="cb-edge-sub">28 calls · 7 imports</text><g class="cb-node" data-desc="game groups 4 files (py) around data_dir, saves_dir, settings_path, write_json_atomic, __getattr__. SettingsStore: ``path=None`` означает стандартный ``settings_path()`` на момент вызова;"><a href="#comp-6-1"><rect x="520.0" y="139.0" width="270" height="134" rx="10" stroke="#94a3b8" stroke-width="2.5"/><text x="534.0" y="163.0" class="cb-node-label">game</text><text x="534.0" y="179.0" class="cb-node-sub">4 files · 16 symbols</text><circle cx="540.0" cy="191.0" r="4" fill="#94a3b8"/><text x="550.0" y="195.0" class="cb-node-layer">utility</text><text x="534.0" y="211.0" class="cb-node-sym">data_dir</text><text x="534.0" y="225.0" class="cb-node-sym">saves_dir</text><text x="534.0" y="239.0" class="cb-node-sym">settings_path</text><text x="534.0" y="253.0" class="cb-node-sub">+13 more</text></a></g><g class="cb-node" data-desc="root groups 1 files (py) around main. main: Запускает приложение и корректно обрабатывает Ctrl+C."><a href="#comp-6-2"><rect x="40.0" y="40.0" width="270" height="134" rx="10" stroke="#94a3b8" stroke-width="2.5"/><text x="54.0" y="64.0" class="cb-node-label">root</text><text x="54.0" y="80.0" class="cb-node-sub">1 files · 1 symbols</text><circle cx="60.0" cy="92.0" r="4" fill="#94a3b8"/><text x="70.0" y="96.0" class="cb-node-layer">utility</text><text x="54.0" y="112.0" class="cb-node-sym">main</text></a></g><g class="cb-node" data-desc="tests groups 4 files (py) around data_dir, app, click, _click, press. Общие фикстуры тестов: изолированные данные, headless pygame, помощники."><a href="#comp-6-3"><rect x="40.0" y="238.0" width="270" height="134" rx="10" stroke="#fb923c" stroke-width="2.5"/><text x="54.0" y="262.0" class="cb-node-label">tests</text><text x="54.0" y="278.0" class="cb-node-sub">4 files · 66 symbols</text><circle cx="60.0" cy="290.0" r="4" fill="#fb923c"/><text x="70.0" y="294.0" class="cb-node-layer">testing</text><text x="54.0" y="310.0" class="cb-node-sym">data_dir</text><text x="54.0" y="324.0" class="cb-node-sym">app</text><text x="54.0" y="338.0" class="cb-node-sym">click</text><text x="54.0" y="352.0" class="cb-node-sub">+63 more</text></a></g></svg></div>
+<h5 id="comp-6-1">game (6.1)</h5>
+<p>game groups 4 files (py) around data_dir, saves_dir, settings_path, write_json_atomic, __getattr__. SettingsStore: ``path=None`` означает стандартный ``settings_path()`` на момент вызова;</p>
+<h5 id="comp-6-2">root (6.2)</h5>
+<p>root groups 1 files (py) around main. main: Запускает приложение и корректно обрабатывает Ctrl+C.</p>
+<h5 id="comp-6-3">tests (6.3)</h5>
+<p>tests groups 4 files (py) around data_dir, app, click, _click, press. Общие фикстуры тестов: изолированные данные, headless pygame, помощники.</p>
+<h4>Files</h4>
+<ul class="references">
+<li><code>game/app.py</code></li>
+<li><code>game/core/settings.py</code></li>
+<li><code>game/core/storage.py</code></li>
+<li><code>game/map_audit.py</code></li>
+<li><code>main.py</code></li>
+<li><code>tests/conftest.py</code></li>
+<li><code>tests/test_app_flow.py</code></li>
+<li><code>tests/test_package_layout.py</code></li>
+<li><code>tests/test_saves.py</code></li>
+</ul>
+</section>
+<section class="component" id="comp-7">
+<h3>game/screens/command/military (7)
+</h3>
+<p>game/screens/command/military groups 8 files (py) around MilitaryScreenBase, __init__, _build_tabs, _set_button_label, _context. ruff: noqa: F401</p>
+<h4>Related Classes/Methods:</h4>
+<ul class="references">
+<li><code>game/screens/command/military/base.py::MilitaryScreenBase#L59-L61</code></li>
+<li><code>game/screens/command/military/base.py::__init__#L62-L293</code></li>
+<li><code>game/screens/command/military/base.py::_build_tabs#L294-L338</code></li>
+<li><code>game/screens/command/military/base.py::_set_button_label#L339-L347</code></li>
+<li><code>game/screens/command/military/base.py::_context#L348-L354</code></li>
+<li><code>game/screens/command/military/base.py::_sync_tabs#L355-L358</code></li>
+<li><code>game/screens/command/military/base.py::_district_keys#L359-L365</code></li>
+<li><code>game/screens/command/military/base.py::_selected_district#L366-L372</code></li>
+</ul>
+<h4>Files</h4>
+<ul class="references">
+<li><code>game/army/__init__.py</code></li>
+<li><code>game/army/military/__init__.py</code></li>
+<li><code>game/screens/command/military/__init__.py</code></li>
+<li><code>game/screens/command/military/base.py</code></li>
+<li><code>game/screens/command/military/draw.py</code></li>
+<li><code>game/screens/command/military/events.py</code></li>
+<li><code>game/screens/command/military/layout.py</code></li>
+<li><code>game/society/__init__.py</code></li>
+</ul>
+</section>
+<section class="component" id="comp-8">
+<h3>game/presentation (8)
+</h3>
+<p>game/presentation groups 2 files (py) around asset_path, clear_cache, raw, exists, coat_file. Таблицы ассетов: координаты спрайтов, пути гербов и значки.  Выделено из...</p>
+<h4>Related Classes/Methods:</h4>
+<ul class="references">
+<li><code>game/presentation/assets.py::asset_path#L65-L70</code></li>
+<li><code>game/presentation/assets.py::clear_cache#L71-L88</code></li>
+<li><code>game/presentation/assets.py::raw#L89-L118</code></li>
+<li><code>game/presentation/assets.py::exists#L119-L124</code></li>
+<li><code>game/presentation/assets.py::coat_file#L125-L144</code></li>
+<li><code>game/presentation/assets.py::coat#L145-L158</code></li>
+<li><code>game/presentation/assets.py::nation_icon#L159-L164</code></li>
+<li><code>game/presentation/assets.py::nation_sprite#L165-L170</code></li>
+</ul>
+<h4>Files</h4>
+<ul class="references">
+<li><code>game/presentation/asset_tables.py</code></li>
+<li><code>game/presentation/assets.py</code></li>
+</ul>
+</section>
+<footer>Generated offline from static analysis &middot; 6df9cd4b056d</footer>
+</main>
+<div id="cb-tip" role="tooltip"></div>
+<script>
+(function(){
+"use strict";
+try{var s=localStorage.getItem("readmenator-theme");if(s==="light"||s==="dark")document.documentElement.setAttribute("data-theme",s);}catch(e){}
+document.getElementById("cb-theme").addEventListener("click",function(){
+  var r=document.documentElement,n=r.getAttribute("data-theme")==="light"?"dark":"light";
+  r.setAttribute("data-theme",n);try{localStorage.setItem("readmenator-theme",n);}catch(e){}
+});
+var tip=document.getElementById("cb-tip");
+document.querySelectorAll(".cb-node").forEach(function(g){
+  g.addEventListener("mousemove",function(ev){
+    var d=g.getAttribute("data-desc");
+    if(!d){tip.style.display="none";return;}
+    tip.textContent=d;tip.style.display="block";
+    tip.style.left=Math.min(window.innerWidth-330,ev.clientX+12)+"px";
+    tip.style.top=(ev.clientY+14)+"px";
+  });
+  g.addEventListener("mouseleave",function(){tip.style.display="none";});
+});
+document.querySelectorAll("svg.cb-diagram").forEach(function(svg){
+  var vb=svg.viewBox.baseVal,home={x:vb.x,y:vb.y,w:vb.width,h:vb.height},drag=null;
+  function set(x,y,w,h){svg.setAttribute("viewBox",x+" "+y+" "+w+" "+h);}
+  function cur(){var v=svg.viewBox.baseVal;return {x:v.x,y:v.y,w:v.width,h:v.height};}
+  svg.addEventListener("pointerdown",function(ev){drag={x:ev.clientX,y:ev.clientY,v:cur()};svg.setPointerCapture(ev.pointerId);});
+  svg.addEventListener("pointermove",function(ev){
+    if(!drag)return;
+    var r=svg.getBoundingClientRect(),k=drag.v.w/r.width;
+    set(drag.v.x-(ev.clientX-drag.x)*k,drag.v.y-(ev.clientY-drag.y)*k,drag.v.w,drag.v.h);
+  });
+  svg.addEventListener("pointerup",function(){drag=null;});
+  svg.addEventListener("wheel",function(ev){
+    ev.preventDefault();
+    var v=cur(),r=svg.getBoundingClientRect(),f=Math.exp(ev.deltaY*0.0012);
+    var mx=v.x+(ev.clientX-r.left)/r.width*v.w,my=v.y+(ev.clientY-r.top)/r.height*v.h;
+    var w=Math.min(home.w*4,Math.max(home.w/8,v.w*f)),h=w*v.h/v.w;
+    set(mx-(mx-v.x)*w/v.w,my-(my-v.y)*h/v.h,w,h);
+  },{passive:false});
+  svg._home=home;svg._set=set;
+});
+document.getElementById("cb-reset").addEventListener("click",function(){
+  var svg=document.getElementById("cb-diagram");if(!svg)return;var h=svg._home;svg._set(h.x,h.y,h.w,h.h);
+});
+document.getElementById("cb-fit").addEventListener("click",function(){
+  var svg=document.getElementById("cb-diagram");if(!svg)return;var h=svg._home;svg._set(h.x,h.y,h.w,h.h);
+});
+document.getElementById("cb-png").addEventListener("click",function(){
+  var svg=document.getElementById("cb-diagram");if(!svg)return;
+  try{
+    var data=new XMLSerializer().serializeToString(svg);
+    var img=new Image();
+    img.onload=function(){
+      var c=document.createElement("canvas"),k=2;
+      c.width=svg.viewBox.baseVal.width*k;c.height=svg.viewBox.baseVal.height*k;
+      var x=c.getContext("2d");x.fillStyle="#020617";x.fillRect(0,0,c.width,c.height);
+      x.drawImage(img,0,0,c.width,c.height);
+      var a=document.createElement("a");a.download="component-diagram.png";a.href=c.toDataURL("image/png");a.click();
+    };
+    img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(data);
+  }catch(e){}
+});
+})();
+</script>
+
+</body>
+</html>

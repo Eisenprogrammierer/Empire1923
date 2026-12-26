@@ -1,0 +1,835 @@
+{
+  "screen": {
+    "header": "Министерство обороны",
+    "subtitle": "Военные округа, конструктор подразделений и офицерские академии",
+    "state_hint": "Ход {turn} · {date} · округов: {districts} · подразделений: {formations} · офицеров: {officers} · генералов: {generals}",
+    "scroll_hint": "ЛКМ — выбор · колесо мыши — прокрутка",
+    "no_game": "Нет активной партии.",
+    "tabs": [
+      {
+        "key": "constructor",
+        "title": "Конструктор",
+        "icon": "delapouite/i-beam"
+      },
+      {
+        "key": "academies",
+        "title": "Академии",
+        "icon": "delapouite/barracks"
+      }
+    ],
+    "initial_tab": "constructor",
+    "district_title": "Военный округ",
+    "available_title": "Свободные боевые единицы",
+    "formations_title": "Подразделения округа",
+    "composition_title": "Состав подразделения",
+    "types_title": "Типы подразделений",
+    "cost_label": "Цена",
+    "personnel_label": "Численность",
+    "power_label": "Сила",
+    "status_label": "Укомплектованность",
+    "modifiers_label": "Модификаторы",
+    "no_formations": "В округе пока нет подразделений.",
+    "no_available": "В округе нет свободных боевых единиц — купите их в разделах «Армия» или «Проекты».",
+    "no_district": "Нет доступных округов.",
+    "select_type": "Выберите тип подразделения.",
+    "academies_title": "Офицерские академии",
+    "academy_pool": "Резерв выпускников: офицеров — {officers}, генералов — {generals}.",
+    "academy_open_label": "Открыть",
+    "academy_active_label": "Действует",
+    "academy_open_format": "Открытие: {price} · содержание {upkeep} зол./ход · цикл {cycle} х.",
+    "academy_cycle_format": "До выпуска: {turns} х. · за цикл: офицеров {officers}, генералов {generals}",
+    "academy_closed_format": "Ожидает открытия · цикл {cycle} х. · за цикл: офицеров {officers}, генералов {generals}",
+    "assign_officer_label": "Назначить офицера",
+    "assign_general_label": "Назначить генерала",
+    "create_label": "Сформировать",
+    "create_cost_format": "Цена: {price}",
+    "scale_label": "Численность",
+    "district_hint": "Округ: {district} · провинция: {province}",
+    "free_units_format": "{name} ×{count}",
+    "no_modifiers": "нет",
+    "formation_line_format": "{name} · {type} · {status}",
+    "status_line_format": "{status} · {personnel} чел. · сила {power}",
+    "selected_units_label": "Выбрано",
+    "academy_owned_bonus": "Выпускники академии сразу получают звание офицера или генерала.",
+    "battle_title": "Боевые действия",
+    "battle_hint": "Атаковать можно только соседний вражеский округ силами выбранного округа.",
+    "attack_button": "Атаковать соседний округ",
+    "attack_target_format": "Цель: {province}",
+    "no_attack_target": "Нет соседнего вражеского округа.",
+    "academy_upkeep_format": "Содержание: {upkeep} зол./ход · цикл {cycle} х.",
+    "move_label": "Перевести",
+    "composition_sex_format": "Пол: {value}",
+    "composition_age_format": "Возраст: {value}",
+    "share_format": "{label} {percent}%",
+    "share_separator": " · ",
+    "profile_format": "{sex} · {age} · ум: {intelligence} · сила: {strength}",
+    "shares_title": "Пропорции подразделения",
+    "shares_step_label": "Шаг",
+    "shares_step_placeholder": "10",
+    "shares_preset_sex_label": "Пол: пресет",
+    "shares_preset_age_label": "Возраст: пресет",
+    "share_decrease_label": "−",
+    "share_increase_label": "+",
+    "composition_base_only": "Пропорции пола и возраста задаются для базовых подразделений."
+  },
+  "rules": {
+    "squad_staff_size": 10,
+    "starting_age": 3,
+    "starting_battles": 0,
+    "default_district": "golden_harbor",
+    "unknown_district_name": "{province} · военный округ",
+    "unknown_district_description": "{province} — военный округ Империи.",
+    "max_name_number": 999,
+    "formation_name_format": "{name} №{number}",
+    "redeploy_money_cost": 10,
+    "redeploy_mana_cost": 0
+  },
+  "modifiers": {
+    "order": [
+      "recruit",
+      "soldier",
+      "nco",
+      "officer",
+      "general"
+    ],
+    "recruit_max_age": 0,
+    "nco_min_age": 3,
+    "officer_battles_more_than": 3,
+    "general_battles_more_than": 10,
+    "labels": {
+      "recruit": "Рекрут",
+      "soldier": "Солдат",
+      "nco": "Унтер-офицер",
+      "officer": "Офицер",
+      "general": "Генерал"
+    },
+    "descriptions": {
+      "recruit": "Только что куплен и ещё не прошёл службу.",
+      "soldier": "Куплен недавно: уже освоился в строю.",
+      "nco": "Куплен давно и способен командовать отделением.",
+      "officer": "Унтер-офицер, прошедший более трёх боёв, или выпускник академии.",
+      "general": "Офицер, прошедший более десяти боёв, или выпускник второго курса академии."
+    },
+    "multipliers": {
+      "recruit": 0.8,
+      "soldier": 1.0,
+      "nco": 1.2,
+      "officer": 1.5,
+      "general": 1.8
+    }
+  },
+  "statuses": {
+    "insufficient": {
+      "label": "Недостаточно",
+      "description": "Недостаточная численность: серьёзная нужда в унтер-офицерах.",
+      "multiplier": 0.8
+    },
+    "optimal": {
+      "label": "Оптимально",
+      "description": "Оптимальная укомплектованность подразделения.",
+      "multiplier": 1.0
+    },
+    "excess": {
+      "label": "Избыток",
+      "description": "Избыточная численность: слишком много солдат на одного унтер-офицера.",
+      "multiplier": 0.9
+    }
+  },
+  "rps": {
+    "classes": {
+      "infantry": "Пехота",
+      "cavalry": "Кавалерия",
+      "artillery": "Артиллерия",
+      "armor": "Бронетехника",
+      "air": "Авиация",
+      "air_defense": "Противовоздушная оборона",
+      "naval": "Надводный флот",
+      "submarine": "Подводные силы",
+      "support": "Инженеры и тыл",
+      "magic": "Боевая магия",
+      "security": "Охрана и сыск"
+    },
+    "advantage_multiplier": 1.5,
+    "weakness_multiplier": 0.75,
+    "neutral_multiplier": 1.0
+  },
+  "placement": {
+    "land": [
+      "plains",
+      "forest",
+      "mountains",
+      "river",
+      "lake",
+      "coast"
+    ],
+    "small_ship": [
+      "river",
+      "lake",
+      "coast"
+    ],
+    "capital_ship": [
+      "coast",
+      "sea",
+      "ocean"
+    ],
+    "aircraft_land": [
+      "plains",
+      "forest",
+      "mountains"
+    ],
+    "aircraft_water": [
+      "river",
+      "lake",
+      "coast",
+      "sea",
+      "ocean"
+    ],
+    "aircraft_carriers": [
+      "carrier"
+    ]
+  },
+  "districts": [
+    {
+      "province": "ash_fields",
+      "name": "Бранденбургский военный округ",
+      "description": "Бранденбург — равнинный округ, удобный для манёвра и развёртывания пехоты."
+    },
+    {
+      "province": "silver_ford",
+      "name": "Рейнский военный округ",
+      "description": "Рейнский Фронт — речной округ с переправами, мостами и речной флотилией."
+    },
+    {
+      "province": "golden_harbor",
+      "name": "Столичный военный округ Берруна",
+      "description": "Беррун — равнинный округ, удобный для манёвра и развёртывания пехоты."
+    },
+    {
+      "province": "thorn_pass",
+      "name": "Парижский военный округ",
+      "description": "Паризии — равнинный округ, удобный для манёвра и развёртывания пехоты."
+    },
+    {
+      "province": "obsidian_watch",
+      "name": "Верденский военный округ",
+      "description": "Верден — горный округ, дающий обороняющимся преимущество высоты."
+    },
+    {
+      "province": "gloom_forest",
+      "name": "Баварский военный округ",
+      "description": "Баварский Лес — лесистый округ, где важны разведка и прикрытие флангов."
+    },
+    {
+      "province": "lake_land",
+      "name": "Боденский военный округ",
+      "description": "Боденское Озеро — озёрный округ, пригодный для малых судов и гидроавиации."
+    },
+    {
+      "province": "stone_march",
+      "name": "Швабский военный округ",
+      "description": "Швабия — горный округ, дающий обороняющимся преимущество высоты."
+    },
+    {
+      "province": "free_gallen",
+      "name": "Лондиниумский военный округ",
+      "description": "Лондиниум — равнинный округ, удобный для манёвра и развёртывания пехоты."
+    },
+    {
+      "province": "laurel_coast",
+      "name": "Австрийский военный округ",
+      "description": "Австрийская Марка — горный округ, дающий обороняющимся преимущество высоты."
+    },
+    {
+      "province": "east_march",
+      "name": "Варшавский военный округ",
+      "description": "Варшава — равнинный округ, удобный для манёвра и развёртывания пехоты."
+    },
+    {
+      "province": "midnight_woods",
+      "name": "Стокгольмский военный округ",
+      "description": "Стокгольм — прибрежный округ с портами, доками и стоянками флота."
+    },
+    {
+      "province": "emerald_isle",
+      "name": "Ирландский военный округ",
+      "description": "Ирландия — лесистый округ, где важны разведка и прикрытие флангов."
+    },
+    {
+      "province": "lapland_frost",
+      "name": "Лапландский военный округ",
+      "description": "Лапландия — лесистый округ, где важны разведка и прикрытие флангов."
+    },
+    {
+      "province": "russy_heartland",
+      "name": "Московский военный округ",
+      "description": "Москва — равнинный округ, удобный для манёвра и развёртывания пехоты."
+    },
+    {
+      "province": "roman_heartland",
+      "name": "Римский военный округ",
+      "description": "Рома — прибрежный округ с портами, доками и стоянками флота."
+    },
+    {
+      "province": "dacia_heartland",
+      "name": "Бухарестский военный округ",
+      "description": "Бухарест — равнинный округ, удобный для манёвра и развёртывания пехоты."
+    },
+    {
+      "province": "waldstatte_heartland",
+      "name": "Бернский военный округ",
+      "description": "Берн — горный округ, дающий обороняющимся преимущество высоты."
+    }
+  ],
+  "formations_order": [
+    "squad",
+    "platoon",
+    "company",
+    "battalion",
+    "regiment",
+    "brigade",
+    "division",
+    "corps",
+    "army",
+    "naval_squadron",
+    "naval_fleet",
+    "air_squadron",
+    "air_fleet"
+  ],
+  "formations": {
+    "squad": {
+      "name": "Отделение",
+      "description": "Базовое подразделение из купленных боевых единиц. Численность считается от штатного отделения; нехватка унтер-офицеров делает его недостаточным, а перевес солдат над унтер-офицерами — избыточным.",
+      "icon": "skoll/walther-ppk",
+      "domain": "land",
+      "base": true,
+      "child_type": "",
+      "optimal_min": 5,
+      "optimal_max": 8,
+      "max_soldiers_per_nco": 4,
+      "money_cost": 20,
+      "mana_cost": 0
+    },
+    "platoon": {
+      "name": "Взвод",
+      "description": "Объединяет несколько отделений в единый манёвренный кулак.",
+      "icon": "delapouite/tower-flag",
+      "domain": "land",
+      "base": false,
+      "child_type": "squad",
+      "optimal_min": 3,
+      "optimal_max": 4,
+      "max_soldiers_per_nco": 0,
+      "money_cost": 60,
+      "mana_cost": 0
+    },
+    "company": {
+      "name": "Рота",
+      "description": "Несколько взводов под общим командованием ротного офицера.",
+      "icon": "delapouite/knight-banner",
+      "domain": "land",
+      "base": false,
+      "child_type": "platoon",
+      "optimal_min": 3,
+      "optimal_max": 4,
+      "max_soldiers_per_nco": 0,
+      "money_cost": 120,
+      "mana_cost": 0
+    },
+    "battalion": {
+      "name": "Батальон",
+      "description": "Основная тактическая часть из рот, способная держать участок фронта.",
+      "icon": "delapouite/medieval-barracks",
+      "domain": "land",
+      "base": false,
+      "child_type": "company",
+      "optimal_min": 3,
+      "optimal_max": 5,
+      "max_soldiers_per_nco": 0,
+      "money_cost": 250,
+      "mana_cost": 0
+    },
+    "regiment": {
+      "name": "Полк",
+      "description": "Полк сводит батальоны и усиливает их огнём и тылом.",
+      "icon": "skoll/allied-star",
+      "domain": "land",
+      "base": false,
+      "child_type": "battalion",
+      "optimal_min": 3,
+      "optimal_max": 5,
+      "max_soldiers_per_nco": 0,
+      "money_cost": 450,
+      "mana_cost": 10
+    },
+    "brigade": {
+      "name": "Бригада",
+      "description": "Тактическое соединение из полков для самостоятельной задачи.",
+      "icon": "delapouite/military-fort",
+      "domain": "land",
+      "base": false,
+      "child_type": "regiment",
+      "optimal_min": 2,
+      "optimal_max": 4,
+      "max_soldiers_per_nco": 0,
+      "money_cost": 700,
+      "mana_cost": 15
+    },
+    "division": {
+      "name": "Дивизия",
+      "description": "Крупное общевойсковое соединение из бригад.",
+      "icon": "skoll/balkenkreuz",
+      "domain": "land",
+      "base": false,
+      "child_type": "brigade",
+      "optimal_min": 2,
+      "optimal_max": 4,
+      "max_soldiers_per_nco": 0,
+      "money_cost": 1000,
+      "mana_cost": 25
+    },
+    "corps": {
+      "name": "Корпус",
+      "description": "Оперативное объединение дивизий на отдельном направлении.",
+      "icon": "delapouite/siege-tower",
+      "domain": "land",
+      "base": false,
+      "child_type": "division",
+      "optimal_min": 2,
+      "optimal_max": 4,
+      "max_soldiers_per_nco": 0,
+      "money_cost": 1500,
+      "mana_cost": 40
+    },
+    "army": {
+      "name": "Армия",
+      "description": "Высшее сухопутное объединение Империи из корпусов.",
+      "icon": "lorc/flying-flag",
+      "domain": "land",
+      "base": false,
+      "child_type": "corps",
+      "optimal_min": 2,
+      "optimal_max": 5,
+      "max_soldiers_per_nco": 0,
+      "money_cost": 2200,
+      "mana_cost": 60
+    },
+    "naval_squadron": {
+      "name": "Эскадра",
+      "description": "Базовое морское соединение из кораблей и вспомогательных судов округа.",
+      "icon": "delapouite/ship-wheel",
+      "domain": "sea",
+      "base": true,
+      "child_type": "",
+      "optimal_min": 3,
+      "optimal_max": 6,
+      "max_soldiers_per_nco": 4,
+      "money_cost": 80,
+      "mana_cost": 0
+    },
+    "naval_fleet": {
+      "name": "Морской флот",
+      "description": "Объединение эскадр для морских операций и блокады.",
+      "icon": "delapouite/floating-platforms",
+      "domain": "sea",
+      "base": false,
+      "child_type": "naval_squadron",
+      "optimal_min": 2,
+      "optimal_max": 4,
+      "max_soldiers_per_nco": 0,
+      "money_cost": 400,
+      "mana_cost": 10
+    },
+    "air_squadron": {
+      "name": "Эскадрилья",
+      "description": "Базовое воздушное подразделение из авиационной техники округа.",
+      "icon": "quoting/biplane",
+      "domain": "air",
+      "base": true,
+      "child_type": "",
+      "optimal_min": 3,
+      "optimal_max": 6,
+      "max_soldiers_per_nco": 4,
+      "money_cost": 90,
+      "mana_cost": 0
+    },
+    "air_fleet": {
+      "name": "Воздушный флот",
+      "description": "Объединение эскадрилий для господства в воздухе.",
+      "icon": "lorc/radar-sweep",
+      "domain": "air",
+      "base": false,
+      "child_type": "air_squadron",
+      "optimal_min": 2,
+      "optimal_max": 4,
+      "max_soldiers_per_nco": 0,
+      "money_cost": 420,
+      "mana_cost": 10
+    }
+  },
+  "starting_formations": [
+    {
+      "type": "squad",
+      "province": "golden_harbor",
+      "name": "Имперское отделение",
+      "units": {
+        "infantry": 4,
+        "cavalry": 1
+      }
+    }
+  ],
+  "garrisons": [
+    {
+      "province": "thorn_pass",
+      "type": "squad",
+      "name": "Гарнизон · Паризии",
+      "units": {
+        "infantry": 4,
+        "cavalry": 1
+      }
+    },
+    {
+      "province": "obsidian_watch",
+      "type": "squad",
+      "name": "Гарнизон · Верден",
+      "units": {
+        "infantry": 4,
+        "artillery": 1
+      }
+    },
+    {
+      "province": "free_gallen",
+      "type": "squad",
+      "name": "Гарнизон · Лондиниум",
+      "units": {
+        "infantry": 4,
+        "cavalry": 1
+      }
+    },
+    {
+      "province": "east_march",
+      "type": "squad",
+      "name": "Гарнизон · Варшава",
+      "units": {
+        "infantry": 4,
+        "cavalry": 1
+      }
+    },
+    {
+      "province": "midnight_woods",
+      "type": "squad",
+      "name": "Гарнизон · Стокгольм",
+      "units": {
+        "infantry": 4,
+        "cavalry": 1
+      }
+    },
+    {
+      "province": "emerald_isle",
+      "type": "squad",
+      "name": "Гарнизон · Ирландия",
+      "units": {
+        "infantry": 4,
+        "cavalry": 1
+      }
+    },
+    {
+      "province": "lapland_frost",
+      "type": "squad",
+      "name": "Гарнизон · Лапландия",
+      "units": {
+        "infantry": 4,
+        "cavalry": 1
+      }
+    },
+    {
+      "province": "russy_heartland",
+      "type": "squad",
+      "name": "Гарнизон · Москва",
+      "units": {
+        "infantry": 4,
+        "cavalry": 1,
+        "artillery": 1
+      }
+    },
+    {
+      "province": "roman_heartland",
+      "type": "squad",
+      "name": "Гарнизон · Рома",
+      "units": {
+        "infantry": 4,
+        "artillery": 1
+      }
+    },
+    {
+      "province": "dacia_heartland",
+      "type": "squad",
+      "name": "Гарнизон · Бухарест",
+      "units": {
+        "infantry": 4,
+        "cavalry": 1
+      }
+    },
+    {
+      "province": "waldstatte_heartland",
+      "type": "squad",
+      "name": "Гарнизон · Берн",
+      "units": {
+        "infantry": 4,
+        "artillery": 1
+      }
+    }
+  ],
+  "academies_order": [
+    "imperial_academy",
+    "naval_academy",
+    "air_academy"
+  ],
+  "academies": {
+    "imperial_academy": {
+      "name": "Императорская военная академия",
+      "description": "Готовит кадровых офицеров и генералов для сухопутных войск. Каждый учебный цикл выпускает офицеров и слушателей второго курса.",
+      "icon": "delapouite/barracks",
+      "province": "golden_harbor",
+      "domain": "land",
+      "money_cost": 300,
+      "mana_cost": 0,
+      "upkeep": 12,
+      "cycle_turns": 3,
+      "officers_per_cycle": 2,
+      "generals_per_cycle": 1
+    },
+    "naval_academy": {
+      "name": "Морская академия",
+      "description": "Обучает офицеров флота и подводных сил на берегах Боденского озера.",
+      "icon": "caro-asercion/astrolabe",
+      "province": "lake_land",
+      "domain": "sea",
+      "money_cost": 350,
+      "mana_cost": 0,
+      "upkeep": 14,
+      "cycle_turns": 3,
+      "officers_per_cycle": 2,
+      "generals_per_cycle": 1
+    },
+    "air_academy": {
+      "name": "Воздушная академия",
+      "description": "Готовит офицеров и командиров эскадрилий для воздушного флота Империи.",
+      "icon": "lorc/satellite",
+      "province": "ash_fields",
+      "domain": "air",
+      "money_cost": 320,
+      "mana_cost": 0,
+      "upkeep": 13,
+      "cycle_turns": 3,
+      "officers_per_cycle": 2,
+      "generals_per_cycle": 1
+    }
+  },
+  "adjacency": {
+    "ash_fields": [
+      "east_march",
+      "gloom_forest",
+      "golden_harbor",
+      "stone_march"
+    ],
+    "silver_ford": [
+      "gloom_forest",
+      "golden_harbor",
+      "lake_land",
+      "obsidian_watch",
+      "stone_march",
+      "thorn_pass"
+    ],
+    "golden_harbor": [
+      "ash_fields",
+      "gloom_forest",
+      "lake_land",
+      "silver_ford",
+      "stone_march"
+    ],
+    "thorn_pass": [
+      "free_gallen",
+      "obsidian_watch",
+      "silver_ford"
+    ],
+    "obsidian_watch": [
+      "free_gallen",
+      "lake_land",
+      "silver_ford",
+      "stone_march",
+      "thorn_pass",
+      "waldstatte_heartland"
+    ],
+    "gloom_forest": [
+      "ash_fields",
+      "golden_harbor",
+      "lake_land",
+      "laurel_coast",
+      "silver_ford",
+      "stone_march",
+      "waldstatte_heartland"
+    ],
+    "lake_land": [
+      "gloom_forest",
+      "golden_harbor",
+      "laurel_coast",
+      "obsidian_watch",
+      "silver_ford",
+      "stone_march",
+      "waldstatte_heartland"
+    ],
+    "stone_march": [
+      "ash_fields",
+      "gloom_forest",
+      "golden_harbor",
+      "lake_land",
+      "laurel_coast",
+      "obsidian_watch",
+      "silver_ford",
+      "waldstatte_heartland"
+    ],
+    "free_gallen": [
+      "emerald_isle",
+      "obsidian_watch",
+      "thorn_pass"
+    ],
+    "laurel_coast": [
+      "gloom_forest",
+      "lake_land",
+      "roman_heartland",
+      "stone_march"
+    ],
+    "east_march": [
+      "ash_fields",
+      "russy_heartland"
+    ],
+    "midnight_woods": [
+      "lapland_frost"
+    ],
+    "emerald_isle": [
+      "free_gallen"
+    ],
+    "lapland_frost": [
+      "midnight_woods"
+    ],
+    "russy_heartland": [
+      "east_march"
+    ],
+    "roman_heartland": [
+      "laurel_coast"
+    ],
+    "dacia_heartland": [],
+    "waldstatte_heartland": [
+      "gloom_forest",
+      "lake_land",
+      "obsidian_watch",
+      "stone_march"
+    ]
+  },
+  "battle": {
+    "attack_weight": 1.0,
+    "defense_weight": 1.0,
+    "terrain_defense": {
+      "plains": 0.0,
+      "forest": 0.15,
+      "mountains": 0.3,
+      "coast": 0.1,
+      "lake": 0.05,
+      "river": 0.2
+    },
+    "messages": {
+      "won": "Войска заняли военный округ {province}: {attacker_power} против {defender_power}.",
+      "lost": "Наступление на округ {province} отбито: {attacker_power} против {defender_power}.",
+      "unit_battle_line": "{formation} участвует в бою за {province}."
+    },
+    "reasons": {
+      "unknown_province": "Провинция не найдена.",
+      "unknown_formation": "Неизвестный тип подразделения.",
+      "unknown_district": "Военный округ не найден.",
+      "not_yours": "Это чужой военный округ.",
+      "not_adjacent": "Округ не граничит с выбранным округом.",
+      "same_district": "Нельзя атаковать собственный округ.",
+      "no_attacker": "В округе нет подразделений для наступления.",
+      "no_defender": "В округе нет подразделений для обороны.",
+      "not_enough_gold": "Не хватает золота: нужно {cost}.",
+      "not_enough_mana": "Не хватает маны: нужно {cost}.",
+      "empty_selection": "Выберите хотя бы одну боевую единицу или дочернее подразделение.",
+      "unavailable_unit": "В округе не хватает свободных боевых единиц «{name}».",
+      "wrong_domain": "Боевая единица «{name}» не подходит для этого типа подразделения.",
+      "wrong_child": "Дочернее подразделение «{name}» не подходит для этого типа.",
+      "already_assigned": "Боевая единица или подразделение уже входит в другое формирование.",
+      "unknown_academy": "Академия не найдена.",
+      "academy_active": "Академия уже действует.",
+      "academy_province_missing": "Провинция академии недоступна.",
+      "no_graduates": "В резерве нет выпускников нужного звания.",
+      "no_promotion_target": "В подразделении нет бойца, которому можно присвоить это звание.",
+      "placement_forbidden": "Размещение «{name}» запрещено в этом округе: {terrain}.",
+      "no_valid_district": "Нет подходящего округа для размещения «{name}».",
+      "defender_cannot_attack": "Обороняющееся подразделение не может наступать.",
+      "wrong_district": "Подразделение находится в другом военном округе.",
+      "move_child_forbidden": "Переводить можно только корневое подразделение.",
+      "invalid_composition": "Пропорции пола или возраста указаны неверно.",
+      "composition_mismatch": "Состав бойцов не соответствует выбранным пропорциям пола и возраста."
+    },
+    "placement_reasons": {
+      "land": "сухопутные войска размещаются на суше.",
+      "small_ship": "малые корабли — только в речных, озёрных и прибрежных провинциях.",
+      "capital_ship": "большие корабли и субмарины — только в прибрежных, морских и океанических провинциях.",
+      "aircraft": "авиация размещается на земле или на воде при наличии авианосца."
+    },
+    "battle_rule_note": "Обороняющийся не может наступать: формирования защищающегося округа никогда не назначаются атакующей стороной.",
+    "winner_loss_ratio": 0.1,
+    "loser_loss_ratio": 0.25
+  },
+  "messages": {
+    "formation_created": "Сформировано подразделение «{name}» в округе {district}.",
+    "academy_opened": "Открыта {name} в провинции {province}.",
+    "academy_graduates": "{name}: выпуск — офицеров +{officers}, генералов +{generals}.",
+    "officer_assigned": "В подразделении «{formation}» назначен офицер-выпускник.",
+    "general_assigned": "В подразделении «{formation}» назначен генерал-выпускник.",
+    "formation_disbanded": "Подразделение «{name}» расформировано, бойцы возвращены в округ.",
+    "academy_upkeep_turn": "Содержание академий: −{upkeep} зол./ход.",
+    "formation_moved": "Подразделение «{name}» переведено в округ {district}."
+  },
+  "readiness": {
+    "order": [
+      "noncombatant",
+      "civilian",
+      "militia",
+      "recruit",
+      "cadre",
+      "soldier",
+      "warrior"
+    ],
+    "labels": {
+      "noncombatant": "Небоеспособные",
+      "civilian": "Гражданские",
+      "militia": "Ополченцы",
+      "recruit": "Рекруты",
+      "cadre": "Кадровики",
+      "soldier": "Солдаты",
+      "warrior": "Воины"
+    },
+    "descriptions": {
+      "noncombatant": "Инвалиды и умственно отсталые — не годны к службе.",
+      "civilian": "Способны воевать после подготовки, но в армии не служат.",
+      "militia": "Прошли минимальные курсы ополчения.",
+      "recruit": "Проходят военную учёбу.",
+      "cadre": "Прошли учёбу и готовы к войне, но ещё не воевали.",
+      "soldier": "Прошли боевое крещение.",
+      "warrior": "Ветераны, прошедшие более десяти боёв."
+    },
+    "weights": {
+      "civilian": 0.66,
+      "militia": 0.12,
+      "recruit": 0.08,
+      "cadre": 0.06,
+      "soldier": 0.05,
+      "warrior": 0.03
+    },
+    "army_weight": 0.01,
+    "graduate_weight": 0.02,
+    "battle_weight": 0.005,
+    "warrior_battles_more_than": 10
+  }
+}

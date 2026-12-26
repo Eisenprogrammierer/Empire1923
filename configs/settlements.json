@@ -1,0 +1,1318 @@
+{
+  "satellites": [
+    {
+      "key": "ash_fields_s1",
+      "name": "Вальдбург",
+      "tier": "regional",
+      "owner": "player",
+      "province": "ash_fields",
+      "nx": 0.6323,
+      "ny": 0.5242
+    },
+    {
+      "key": "ash_fields_s2",
+      "name": "Штейндорф",
+      "tier": "city",
+      "owner": "player",
+      "province": "ash_fields",
+      "nx": 0.6365,
+      "ny": 0.3887
+    },
+    {
+      "key": "ash_fields_s3",
+      "name": "Розхайм",
+      "tier": "city",
+      "owner": "player",
+      "province": "ash_fields",
+      "nx": 0.5115,
+      "ny": 0.3112
+    },
+    {
+      "key": "ash_fields_s4",
+      "name": "Бернфельд",
+      "tier": "village",
+      "owner": "player",
+      "province": "ash_fields",
+      "nx": 0.5635,
+      "ny": 0.5076
+    },
+    {
+      "key": "ash_fields_s5",
+      "name": "Айзенштадт",
+      "tier": "village",
+      "owner": "player",
+      "province": "ash_fields",
+      "nx": 0.5885,
+      "ny": 0.3527
+    },
+    {
+      "key": "ash_fields_s6",
+      "name": "Зильбервальд",
+      "tier": "village",
+      "owner": "player",
+      "province": "ash_fields",
+      "nx": 0.6177,
+      "ny": 0.455
+    },
+    {
+      "key": "ash_fields_s7",
+      "name": "Морберг",
+      "tier": "village",
+      "owner": "player",
+      "province": "ash_fields",
+      "nx": 0.526,
+      "ny": 0.3804
+    },
+    {
+      "key": "ash_fields_s8",
+      "name": "Лихтбах",
+      "tier": "village",
+      "owner": "player",
+      "province": "ash_fields",
+      "nx": 0.5406,
+      "ny": 0.4606
+    },
+    {
+      "key": "silver_ford_s1",
+      "name": "Верхний Вальдбург",
+      "tier": "regional",
+      "owner": "player",
+      "province": "silver_ford",
+      "nx": 0.4323,
+      "ny": 0.3665
+    },
+    {
+      "key": "silver_ford_s2",
+      "name": "Верхний Штейндорф",
+      "tier": "city",
+      "owner": "player",
+      "province": "silver_ford",
+      "nx": 0.3656,
+      "ny": 0.4108
+    },
+    {
+      "key": "silver_ford_s3",
+      "name": "Верхний Розхайм",
+      "tier": "city",
+      "owner": "player",
+      "province": "silver_ford",
+      "nx": 0.4469,
+      "ny": 0.4357
+    },
+    {
+      "key": "silver_ford_s4",
+      "name": "Верхний Бернфельд",
+      "tier": "village",
+      "owner": "player",
+      "province": "silver_ford",
+      "nx": 0.4073,
+      "ny": 0.4163
+    },
+    {
+      "key": "silver_ford_s5",
+      "name": "Верхний Айзенштадт",
+      "tier": "village",
+      "owner": "player",
+      "province": "silver_ford",
+      "nx": 0.376,
+      "ny": 0.455
+    },
+    {
+      "key": "silver_ford_s6",
+      "name": "Верхний Зильбервальд",
+      "tier": "village",
+      "owner": "player",
+      "province": "silver_ford",
+      "nx": 0.4365,
+      "ny": 0.4772
+    },
+    {
+      "key": "silver_ford_s7",
+      "name": "Верхний Морберг",
+      "tier": "village",
+      "owner": "player",
+      "province": "silver_ford",
+      "nx": 0.4344,
+      "ny": 0.4025
+    },
+    {
+      "key": "silver_ford_s8",
+      "name": "Верхний Лихтбах",
+      "tier": "village",
+      "owner": "player",
+      "province": "silver_ford",
+      "nx": 0.4156,
+      "ny": 0.5131
+    },
+    {
+      "key": "golden_harbor_s1",
+      "name": "Нижний Вальдбург",
+      "tier": "regional",
+      "owner": "player",
+      "province": "golden_harbor",
+      "nx": 0.4365,
+      "ny": 0.2614
+    },
+    {
+      "key": "golden_harbor_s2",
+      "name": "Нижний Штейндорф",
+      "tier": "regional",
+      "owner": "player",
+      "province": "golden_harbor",
+      "nx": 0.4802,
+      "ny": 0.3887
+    },
+    {
+      "key": "golden_harbor_s3",
+      "name": "Нижний Розхайм",
+      "tier": "city",
+      "owner": "player",
+      "province": "golden_harbor",
+      "nx": 0.4573,
+      "ny": 0.3167
+    },
+    {
+      "key": "golden_harbor_s4",
+      "name": "Нижний Бернфельд",
+      "tier": "city",
+      "owner": "player",
+      "province": "golden_harbor",
+      "nx": 0.4844,
+      "ny": 0.4993
+    },
+    {
+      "key": "golden_harbor_s5",
+      "name": "Нижний Айзенштадт",
+      "tier": "city",
+      "owner": "player",
+      "province": "golden_harbor",
+      "nx": 0.5177,
+      "ny": 0.4938
+    },
+    {
+      "key": "golden_harbor_s6",
+      "name": "Нижний Зильбервальд",
+      "tier": "village",
+      "owner": "player",
+      "province": "golden_harbor",
+      "nx": 0.5281,
+      "ny": 0.4219
+    },
+    {
+      "key": "golden_harbor_s7",
+      "name": "Нижний Морберг",
+      "tier": "village",
+      "owner": "player",
+      "province": "golden_harbor",
+      "nx": 0.4677,
+      "ny": 0.278
+    },
+    {
+      "key": "golden_harbor_s8",
+      "name": "Нижний Лихтбах",
+      "tier": "village",
+      "owner": "player",
+      "province": "golden_harbor",
+      "nx": 0.4698,
+      "ny": 0.4633
+    },
+    {
+      "key": "golden_harbor_s9",
+      "name": "Виндау",
+      "tier": "village",
+      "owner": "player",
+      "province": "golden_harbor",
+      "nx": 0.474,
+      "ny": 0.4246
+    },
+    {
+      "key": "golden_harbor_s10",
+      "name": "Кёнигзее",
+      "tier": "village",
+      "owner": "player",
+      "province": "golden_harbor",
+      "nx": 0.426,
+      "ny": 0.3029
+    },
+    {
+      "key": "thorn_pass_s1",
+      "name": "Вервиль",
+      "tier": "regional",
+      "owner": "raven",
+      "province": "thorn_pass",
+      "nx": 0.2406,
+      "ny": 0.7012
+    },
+    {
+      "key": "thorn_pass_s2",
+      "name": "Лионмон",
+      "tier": "regional",
+      "owner": "raven",
+      "province": "thorn_pass",
+      "nx": 0.349,
+      "ny": 0.704
+    },
+    {
+      "key": "thorn_pass_s3",
+      "name": "Монкур",
+      "tier": "city",
+      "owner": "raven",
+      "province": "thorn_pass",
+      "nx": 0.2135,
+      "ny": 0.5104
+    },
+    {
+      "key": "thorn_pass_s4",
+      "name": "Бельфон",
+      "tier": "city",
+      "owner": "raven",
+      "province": "thorn_pass",
+      "nx": 0.2969,
+      "ny": 0.6293
+    },
+    {
+      "key": "thorn_pass_s5",
+      "name": "Рошжак",
+      "tier": "city",
+      "owner": "raven",
+      "province": "thorn_pass",
+      "nx": 0.2344,
+      "ny": 0.5961
+    },
+    {
+      "key": "thorn_pass_s6",
+      "name": "Сенсюр",
+      "tier": "village",
+      "owner": "raven",
+      "province": "thorn_pass",
+      "nx": 0.3323,
+      "ny": 0.574
+    },
+    {
+      "key": "thorn_pass_s7",
+      "name": "Шанле",
+      "tier": "village",
+      "owner": "raven",
+      "province": "thorn_pass",
+      "nx": 0.2906,
+      "ny": 0.6957
+    },
+    {
+      "key": "thorn_pass_s8",
+      "name": "Борнь",
+      "tier": "village",
+      "owner": "raven",
+      "province": "thorn_pass",
+      "nx": 0.3427,
+      "ny": 0.6404
+    },
+    {
+      "key": "thorn_pass_s9",
+      "name": "Марри",
+      "tier": "village",
+      "owner": "raven",
+      "province": "thorn_pass",
+      "nx": 0.2573,
+      "ny": 0.4882
+    },
+    {
+      "key": "thorn_pass_s10",
+      "name": "Клеран",
+      "tier": "village",
+      "owner": "raven",
+      "province": "thorn_pass",
+      "nx": 0.3156,
+      "ny": 0.4661
+    },
+    {
+      "key": "obsidian_watch_s1",
+      "name": "Верхний Вервиль",
+      "tier": "city",
+      "owner": "raven",
+      "province": "obsidian_watch",
+      "nx": 0.374,
+      "ny": 0.5629
+    },
+    {
+      "key": "obsidian_watch_s2",
+      "name": "Верхний Лионмон",
+      "tier": "city",
+      "owner": "raven",
+      "province": "obsidian_watch",
+      "nx": 0.324,
+      "ny": 0.5131
+    },
+    {
+      "key": "obsidian_watch_s3",
+      "name": "Верхний Монкур",
+      "tier": "village",
+      "owner": "raven",
+      "province": "obsidian_watch",
+      "nx": 0.3573,
+      "ny": 0.5961
+    },
+    {
+      "key": "obsidian_watch_s4",
+      "name": "Верхний Бельфон",
+      "tier": "village",
+      "owner": "raven",
+      "province": "obsidian_watch",
+      "nx": 0.3885,
+      "ny": 0.5297
+    },
+    {
+      "key": "obsidian_watch_s5",
+      "name": "Верхний Рошжак",
+      "tier": "village",
+      "owner": "raven",
+      "province": "obsidian_watch",
+      "nx": 0.3635,
+      "ny": 0.6708
+    },
+    {
+      "key": "obsidian_watch_s6",
+      "name": "Верхний Сенсюр",
+      "tier": "village",
+      "owner": "raven",
+      "province": "obsidian_watch",
+      "nx": 0.3448,
+      "ny": 0.5408
+    },
+    {
+      "key": "obsidian_watch_s7",
+      "name": "Верхний Шанле",
+      "tier": "village",
+      "owner": "raven",
+      "province": "obsidian_watch",
+      "nx": 0.3385,
+      "ny": 0.4855
+    },
+    {
+      "key": "gloom_forest_s1",
+      "name": "Новый Вальдбург",
+      "tier": "city",
+      "owner": "player",
+      "province": "gloom_forest",
+      "nx": 0.5427,
+      "ny": 0.5491
+    },
+    {
+      "key": "gloom_forest_s2",
+      "name": "Новый Штейндорф",
+      "tier": "village",
+      "owner": "player",
+      "province": "gloom_forest",
+      "nx": 0.5156,
+      "ny": 0.5934
+    },
+    {
+      "key": "gloom_forest_s3",
+      "name": "Новый Розхайм",
+      "tier": "village",
+      "owner": "player",
+      "province": "gloom_forest",
+      "nx": 0.4865,
+      "ny": 0.5795
+    },
+    {
+      "key": "gloom_forest_s4",
+      "name": "Новый Бернфельд",
+      "tier": "village",
+      "owner": "player",
+      "province": "gloom_forest",
+      "nx": 0.4802,
+      "ny": 0.5353
+    },
+    {
+      "key": "gloom_forest_s5",
+      "name": "Новый Айзенштадт",
+      "tier": "village",
+      "owner": "player",
+      "province": "gloom_forest",
+      "nx": 0.5385,
+      "ny": 0.5131
+    },
+    {
+      "key": "lake_land_s1",
+      "name": "Старый Вальдбург",
+      "tier": "city",
+      "owner": "player",
+      "province": "lake_land",
+      "nx": 0.4281,
+      "ny": 0.5574
+    },
+    {
+      "key": "lake_land_s2",
+      "name": "Старый Штейндорф",
+      "tier": "city",
+      "owner": "player",
+      "province": "lake_land",
+      "nx": 0.4427,
+      "ny": 0.5768
+    },
+    {
+      "key": "lake_land_s3",
+      "name": "Старый Розхайм",
+      "tier": "village",
+      "owner": "player",
+      "province": "lake_land",
+      "nx": 0.4573,
+      "ny": 0.538
+    },
+    {
+      "key": "lake_land_s4",
+      "name": "Старый Бернфельд",
+      "tier": "village",
+      "owner": "player",
+      "province": "lake_land",
+      "nx": 0.4448,
+      "ny": 0.5546
+    },
+    {
+      "key": "lake_land_s5",
+      "name": "Старый Айзенштадт",
+      "tier": "village",
+      "owner": "player",
+      "province": "lake_land",
+      "nx": 0.4781,
+      "ny": 0.5574
+    },
+    {
+      "key": "lake_land_s6",
+      "name": "Новый Зильбервальд",
+      "tier": "village",
+      "owner": "player",
+      "province": "lake_land",
+      "nx": 0.4698,
+      "ny": 0.5795
+    },
+    {
+      "key": "lake_land_s7",
+      "name": "Новый Морберг",
+      "tier": "village",
+      "owner": "player",
+      "province": "lake_land",
+      "nx": 0.4552,
+      "ny": 0.5795
+    },
+    {
+      "key": "stone_march_s1",
+      "name": "Северный Вальдбург",
+      "tier": "city",
+      "owner": "player",
+      "province": "stone_march",
+      "nx": 0.4594,
+      "ny": 0.4938
+    },
+    {
+      "key": "stone_march_s2",
+      "name": "Северный Штейндорф",
+      "tier": "city",
+      "owner": "player",
+      "province": "stone_march",
+      "nx": 0.451,
+      "ny": 0.4606
+    },
+    {
+      "key": "stone_march_s3",
+      "name": "Северный Розхайм",
+      "tier": "village",
+      "owner": "player",
+      "province": "stone_march",
+      "nx": 0.4677,
+      "ny": 0.5159
+    },
+    {
+      "key": "stone_march_s4",
+      "name": "Северный Бернфельд",
+      "tier": "village",
+      "owner": "player",
+      "province": "stone_march",
+      "nx": 0.426,
+      "ny": 0.5325
+    },
+    {
+      "key": "stone_march_s5",
+      "name": "Северный Айзенштадт",
+      "tier": "village",
+      "owner": "player",
+      "province": "stone_march",
+      "nx": 0.4302,
+      "ny": 0.4993
+    },
+    {
+      "key": "stone_march_s6",
+      "name": "Старый Зильбервальд",
+      "tier": "village",
+      "owner": "player",
+      "province": "stone_march",
+      "nx": 0.4448,
+      "ny": 0.4965
+    },
+    {
+      "key": "stone_march_s7",
+      "name": "Старый Морберг",
+      "tier": "village",
+      "owner": "player",
+      "province": "stone_march",
+      "nx": 0.4719,
+      "ny": 0.4855
+    },
+    {
+      "key": "free_gallen_s1",
+      "name": "Йорктон",
+      "tier": "regional",
+      "owner": "gallen",
+      "province": "free_gallen",
+      "nx": 0.2635,
+      "ny": 0.2503
+    },
+    {
+      "key": "free_gallen_s2",
+      "name": "Оксбридж",
+      "tier": "regional",
+      "owner": "gallen",
+      "province": "free_gallen",
+      "nx": 0.2781,
+      "ny": 0.3195
+    },
+    {
+      "key": "free_gallen_s3",
+      "name": "Кембфорд",
+      "tier": "city",
+      "owner": "gallen",
+      "province": "free_gallen",
+      "nx": 0.3031,
+      "ny": 0.3748
+    },
+    {
+      "key": "free_gallen_s4",
+      "name": "Бристфилд",
+      "tier": "city",
+      "owner": "gallen",
+      "province": "free_gallen",
+      "nx": 0.2156,
+      "ny": 0.3776
+    },
+    {
+      "key": "free_gallen_s5",
+      "name": "Ливервуд",
+      "tier": "city",
+      "owner": "gallen",
+      "province": "free_gallen",
+      "nx": 0.2823,
+      "ny": 0.4191
+    },
+    {
+      "key": "free_gallen_s6",
+      "name": "Манчесхолл",
+      "tier": "village",
+      "owner": "gallen",
+      "province": "free_gallen",
+      "nx": 0.2365,
+      "ny": 0.4136
+    },
+    {
+      "key": "free_gallen_s7",
+      "name": "Эдинвик",
+      "tier": "village",
+      "owner": "gallen",
+      "province": "free_gallen",
+      "nx": 0.2781,
+      "ny": 0.3582
+    },
+    {
+      "key": "free_gallen_s8",
+      "name": "Глазгейт",
+      "tier": "village",
+      "owner": "gallen",
+      "province": "free_gallen",
+      "nx": 0.2823,
+      "ny": 0.3887
+    },
+    {
+      "key": "free_gallen_s9",
+      "name": "Аберипорт",
+      "tier": "village",
+      "owner": "gallen",
+      "province": "free_gallen",
+      "nx": 0.2594,
+      "ny": 0.4136
+    },
+    {
+      "key": "free_gallen_s10",
+      "name": "Думбарбург",
+      "tier": "village",
+      "owner": "gallen",
+      "province": "free_gallen",
+      "nx": 0.2469,
+      "ny": 0.3389
+    },
+    {
+      "key": "laurel_coast_s1",
+      "name": "Южный Вальдбург",
+      "tier": "city",
+      "owner": "player",
+      "province": "laurel_coast",
+      "nx": 0.6365,
+      "ny": 0.7178
+    },
+    {
+      "key": "laurel_coast_s2",
+      "name": "Южный Штейндорф",
+      "tier": "city",
+      "owner": "player",
+      "province": "laurel_coast",
+      "nx": 0.5635,
+      "ny": 0.6985
+    },
+    {
+      "key": "laurel_coast_s3",
+      "name": "Южный Розхайм",
+      "tier": "village",
+      "owner": "player",
+      "province": "laurel_coast",
+      "nx": 0.6156,
+      "ny": 0.6293
+    },
+    {
+      "key": "laurel_coast_s4",
+      "name": "Южный Бернфельд",
+      "tier": "village",
+      "owner": "player",
+      "province": "laurel_coast",
+      "nx": 0.5948,
+      "ny": 0.5685
+    },
+    {
+      "key": "laurel_coast_s5",
+      "name": "Южный Айзенштадт",
+      "tier": "village",
+      "owner": "player",
+      "province": "laurel_coast",
+      "nx": 0.5365,
+      "ny": 0.6542
+    },
+    {
+      "key": "laurel_coast_s6",
+      "name": "Северный Зильбервальд",
+      "tier": "village",
+      "owner": "player",
+      "province": "laurel_coast",
+      "nx": 0.6031,
+      "ny": 0.6819
+    },
+    {
+      "key": "laurel_coast_s7",
+      "name": "Северный Морберг",
+      "tier": "village",
+      "owner": "player",
+      "province": "laurel_coast",
+      "nx": 0.576,
+      "ny": 0.6404
+    },
+    {
+      "key": "east_march_s1",
+      "name": "Тула",
+      "tier": "city",
+      "owner": "russy",
+      "province": "east_march",
+      "nx": 0.8802,
+      "ny": 0.5934
+    },
+    {
+      "key": "east_march_s2",
+      "name": "Калугск",
+      "tier": "city",
+      "owner": "russy",
+      "province": "east_march",
+      "nx": 0.6719,
+      "ny": 0.2172
+    },
+    {
+      "key": "east_march_s3",
+      "name": "Рязанов",
+      "tier": "village",
+      "owner": "russy",
+      "province": "east_march",
+      "nx": 0.8135,
+      "ny": 0.4661
+    },
+    {
+      "key": "east_march_s4",
+      "name": "Тверин",
+      "tier": "village",
+      "owner": "russy",
+      "province": "east_march",
+      "nx": 0.726,
+      "ny": 0.314
+    },
+    {
+      "key": "east_march_s5",
+      "name": "Новгородец",
+      "tier": "village",
+      "owner": "russy",
+      "province": "east_march",
+      "nx": 0.7406,
+      "ny": 0.5131
+    },
+    {
+      "key": "east_march_s6",
+      "name": "Псковичи",
+      "tier": "village",
+      "owner": "russy",
+      "province": "east_march",
+      "nx": 0.7677,
+      "ny": 0.3914
+    },
+    {
+      "key": "east_march_s7",
+      "name": "Смоленград",
+      "tier": "village",
+      "owner": "russy",
+      "province": "east_march",
+      "nx": 0.8135,
+      "ny": 0.5602
+    },
+    {
+      "key": "midnight_woods_s1",
+      "name": "Осло",
+      "tier": "regional",
+      "owner": "entente",
+      "province": "midnight_woods",
+      "nx": 0.4323,
+      "ny": 0.1369
+    },
+    {
+      "key": "midnight_woods_s2",
+      "name": "Берген",
+      "tier": "regional",
+      "owner": "entente",
+      "province": "midnight_woods",
+      "nx": 0.5531,
+      "ny": 0.1701
+    },
+    {
+      "key": "midnight_woods_s3",
+      "name": "Гётеборг",
+      "tier": "city",
+      "owner": "entente",
+      "province": "midnight_woods",
+      "nx": 0.4885,
+      "ny": 0.1508
+    },
+    {
+      "key": "midnight_woods_s4",
+      "name": "Мальмхольм",
+      "tier": "city",
+      "owner": "entente",
+      "province": "midnight_woods",
+      "nx": 0.424,
+      "ny": 0.195
+    },
+    {
+      "key": "midnight_woods_s5",
+      "name": "Упсалстад",
+      "tier": "city",
+      "owner": "entente",
+      "province": "midnight_woods",
+      "nx": 0.5365,
+      "ny": 0.2614
+    },
+    {
+      "key": "midnight_woods_s6",
+      "name": "Тамперчёпинг",
+      "tier": "village",
+      "owner": "entente",
+      "province": "midnight_woods",
+      "nx": 0.4844,
+      "ny": 0.195
+    },
+    {
+      "key": "midnight_woods_s7",
+      "name": "Турксунд",
+      "tier": "village",
+      "owner": "entente",
+      "province": "midnight_woods",
+      "nx": 0.5406,
+      "ny": 0.2089
+    },
+    {
+      "key": "midnight_woods_s8",
+      "name": "Нарввик",
+      "tier": "village",
+      "owner": "entente",
+      "province": "midnight_woods",
+      "nx": 0.451,
+      "ny": 0.1674
+    },
+    {
+      "key": "midnight_woods_s9",
+      "name": "Трондал",
+      "tier": "village",
+      "owner": "entente",
+      "province": "midnight_woods",
+      "nx": 0.5115,
+      "ny": 0.2559
+    },
+    {
+      "key": "midnight_woods_s10",
+      "name": "Ставангфьорд",
+      "tier": "village",
+      "owner": "entente",
+      "province": "midnight_woods",
+      "nx": 0.5177,
+      "ny": 0.1757
+    },
+    {
+      "key": "emerald_isle_s1",
+      "name": "Верхний Йорктон",
+      "tier": "city",
+      "owner": "gallen",
+      "province": "emerald_isle",
+      "nx": 0.2552,
+      "ny": 0.1535
+    },
+    {
+      "key": "emerald_isle_s2",
+      "name": "Верхний Оксбридж",
+      "tier": "village",
+      "owner": "gallen",
+      "province": "emerald_isle",
+      "nx": 0.1885,
+      "ny": 0.2559
+    },
+    {
+      "key": "emerald_isle_s3",
+      "name": "Верхний Кембфорд",
+      "tier": "village",
+      "owner": "gallen",
+      "province": "emerald_isle",
+      "nx": 0.2365,
+      "ny": 0.2061
+    },
+    {
+      "key": "emerald_isle_s4",
+      "name": "Верхний Бристфилд",
+      "tier": "village",
+      "owner": "gallen",
+      "province": "emerald_isle",
+      "nx": 0.1365,
+      "ny": 0.3389
+    },
+    {
+      "key": "emerald_isle_s5",
+      "name": "Верхний Ливервуд",
+      "tier": "village",
+      "owner": "gallen",
+      "province": "emerald_isle",
+      "nx": 0.1719,
+      "ny": 0.3333
+    },
+    {
+      "key": "lapland_frost_s1",
+      "name": "Верхний Осло",
+      "tier": "city",
+      "owner": "entente",
+      "province": "lapland_frost",
+      "nx": 0.5906,
+      "ny": 0.0041
+    },
+    {
+      "key": "lapland_frost_s2",
+      "name": "Верхний Берген",
+      "tier": "village",
+      "owner": "entente",
+      "province": "lapland_frost",
+      "nx": 0.4865,
+      "ny": 0.0041
+    },
+    {
+      "key": "lapland_frost_s3",
+      "name": "Верхний Гётеборг",
+      "tier": "village",
+      "owner": "entente",
+      "province": "lapland_frost",
+      "nx": 0.449,
+      "ny": 0.0622
+    },
+    {
+      "key": "lapland_frost_s4",
+      "name": "Верхний Мальмхольм",
+      "tier": "village",
+      "owner": "entente",
+      "province": "lapland_frost",
+      "nx": 0.5385,
+      "ny": 0.0263
+    },
+    {
+      "key": "lapland_frost_s5",
+      "name": "Верхний Упсалстад",
+      "tier": "village",
+      "owner": "entente",
+      "province": "lapland_frost",
+      "nx": 0.4948,
+      "ny": 0.0622
+    },
+    {
+      "key": "russy_heartland_s1",
+      "name": "Верхний Тула",
+      "tier": "regional",
+      "owner": "russy",
+      "province": "russy_heartland",
+      "nx": 0.9948,
+      "ny": 0.0041
+    },
+    {
+      "key": "russy_heartland_s2",
+      "name": "Верхний Калугск",
+      "tier": "regional",
+      "owner": "russy",
+      "province": "russy_heartland",
+      "nx": 0.7927,
+      "ny": 0.0041
+    },
+    {
+      "key": "russy_heartland_s3",
+      "name": "Верхний Рязанов",
+      "tier": "city",
+      "owner": "russy",
+      "province": "russy_heartland",
+      "nx": 0.9927,
+      "ny": 0.397
+    },
+    {
+      "key": "russy_heartland_s4",
+      "name": "Верхний Тверин",
+      "tier": "city",
+      "owner": "russy",
+      "province": "russy_heartland",
+      "nx": 0.951,
+      "ny": 0.2006
+    },
+    {
+      "key": "russy_heartland_s5",
+      "name": "Верхний Новгородец",
+      "tier": "city",
+      "owner": "russy",
+      "province": "russy_heartland",
+      "nx": 0.8365,
+      "ny": 0.1535
+    },
+    {
+      "key": "russy_heartland_s6",
+      "name": "Верхний Псковичи",
+      "tier": "village",
+      "owner": "russy",
+      "province": "russy_heartland",
+      "nx": 0.6906,
+      "ny": 0.0705
+    },
+    {
+      "key": "russy_heartland_s7",
+      "name": "Верхний Смоленград",
+      "tier": "village",
+      "owner": "russy",
+      "province": "russy_heartland",
+      "nx": 0.8948,
+      "ny": 0.0401
+    },
+    {
+      "key": "russy_heartland_s8",
+      "name": "Курскполь",
+      "tier": "village",
+      "owner": "russy",
+      "province": "russy_heartland",
+      "nx": 0.8948,
+      "ny": 0.3942
+    },
+    {
+      "key": "russy_heartland_s9",
+      "name": "Харьковье",
+      "tier": "village",
+      "owner": "russy",
+      "province": "russy_heartland",
+      "nx": 0.749,
+      "ny": 0.1618
+    },
+    {
+      "key": "russy_heartland_s10",
+      "name": "Киевка",
+      "tier": "village",
+      "owner": "russy",
+      "province": "russy_heartland",
+      "nx": 0.9885,
+      "ny": 0.5463
+    },
+    {
+      "key": "roman_heartland_s1",
+      "name": "Милана",
+      "tier": "regional",
+      "owner": "ildoa",
+      "province": "roman_heartland",
+      "nx": 0.5781,
+      "ny": 0.8534
+    },
+    {
+      "key": "roman_heartland_s2",
+      "name": "Венецо",
+      "tier": "regional",
+      "owner": "ildoa",
+      "province": "roman_heartland",
+      "nx": 0.5135,
+      "ny": 0.8091
+    },
+    {
+      "key": "roman_heartland_s3",
+      "name": "Флорене",
+      "tier": "city",
+      "owner": "ildoa",
+      "province": "roman_heartland",
+      "nx": 0.4448,
+      "ny": 0.6625
+    },
+    {
+      "key": "roman_heartland_s4",
+      "name": "Неаполи",
+      "tier": "city",
+      "owner": "ildoa",
+      "province": "roman_heartland",
+      "nx": 0.4031,
+      "ny": 0.657
+    },
+    {
+      "key": "roman_heartland_s5",
+      "name": "Туриния",
+      "tier": "city",
+      "owner": "ildoa",
+      "province": "roman_heartland",
+      "nx": 0.5031,
+      "ny": 0.7566
+    },
+    {
+      "key": "roman_heartland_s6",
+      "name": "Генуетто",
+      "tier": "village",
+      "owner": "ildoa",
+      "province": "roman_heartland",
+      "nx": 0.4719,
+      "ny": 0.6293
+    },
+    {
+      "key": "roman_heartland_s7",
+      "name": "Болонано",
+      "tier": "village",
+      "owner": "ildoa",
+      "province": "roman_heartland",
+      "nx": 0.4719,
+      "ny": 0.6929
+    },
+    {
+      "key": "roman_heartland_s8",
+      "name": "Веронино",
+      "tier": "village",
+      "owner": "ildoa",
+      "province": "roman_heartland",
+      "nx": 0.4427,
+      "ny": 0.621
+    },
+    {
+      "key": "roman_heartland_s9",
+      "name": "Палермоне",
+      "tier": "village",
+      "owner": "ildoa",
+      "province": "roman_heartland",
+      "nx": 0.4448,
+      "ny": 0.7095
+    },
+    {
+      "key": "roman_heartland_s10",
+      "name": "Пизенца",
+      "tier": "village",
+      "owner": "ildoa",
+      "province": "roman_heartland",
+      "nx": 0.551,
+      "ny": 0.8174
+    },
+    {
+      "key": "dacia_heartland_s1",
+      "name": "Клужа",
+      "tier": "regional",
+      "owner": "dacia",
+      "province": "dacia_heartland",
+      "nx": 0.7031,
+      "ny": 0.6902
+    },
+    {
+      "key": "dacia_heartland_s2",
+      "name": "Яссул",
+      "tier": "regional",
+      "owner": "dacia",
+      "province": "dacia_heartland",
+      "nx": 0.7781,
+      "ny": 0.6653
+    },
+    {
+      "key": "dacia_heartland_s3",
+      "name": "Брашовень",
+      "tier": "city",
+      "owner": "dacia",
+      "province": "dacia_heartland",
+      "nx": 0.6698,
+      "ny": 0.5906
+    },
+    {
+      "key": "dacia_heartland_s4",
+      "name": "Тимишоарица",
+      "tier": "city",
+      "owner": "dacia",
+      "province": "dacia_heartland",
+      "nx": 0.6615,
+      "ny": 0.6542
+    },
+    {
+      "key": "dacia_heartland_s5",
+      "name": "Крайовешти",
+      "tier": "city",
+      "owner": "dacia",
+      "province": "dacia_heartland",
+      "nx": 0.7656,
+      "ny": 0.5685
+    },
+    {
+      "key": "dacia_heartland_s6",
+      "name": "Галацоара",
+      "tier": "village",
+      "owner": "dacia",
+      "province": "dacia_heartland",
+      "nx": 0.7385,
+      "ny": 0.6625
+    },
+    {
+      "key": "dacia_heartland_s7",
+      "name": "Плоештань",
+      "tier": "village",
+      "owner": "dacia",
+      "province": "dacia_heartland",
+      "nx": 0.6948,
+      "ny": 0.6293
+    },
+    {
+      "key": "dacia_heartland_s8",
+      "name": "Констанцов",
+      "tier": "village",
+      "owner": "dacia",
+      "province": "dacia_heartland",
+      "nx": 0.7031,
+      "ny": 0.5795
+    },
+    {
+      "key": "dacia_heartland_s9",
+      "name": "Орадия",
+      "tier": "village",
+      "owner": "dacia",
+      "province": "dacia_heartland",
+      "nx": 0.7615,
+      "ny": 0.6266
+    },
+    {
+      "key": "dacia_heartland_s10",
+      "name": "Арадиш",
+      "tier": "village",
+      "owner": "dacia",
+      "province": "dacia_heartland",
+      "nx": 0.7927,
+      "ny": 0.6127
+    },
+    {
+      "key": "waldstatte_heartland_s1",
+      "name": "Цюрихберг",
+      "tier": "regional",
+      "owner": "waldstatte",
+      "province": "waldstatte_heartland",
+      "nx": 0.3802,
+      "ny": 0.6127
+    },
+    {
+      "key": "waldstatte_heartland_s2",
+      "name": "Женевдорф",
+      "tier": "regional",
+      "owner": "waldstatte",
+      "province": "waldstatte_heartland",
+      "nx": 0.4219,
+      "ny": 0.5851
+    },
+    {
+      "key": "waldstatte_heartland_s3",
+      "name": "Люцернфельд",
+      "tier": "city",
+      "owner": "waldstatte",
+      "province": "waldstatte_heartland",
+      "nx": 0.3885,
+      "ny": 0.5878
+    },
+    {
+      "key": "waldstatte_heartland_s4",
+      "name": "Базелштадт",
+      "tier": "city",
+      "owner": "waldstatte",
+      "province": "waldstatte_heartland",
+      "nx": 0.4281,
+      "ny": 0.6072
+    },
+    {
+      "key": "waldstatte_heartland_s5",
+      "name": "Зальцбургвальд",
+      "tier": "city",
+      "owner": "waldstatte",
+      "province": "waldstatte_heartland",
+      "nx": 0.4031,
+      "ny": 0.5795
+    },
+    {
+      "key": "waldstatte_heartland_s6",
+      "name": "Инсбрукбах",
+      "tier": "village",
+      "owner": "waldstatte",
+      "province": "waldstatte_heartland",
+      "nx": 0.3948,
+      "ny": 0.6155
+    },
+    {
+      "key": "waldstatte_heartland_s7",
+      "name": "Гарцау",
+      "tier": "village",
+      "owner": "waldstatte",
+      "province": "waldstatte_heartland",
+      "nx": 0.4177,
+      "ny": 0.5989
+    },
+    {
+      "key": "waldstatte_heartland_s8",
+      "name": "Тиролзее",
+      "tier": "village",
+      "owner": "waldstatte",
+      "province": "waldstatte_heartland",
+      "nx": 0.3781,
+      "ny": 0.5989
+    },
+    {
+      "key": "waldstatte_heartland_s9",
+      "name": "Бернмарк",
+      "tier": "village",
+      "owner": "waldstatte",
+      "province": "waldstatte_heartland",
+      "nx": 0.3906,
+      "ny": 0.6017
+    },
+    {
+      "key": "waldstatte_heartland_s10",
+      "name": "Лозанштайн",
+      "tier": "village",
+      "owner": "waldstatte",
+      "province": "waldstatte_heartland",
+      "nx": 0.4115,
+      "ny": 0.6183
+    }
+  ]
+}

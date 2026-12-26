@@ -1,0 +1,94 @@
+# Subsystem: factions
+
+## game/politics/factions/__init__.py
+- Doc: Правила недовольства фракций и переворота из ``politics.json``.
+- Layer: utility
+- Language: py
+- Depends on: `game/politics/factions/catalog.py`, `game/politics/factions/coup.py`
+- Imported by: `game/politics/actions.py`, `tests/test_politics_coup.py`, `tests/test_politics_factions.py`
+
+## game/politics/factions/catalog.py
+- Doc: Проверка разделов фракций и переворота в ``politics.json``.  Модуль не зависит от pygame и от...
+- Layer: utility
+- Language: py
+- Symbols:
+  - `FactionThresholds` (class, line 88) `class FactionThresholds`
+  - `FactionDebuff` (class, line 97) `class FactionDebuff`
+  - `FactionDefinition` (class, line 108) `class FactionDefinition`
+  - `FactionTexts` (class, line 119) `class FactionTexts`
+  - `FactionRules` (class, line 134) `class FactionRules`
+  - `CoupProbabilityRules` (class, line 147) `class CoupProbabilityRules`
+  - `CoupOutcome` (class, line 162) `class CoupOutcome`
+  - `CoupRules` (class, line 172) `class CoupRules`
+  - `_reject_unknown` (function, line 183) `def _reject_unknown(data, allowed, where)`
+  - `_parse_thresholds` (function, line 191) `def _parse_thresholds(raw, where, minimum, maximum)`
+  - `_parse_faction_effects` (function, line 218) `def _parse_faction_effects(raw, where)`
+  - `parse_factions` (function, line 235) `def parse_factions(raw, where, support)`
+  - `_parse_outcome_support` (function, line 370) `def _parse_outcome_support(raw, where, support)`
+  - `_parse_outcome_rules` (function, line 404) `def _parse_outcome_rules(raw, where)`
+  - `_parse_outcome` (function, line 415) `def _parse_outcome(raw, where, support, messages)`
+  - `_parse_coup_probability` (function, line 448) `def _parse_coup_probability(raw, where)`
+  - `_parse_other_support_weights` (function, line 516) `def _parse_other_support_weights(raw, where, support)`
+  - `parse_coup` (function, line 541) `def parse_coup(raw, where, support, factions, messages)`
+- Depends on: `game/core/validation.py`, `game/politics/__init__.py`
+- Imported by: `game/politics/factions/__init__.py`, `game/politics/factions/coup.py`, `game/politics/factions/state.py`, `tests/test_politics_factions.py`
+
+## game/politics/factions/coup.py
+- Doc: Переворот фракций: вероятность, детерминированный бросок и состояние.  Формула вероятности берёт...
+- Layer: utility
+- Language: py
+- Symbols:
+  - `CoupAttempt` (class, line 41) `class CoupAttempt`
+  - `coup_threshold` (function, line 51) `def coup_threshold(rules)`
+  - `_fraction` (function, line 57) `def _fraction(value, minimum, maximum)`
+  - `clamp_probability` (function, line 66) `def clamp_probability(value, rules)`
+  - `coup_probability` (function, line 74) `def coup_probability(rules, factions, support_rules)`
+  - `coup_roll` (function, line 117) `def coup_roll(faction, turn)`
+  - `serialize_coup_state` (function, line 127) `def serialize_coup_state(attempted_factions, last_attempt, rule_effects)`
+  - `_parse_attempt` (function, line 155) `def _parse_attempt(raw, where, rules, factions, current_turn)`
+  - `validate_coup_state` (function, line 210) `def validate_coup_state(raw, rules, factions, current_turn)`
+- Depends on: `game/core/validation.py`, `game/politics/factions/catalog.py`
+- Imported by: `game/campaign/state/base.py`, `game/campaign/state/serialization.py`, `game/politics/factions/__init__.py`, `game/politics/factions/state.py`
+
+## game/politics/factions/state.py
+- Doc: Недовольство фракций, дебаффы и их влияние на состояние партии.  Модуль содержит примесь...
+- Layer: utility
+- Language: py
+- Symbols:
+  - `_format_report_number` (function, line 31) `def _format_report_number(value)`
+  - `_format_report_percent` (function, line 40) `def _format_report_percent(value)`
+  - `clamp_discontent` (function, line 46) `def clamp_discontent(value, rules)`
+  - `discontent_for_support` (function, line 55) `def discontent_for_support(rules, faction, support)`
+  - `active_debuff_for` (function, line 63) `def active_debuff_for(faction, discontent)`
+  - `expected_faction_state` (function, line 75) `def expected_faction_state(rules, support_people)`
+  - `GameStateFactionsMixin` (class, line 94) `class GameStateFactionsMixin`
+  - `_faction_rules` (method, line 97) `def _faction_rules(self)`
+  - `faction_definition` (method, line 100) `def faction_definition(self, key)`
+  - `faction_discontent_value` (method, line 109) `def faction_discontent_value(self, key)`
+  - `faction_discontents` (method, line 118) `def faction_discontents(self)`
+  - `faction_debuff_for` (method, line 126) `def faction_debuff_for(self, key)`
+  - `faction_debuff_entries` (method, line 134) `def faction_debuff_entries(self)`
+  - `faction_debuffs` (method, line 147) `def faction_debuffs(self)`
+  - `faction_level` (method, line 152) `def faction_level(self, key)`
+  - `discontent_faction_count` (method, line 166) `def discontent_faction_count(self)`
+  - `ensure_faction_state` (method, line 180) `def ensure_faction_state(self)`
+  - `_coup_rules` (method, line 192) `def _coup_rules(self)`
+  - `coup_threshold` (method, line 195) `def coup_threshold(self)`
+  - `extreme_discontent_factions` (method, line 200) `def extreme_discontent_factions(self)`
+  - `_sync_coup_attempts` (method, line 210) `def _sync_coup_attempts(self)`
+  - `_highest_discontent_faction` (method, line 222) `def _highest_discontent_faction(self, candidates)`
+  - `coup_risk_faction` (method, line 236) `def coup_risk_faction(self)`
+  - `coup_trigger_faction` (method, line 243) `def coup_trigger_faction(self)`
+  - `coup_probability_for` (method, line 254) `def coup_probability_for(self, faction_key)`
+  - `current_coup_risk` (method, line 272) `def current_coup_risk(self)`
+  - `resolve_coup_if_due` (method, line 280) `def resolve_coup_if_due(self)`
+  - `faction_effect_multiplier` (method, line 335) `def faction_effect_multiplier(self, effect)`
+  - `faction_effect_bonus` (method, line 345) `def faction_effect_bonus(self, effect)`
+  - `political_stability_per_turn` (method, line 353) `def political_stability_per_turn(self)`
+  - `faction_debuff_report_line` (method, line 363) `def faction_debuff_report_line(self)`
+  - `faction_discontent_report_line` (method, line 380) `def faction_discontent_report_line(self)`
+  - `faction_coup_risk_report_line` (method, line 398) `def faction_coup_risk_report_line(self)`
+  - `coup_attempt_report_line` (method, line 417) `def coup_attempt_report_line(self)`
+  - `faction_state_report_lines` (method, line 441) `def faction_state_report_lines(self)`
+- Depends on: `game/core/content.py`, `game/politics/actions.py`, `game/politics/factions/catalog.py`, `game/politics/factions/coup.py`, `game/society/__init__.py`
+- Imported by: `game/campaign/state/__init__.py`, `game/campaign/state/serialization.py`, `tests/test_politics_discontent.py`

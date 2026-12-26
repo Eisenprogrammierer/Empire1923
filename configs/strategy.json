@@ -1,0 +1,454 @@
+{
+  "keys": [
+    "economy",
+    "military",
+    "magic",
+    "diplomacy",
+    "mobilization",
+    "industry",
+    "fortification",
+    "arcane",
+    "logistics",
+    "requisition",
+    "church_tithe",
+    "war_bonds",
+    "counterintelligence",
+    "propaganda",
+    "secret_diplomacy",
+    "medical_corps",
+    "railroad_troops",
+    "military_science",
+    "coastal_patrol",
+    "noble_levy",
+    "submarine_fleet",
+    "motorization",
+    "siege_artillery",
+    "total_mobilization",
+    "crypto_office",
+    "radio_network",
+    "field_workshops",
+    "arms_orders",
+    "port_arsenals",
+    "field_kitchens"
+  ],
+  "labels": {
+    "economy": "Интендантство",
+    "military": "Оборона",
+    "magic": "Боевые маги",
+    "diplomacy": "Дипломатия",
+    "mobilization": "Вербовка",
+    "industry": "Военная промышленность",
+    "fortification": "Укрепрайоны",
+    "arcane": "Тайный совет",
+    "logistics": "Интендантский обоз",
+    "requisition": "Реквизиции",
+    "church_tithe": "Церковная десятина",
+    "war_bonds": "Военные облигации",
+    "counterintelligence": "Контрразведка",
+    "propaganda": "Пропаганда",
+    "secret_diplomacy": "Тайная дипломатия",
+    "medical_corps": "Санитарный корпус",
+    "railroad_troops": "Железнодорожные войска",
+    "military_science": "Военно-научный комитет",
+    "coastal_patrol": "Береговая охрана",
+    "noble_levy": "Дворянское ополчение",
+    "submarine_fleet": "Подводный флот",
+    "motorization": "Моторизация частей",
+    "siege_artillery": "Осадная артиллерия",
+    "total_mobilization": "Тотальная мобилизация",
+    "crypto_office": "Шифровальная служба",
+    "radio_network": "Радиосеть и связь",
+    "field_workshops": "Полевые мастерские",
+    "arms_orders": "Оружейные заказы",
+    "port_arsenals": "Портовые арсеналы",
+    "field_kitchens": "Полевые кухни и пайки"
+  },
+  "details": {
+    "economy": "Штабные часы в казну: +25 золота за ход.",
+    "military": "Подготовка к рейдам: −10% урона.",
+    "magic": "Поддержка боевых магов: +8 маны за ход.",
+    "diplomacy": "Давление на выбранную державу: +3 отношения за ход.",
+    "mobilization": "Призыв резервистов: +3000 крестьян и +300 горожан.",
+    "industry": "Военные заводы: +45 золота за ход.",
+    "fortification": "Сапёрные работы: −15% урона от рейдов.",
+    "arcane": "Тайные обряды: +40 золота за счёт маны.",
+    "logistics": "Регулярный подвоз припасов: +20 золота за ход.",
+    "requisition": "Поборы в деревнях: +4000 крестьян и +150 горожан.",
+    "church_tithe": "Сборы приходов: +35 золота и +5 маны за ход.",
+    "war_bonds": "Заём у банкиров под честное слово: +60 золота за ход.",
+    "counterintelligence": "Тайная охрана тыла: −8% урона от рейдов.",
+    "propaganda": "Газеты и листовки: +5 отношения с выбранной державой за ход.",
+    "secret_diplomacy": "Тайные посольства: +7 отношения с выбранной державой за ход.",
+    "medical_corps": "Лазареты и резервы: +1200 крестьян, +900 горожан, +30 дворян.",
+    "railroad_troops": "Воинские эшелоны: +10 золота за ход и −6% урона от рейдов.",
+    "military_science": "Опытные разработки: +25 золота и +6 маны за ход.",
+    "coastal_patrol": "Дозоры у побережья: −10% урона от рейдов.",
+    "noble_levy": "Сбор знати и горожан: +140 дворян и +220 горожан.",
+    "submarine_fleet": "Подводные лодки топят вражеские конвои: +15 золота за ход и −8% урона от рейдов.",
+    "motorization": "Грузовики и бронеавтомобили ускоряют переброску полков: −12% урона от рейдов.",
+    "siege_artillery": "Тяжёлые батареи прикрывают границы и срывают набеги: −9% урона от рейдов.",
+    "total_mobilization": "Призыв всех возрастов и сословий: +3500 крестьян, +400 горожан, +40 дворян.",
+    "crypto_office": "Перехват и расшифровка депеш: +18 золота и +4 маны за ход.",
+    "radio_network": "Радиостанции ускоряют переговоры: +16 золота за ход и +3 отношения с выбранной державой.",
+    "field_workshops": "Ремонт техники и оружия у фронта: +22 золота за ход и −4% урона от рейдов.",
+    "arms_orders": "Казённые заказы винтовок и пулемётов: +32 золота за ход.",
+    "port_arsenals": "Склады и ремонтные доки в гаванях: +18 золота за ход и −6% урона от рейдов.",
+    "field_kitchens": "Горячее питание и пайки удерживают людей в строю: +700 крестьян, +600 горожан, +20 дворян."
+  },
+  "effects": {
+    "economy": {
+      "money_per_order": 25
+    },
+    "military": {
+      "raid_reduction": 0.1
+    },
+    "magic": {
+      "mana_per_order": 8
+    },
+    "diplomacy": {
+      "relation_per_order": 3
+    },
+    "mobilization": {
+      "manpower_per_order": {
+        "peasants": 3000,
+        "burghers": 300
+      }
+    },
+    "industry": {
+      "money_per_order": 45
+    },
+    "fortification": {
+      "raid_reduction": 0.15
+    },
+    "arcane": {
+      "money_per_order": 40
+    },
+    "logistics": {
+      "money_per_order": 20
+    },
+    "requisition": {
+      "manpower_per_order": {
+        "peasants": 4000,
+        "burghers": 150
+      }
+    },
+    "church_tithe": {
+      "money_per_order": 35,
+      "mana_per_order": 5
+    },
+    "war_bonds": {
+      "money_per_order": 60
+    },
+    "counterintelligence": {
+      "raid_reduction": 0.08
+    },
+    "propaganda": {
+      "relation_per_order": 5
+    },
+    "secret_diplomacy": {
+      "relation_per_order": 7
+    },
+    "medical_corps": {
+      "manpower_per_order": {
+        "peasants": 1200,
+        "burghers": 900,
+        "nobles": 30
+      }
+    },
+    "railroad_troops": {
+      "raid_reduction": 0.06,
+      "money_per_order": 10
+    },
+    "military_science": {
+      "mana_per_order": 6,
+      "money_per_order": 25
+    },
+    "coastal_patrol": {
+      "raid_reduction": 0.1
+    },
+    "noble_levy": {
+      "manpower_per_order": {
+        "nobles": 140,
+        "burghers": 220
+      }
+    },
+    "submarine_fleet": {
+      "money_per_order": 15,
+      "raid_reduction": 0.08
+    },
+    "motorization": {
+      "raid_reduction": 0.12
+    },
+    "siege_artillery": {
+      "raid_reduction": 0.09
+    },
+    "total_mobilization": {
+      "manpower_per_order": {
+        "peasants": 3500,
+        "burghers": 400,
+        "nobles": 40
+      }
+    },
+    "crypto_office": {
+      "money_per_order": 18,
+      "mana_per_order": 4
+    },
+    "radio_network": {
+      "money_per_order": 16,
+      "relation_per_order": 3
+    },
+    "field_workshops": {
+      "money_per_order": 22,
+      "raid_reduction": 0.04
+    },
+    "arms_orders": {
+      "money_per_order": 32
+    },
+    "port_arsenals": {
+      "money_per_order": 18,
+      "raid_reduction": 0.06
+    },
+    "field_kitchens": {
+      "manpower_per_order": {
+        "peasants": 700,
+        "burghers": 600,
+        "nobles": 20
+      }
+    }
+  },
+  "costs": {
+    "economy": {
+      "money_cost": 10,
+      "mana_cost": 0
+    },
+    "military": {
+      "money_cost": 15,
+      "mana_cost": 0
+    },
+    "magic": {
+      "money_cost": 12,
+      "mana_cost": 0
+    },
+    "diplomacy": {
+      "money_cost": 20,
+      "mana_cost": 0
+    },
+    "mobilization": {
+      "money_cost": 25,
+      "mana_cost": 0
+    },
+    "industry": {
+      "money_cost": 30,
+      "mana_cost": 0
+    },
+    "fortification": {
+      "money_cost": 20,
+      "mana_cost": 0
+    },
+    "arcane": {
+      "money_cost": 0,
+      "mana_cost": 12
+    },
+    "logistics": {
+      "money_cost": 16,
+      "mana_cost": 0
+    },
+    "requisition": {
+      "money_cost": 28,
+      "mana_cost": 0
+    },
+    "church_tithe": {
+      "money_cost": 20,
+      "mana_cost": 0
+    },
+    "war_bonds": {
+      "money_cost": 18,
+      "mana_cost": 8
+    },
+    "counterintelligence": {
+      "money_cost": 22,
+      "mana_cost": 0
+    },
+    "propaganda": {
+      "money_cost": 26,
+      "mana_cost": 0
+    },
+    "secret_diplomacy": {
+      "money_cost": 0,
+      "mana_cost": 14
+    },
+    "medical_corps": {
+      "money_cost": 26,
+      "mana_cost": 0
+    },
+    "railroad_troops": {
+      "money_cost": 24,
+      "mana_cost": 0
+    },
+    "military_science": {
+      "money_cost": 24,
+      "mana_cost": 6
+    },
+    "coastal_patrol": {
+      "money_cost": 18,
+      "mana_cost": 0
+    },
+    "noble_levy": {
+      "money_cost": 30,
+      "mana_cost": 0
+    },
+    "submarine_fleet": {
+      "money_cost": 28,
+      "mana_cost": 0
+    },
+    "motorization": {
+      "money_cost": 26,
+      "mana_cost": 0
+    },
+    "siege_artillery": {
+      "money_cost": 30,
+      "mana_cost": 0
+    },
+    "total_mobilization": {
+      "money_cost": 40,
+      "mana_cost": 0
+    },
+    "crypto_office": {
+      "money_cost": 20,
+      "mana_cost": 6
+    },
+    "radio_network": {
+      "money_cost": 24,
+      "mana_cost": 0
+    },
+    "field_workshops": {
+      "money_cost": 22,
+      "mana_cost": 0
+    },
+    "arms_orders": {
+      "money_cost": 30,
+      "mana_cost": 0
+    },
+    "port_arsenals": {
+      "money_cost": 24,
+      "mana_cost": 0
+    },
+    "field_kitchens": {
+      "money_cost": 20,
+      "mana_cost": 0
+    }
+  },
+  "cost_text": {
+    "money": "{money} золота",
+    "mana": "{mana} маны",
+    "both": "{money} золота + {mana} маны"
+  },
+  "icons": {
+    "economy": "delapouite/bank",
+    "military": "quoting/field-gun",
+    "magic": "lorc/magic-portal",
+    "diplomacy": "delapouite/congress",
+    "mobilization": "delapouite/barracks-tent",
+    "industry": "delapouite/factory",
+    "fortification": "delapouite/rempart",
+    "arcane": "caro-asercion/orrery",
+    "logistics": "delapouite/ladder",
+    "requisition": "delapouite/hut",
+    "church_tithe": "delapouite/pisa-tower",
+    "war_bonds": "delapouite/ascending-block",
+    "counterintelligence": "lorc/movement-sensor",
+    "propaganda": "delapouite/megaphone",
+    "secret_diplomacy": "lorc/wooden-door",
+    "medical_corps": "sbed/health-normal",
+    "railroad_troops": "skoll/flatbed-covered",
+    "military_science": "lorc/microchip",
+    "coastal_patrol": "delapouite/buoy",
+    "noble_levy": "skoll/pickelhaube",
+    "submarine_fleet": "delapouite/submarine-missile",
+    "motorization": "skoll/race-car",
+    "siege_artillery": "skoll/ballista",
+    "total_mobilization": "lorc/overdrive",
+    "crypto_office": "lord-berandas/artificial-intelligence",
+    "radio_network": "delapouite/space-needle",
+    "field_workshops": "delapouite/crane",
+    "arms_orders": "skoll/ak47u",
+    "port_arsenals": "delapouite/pulley-hook",
+    "field_kitchens": "delapouite/donut"
+  },
+  "messages": {
+    "order_placed": "{label}: приказ отдан.",
+    "order_cancelled": "{label}: приказ отменён.",
+    "target_updated": "Цель дипломатии обновлена.",
+    "no_target": "не выбрана",
+    "economy": "Штаб: интендантство принесло +{gain} золота.",
+    "magic": "Штаб: боевые маги получили +{gain} маны.",
+    "military": "Штаб: оборона снижает урон от рейдов на {percent}%.",
+    "diplomacy": "Штаб: дипломатия улучшила отношение с державой «{name}» на {actual} (теперь {relation}).",
+    "mobilization": "Штаб: вербовка дала +{peasants} крестьян и +{burghers} горожан.",
+    "industry": "Штаб: военная промышленность принесла +{gain} золота.",
+    "fortification": "Штаб: укрепрайоны снижают урон от рейдов на {percent}%.",
+    "arcane": "Штаб: тайный совет принёс +{gain} золота.",
+    "logistics": "Штаб: интендантский обоз принёс +{gain} золота.",
+    "requisition": "Штаб: реквизиции дали +{peasants} крестьян и +{burghers} горожан.",
+    "church_tithe": "Штаб: церковная десятина принесла +{gold} золота и +{mana} маны.",
+    "war_bonds": "Штаб: военные облигации принесли +{gain} золота.",
+    "counterintelligence": "Штаб: контрразведка снижает урон от рейдов на {percent}%.",
+    "propaganda": "Штаб: пропаганда улучшила отношение с державой «{name}» на {actual} (теперь {relation}).",
+    "secret_diplomacy": "Штаб: тайная дипломатия улучшила отношение с державой «{name}» на {actual} (теперь {relation}).",
+    "medical_corps": "Штаб: санитарный корпус пополнил резервы: +{peasants} крестьян, +{burghers} горожан, +{nobles} дворян.",
+    "railroad_troops": "Штаб: железнодорожные войска принесли +{gold} золота и снизили урон от рейдов на {percent}%.",
+    "military_science": "Штаб: военно-научный комитет принёс +{gold} золота и +{mana} маны.",
+    "coastal_patrol": "Штаб: береговая охрана снижает урон от рейдов на {percent}%.",
+    "noble_levy": "Штаб: дворянское ополчение дало +{nobles} дворян и +{burghers} горожан.",
+    "submarine_fleet": "Штаб: подводный флот принёс +{gold} золота и снизил урон от рейдов на {percent}%.",
+    "motorization": "Штаб: моторизация снижает урон от рейдов на {percent}%.",
+    "siege_artillery": "Штаб: осадная артиллерия снижает урон от рейдов на {percent}%.",
+    "total_mobilization": "Штаб: тотальная мобилизация дала +{peasants} крестьян, +{burghers} горожан и +{nobles} дворян.",
+    "crypto_office": "Штаб: шифровальная служба принесла +{gold} золота и +{mana} маны.",
+    "radio_network": "Штаб: радиосеть принесла +{gold} золота и улучшила отношение с державой «{name}» на {actual} (теперь {relation}).",
+    "field_workshops": "Штаб: полевые мастерские принесли +{gold} золота и снизили урон от рейдов на {percent}%.",
+    "arms_orders": "Штаб: оружейные заказы принесли +{gain} золота.",
+    "port_arsenals": "Штаб: портовые арсеналы принесли +{gold} золота и снизили урон от рейдов на {percent}%.",
+    "field_kitchens": "Штаб: полевые кухни пополнили резервы: +{peasants} крестьян, +{burghers} горожан, +{nobles} дворян."
+  },
+  "effect_text": {
+    "economy": "+{gold} золота к казне",
+    "military": "−{percent}% урона от рейдов",
+    "magic": "+{mana} маны",
+    "diplomacy": "+{relation} отношения с выбранной державой",
+    "mobilization": "+{peasants} крестьян, +{burghers} горожан",
+    "industry": "+{gold} золота к казне",
+    "fortification": "−{percent}% урона от рейдов",
+    "arcane": "+{gold} золота к казне",
+    "logistics": "+{gold} золота к казне",
+    "requisition": "+{peasants} крестьян, +{burghers} горожан",
+    "church_tithe": "+{gold} золота, +{mana} маны",
+    "war_bonds": "+{gold} золота к казне",
+    "counterintelligence": "−{percent}% урона от рейдов",
+    "propaganda": "+{relation} отношения с выбранной державой",
+    "secret_diplomacy": "+{relation} отношения с выбранной державой",
+    "medical_corps": "+{peasants} крестьян, +{burghers} горожан, +{nobles} дворян",
+    "railroad_troops": "+{gold} золота, −{percent}% урона от рейдов",
+    "military_science": "+{gold} золота, +{mana} маны",
+    "coastal_patrol": "−{percent}% урона от рейдов",
+    "noble_levy": "+{nobles} дворян, +{burghers} горожан",
+    "submarine_fleet": "+{gold} золота, −{percent}% урона от рейдов",
+    "motorization": "−{percent}% урона от рейдов",
+    "siege_artillery": "−{percent}% урона от рейдов",
+    "total_mobilization": "+{peasants} крестьян, +{burghers} горожан, +{nobles} дворян",
+    "crypto_office": "+{gold} золота, +{mana} маны",
+    "radio_network": "+{gold} золота, +{relation} отношения с выбранной державой",
+    "field_workshops": "+{gold} золота, −{percent}% урона от рейдов",
+    "arms_orders": "+{gold} золота к казне",
+    "port_arsenals": "+{gold} золота, −{percent}% урона от рейдов",
+    "field_kitchens": "+{peasants} крестьян, +{burghers} горожан, +{nobles} дворян"
+  },
+  "errors": {
+    "unknown_direction": "Неизвестное направление штаба.",
+    "unchanged": "Ничего не изменилось.",
+    "no_order": "На этом направлении ещё нет приказа.",
+    "unknown_target": "Неизвестная цель дипломатии.",
+    "not_enough_gold": "Не хватает золота на приказ: нужно {cost}.",
+    "not_enough_mana": "Не хватает маны на приказ: нужно {cost}."
+  }
+}

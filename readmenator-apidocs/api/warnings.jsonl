@@ -1,0 +1,14 @@
+{"code":"DOC001","uid":"game/screens/core/map_screen/base.py::MapScreenBase.handle_event","file":"game/screens/core/map_screen/base.py","line":278,"message":"method MapScreenBase.handle_event is not documented"}
+{"code":"DOC001","uid":"game/screens/core/map_screen/base.py::MapScreenBase.on_enter","file":"game/screens/core/map_screen/base.py","line":296,"message":"method MapScreenBase.on_enter is not documented"}
+{"code":"DOC001","uid":"game/screens/core/map_screen/base.py::MapScreenBase.on_new_game","file":"game/screens/core/map_screen/base.py","line":299,"message":"method MapScreenBase.on_new_game is not documented"}
+{"code":"DOC001","uid":"game/screens/core/map_screen/base.py::MapScreenBase.update","file":"game/screens/core/map_screen/base.py","line":324,"message":"method MapScreenBase.update is not documented"}
+{"code":"DOC001","uid":"game/screens/core/map_screen/side.py::MapScreenSideMixin.draw","file":"game/screens/core/map_screen/side.py","line":277,"message":"method MapScreenSideMixin.draw is not documented"}
+{"code":"DOC001","uid":"game/screens/politics/laws/draw.py::LawsScreenDraw.draw","file":"game/screens/politics/laws/draw.py","line":330,"message":"method LawsScreenDraw.draw is not documented"}
+{"code":"DOC001","uid":"game/screens/politics/laws/events.py::LawsScreenEvents.handle_event","file":"game/screens/politics/laws/events.py","line":34,"message":"method LawsScreenEvents.handle_event is not documented"}
+{"code":"DOC001","uid":"game/screens/politics/laws/events.py::LawsScreenEvents.on_enter","file":"game/screens/politics/laws/events.py","line":70,"message":"method LawsScreenEvents.on_enter is not documented"}
+{"code":"DOC001","uid":"game/screens/politics/laws/events.py::LawsScreenEvents.update","file":"game/screens/politics/laws/events.py","line":88,"message":"method LawsScreenEvents.update is not documented"}
+{"code":"DOC001","uid":"game/screens/realm/projects/base.py::ProjectsScreenBase.on_enter","file":"game/screens/realm/projects/base.py","line":428,"message":"method ProjectsScreenBase.on_enter is not documented"}
+{"code":"DOC001","uid":"game/screens/realm/projects/base.py::ProjectsScreenBase.on_new_game","file":"game/screens/realm/projects/base.py","line":438,"message":"method ProjectsScreenBase.on_new_game is not documented"}
+{"code":"DOC001","uid":"game/screens/realm/projects/draw.py::ProjectsScreenDraw.draw","file":"game/screens/realm/projects/draw.py","line":594,"message":"method ProjectsScreenDraw.draw is not documented"}
+{"code":"DOC001","uid":"game/screens/realm/projects/events.py::ProjectsScreenEvents.handle_event","file":"game/screens/realm/projects/events.py","line":21,"message":"method ProjectsScreenEvents.handle_event is not documented"}
+{"code":"DOC001","uid":"game/screens/realm/projects/events.py::ProjectsScreenEvents.update","file":"game/screens/realm/projects/events.py","line":81,"message":"method ProjectsScreenEvents.update is not documented"}

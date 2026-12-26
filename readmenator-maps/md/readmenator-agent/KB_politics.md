@@ -1,0 +1,136 @@
+# Subsystem: politics
+
+## game/politics/__init__.py
+- Layer: utility
+- Language: py
+- Imported by: `game/politics/factions/catalog.py`, `game/screens/politics/support/screen.py`, `game/screens/realm/court.py`, `game/screens/realm/projects/base.py`, `game/screens/realm/projects/draw.py`, `game/screens/realm/projects/events.py`, `tests/test_laws.py`, `tests/test_politics.py`, `tests/test_politics_court.py`, `tests/test_politics_factions.py`, `tests/test_politics_overview_ui.py`, `tests/test_politics_support.py`, `tests/test_projects_recruit_quantity.py`
+
+## game/politics/actions.py
+- Doc: Политические действия Империи: указы, законы, суд и шкалы поддержки.  Каталог читает...
+- Layer: presentation
+- Language: py
+- Symbols:
+  - `SupportCategory` (class, line 149) `class SupportCategory`
+  - `SupportInstitution` (class, line 159) `class SupportInstitution`
+  - `RecalculationRules` (class, line 171) `class RecalculationRules`
+  - `SupportRules` (class, line 185) `class SupportRules`
+  - `CourtRules` (class, line 200) `class CourtRules`
+  - `PoliticalAction` (class, line 251) `class PoliticalAction`
+  - `PoliticsCatalog` (class, line 271) `class PoliticsCatalog`
+  - `_reject_unknown` (function, line 298) `def _reject_unknown(data, allowed, where)`
+  - `_parse_text_section` (function, line 306) `def _parse_text_section(raw, keys, where)`
+  - `_parse_screen` (function, line 324) `def _parse_screen(raw)`
+  - `_parse_support_people` (function, line 347) `def _parse_support_people(raw, where, order, minimum, maximum)`
+  - `_parse_support_institutions` (function, line 382) `def _parse_support_institutions(raw, where, order, people_order, minimum, maximum)`
+  - `_parse_recalculation` (function, line 438) `def _parse_recalculation(raw, where, institution_order, elected, minimum, maximum)`
+  - `_parse_support` (function, line 516) `def _parse_support(raw)`
+  - `_parse_support_changes` (function, line 576) `def _parse_support_changes(raw, where, support)`
+  - `_parse_court` (function, line 610) `def _parse_court(raw, support)`
+  - `_parse_action_effects` (function, line 677) `def _parse_action_effects(raw, where, support)`
+  - `_parse_action` (function, line 703) `def _parse_action(raw, where, support, court)`
+  - `_parse_actions` (function, line 790) `def _parse_actions(raw, support, court)`
+  - `_collect_icons` (function, line 830) `def _collect_icons(value, counter)`
+  - `_validate_icon_limits` (function, line 846) `def _validate_icon_limits(data)`
+  - `_parse_catalog` (function, line 862) `def _parse_catalog(data)`
+  - `actions_for_mode` (function, line 912) `def actions_for_mode(mode)`
+  - `initial_support_people` (function, line 930) `def initial_support_people()`
+  - `initial_support_institutions` (function, line 940) `def initial_support_institutions()`
+  - `build_context` (function, line 950) `def build_context(state)`
+  - `roll` (method, line 216) `def roll(self, action_key, enacted_turn, review_turn)`
+  - `should_overturn` (method, line 233) `def should_overturn(self, action_key, risk, enacted_turn, review_turn)`
+  - `action_keys` (method, line 287) `def action_keys(self)`
+  - `action` (method, line 292) `def action(self, key)`
+- Depends on: `game/agents/fsm.py`, `game/campaign/state/__init__.py`, `game/core/content.py`, `game/core/validation.py`, `game/politics/factions/__init__.py`
+- Imported by: `game/campaign/state/actions.py`, `game/campaign/state/base.py`, `game/campaign/state/models.py`, `game/campaign/state/serialization.py`, `game/config.py`, `game/politics/factions/state.py`, `game/politics/laws/catalog.py`, `game/politics/laws/consequences.py`, `tests/test_laws.py`, `tests/test_politics.py`, `tests/test_politics_coup.py`, `tests/test_politics_court.py`, `tests/test_politics_discontent.py`, `tests/test_politics_enactment.py`, `tests/test_politics_factions.py`, `tests/test_politics_overview_ui.py`, `tests/test_politics_support.py`, `tests/test_politics_support_ui.py`, `tests/test_politics_ui.py`
+
+## game/politics/decisions.py
+- Doc: Динамический перечень доступных решений на текущий ход.  Список не хранится в состоянии: он...
+- Layer: utility
+- Language: py
+- Symbols:
+  - `_parse_effect` (function, line 45) `def _parse_effect(key, raw)`
+  - `_parse_purchase_items` (function, line 90) `def _parse_purchase_items(data)`
+  - `_parse_decisions` (function, line 136) `def _parse_decisions(data)`
+  - `category_icon` (function, line 281) `def category_icon(category)`
+  - `Decision` (class, line 300) `class Decision`
+  - `_format_cost` (function, line 316) `def _format_cost(money, mana)`
+  - `_affordability_reason` (function, line 330) `def _affordability_reason(state, money_cost, mana_cost)`
+  - `_spend` (function, line 342) `def _spend(state, money_cost, mana_cost)`
+  - `_tax_income_at` (function, line 351) `def _tax_income_at(state, rate)`
+  - `_tax_decisions` (function, line 355) `def _tax_decisions(state)`
+  - `_province_decisions` (function, line 406) `def _province_decisions(state)`
+  - `_army_decisions` (function, line 442) `def _army_decisions(state)`
+  - `_spell_decisions` (function, line 475) `def _spell_decisions(state)`
+  - `_funding_decisions` (function, line 501) `def _funding_decisions(state, step)`
+  - `_purchase_decisions` (function, line 590) `def _purchase_decisions(state)`
+  - `available_decisions` (function, line 615) `def available_decisions(state)`
+  - `enabled_decisions` (function, line 640) `def enabled_decisions(state)`
+  - `_execute_purchase` (function, line 646) `def _execute_purchase(state, item)`
+  - `_execute_funding` (function, line 684) `def _execute_funding(state, decision)`
+  - `execute_decision` (function, line 721) `def execute_decision(state, decision)`
+- Depends on: `game/campaign/state/__init__.py`, `game/core/content.py`, `game/core/validation.py`, `game/politics/institutions.py`, `game/world/__init__.py`
+- Imported by: `game/screens/politics/decisions.py`, `game/screens/realm/institutions.py`
+
+## game/politics/institutions.py
+- Doc: Ключевые ведомства Империи: парламент, правительство, суд, прокуратура и Синод.  Содержимое...
+- Layer: utility
+- Language: py
+- Symbols:
+  - `FundingRules` (class, line 96) `class FundingRules`
+  - `InstitutionFunding` (class, line 127) `class InstitutionFunding`
+  - `InstitutionFact` (class, line 140) `class InstitutionFact`
+  - `InstitutionCard` (class, line 156) `class InstitutionCard`
+  - `InstitutionGroup` (class, line 197) `class InstitutionGroup`
+  - `InstitutionTab` (class, line 207) `class InstitutionTab`
+  - `InstitutionCatalog` (class, line 219) `class InstitutionCatalog`
+  - `_parse_screen` (function, line 263) `def _parse_screen(raw)`
+  - `_parse_fact` (function, line 277) `def _parse_fact(raw, where)`
+  - `_parse_funding_rules` (function, line 289) `def _parse_funding_rules(raw)`
+  - `_parse_funding` (function, line 414) `def _parse_funding(raw, where)`
+  - `_parse_card` (function, line 444) `def _parse_card(raw, where)`
+  - `_parse_group` (function, line 506) `def _parse_group(raw, where)`
+  - `_parse_tab` (function, line 542) `def _parse_tab(raw, where)`
+  - `_parse_catalog` (function, line 581) `def _parse_catalog(data)`
+  - `_format_people` (function, line 632) `def _format_people(value)`
+  - `_format_effect_number` (function, line 638) `def _format_effect_number(value)`
+  - `default_funding_levels` (function, line 647) `def default_funding_levels()`
+  - `clamp_funding_level` (function, line 654) `def clamp_funding_level(level)`
+  - `funding_upkeep` (function, line 661) `def funding_upkeep(levels)`
+  - `funding_effects` (function, line 675) `def funding_effects(levels)`
+  - `funding_mana_bonus` (function, line 694) `def funding_mana_bonus(levels)`
+  - `funding_expense_reduction` (function, line 706) `def funding_expense_reduction(levels)`
+  - `funding_effect_text` (function, line 714) `def funding_effect_text(card, level)`
+  - `funding_level_text` (function, line 743) `def funding_level_text(card, level)`
+  - `funding_status_text` (function, line 754) `def funding_status_text(card, level)`
+  - `funding_upkeep_text` (function, line 772) `def funding_upkeep_text(card, level)`
+  - `funding_card_facts` (function, line 785) `def funding_card_facts(card, level)`
+  - `build_context` (function, line 799) `def build_context(state)`
+  - `upkeep_for` (method, line 133) `def upkeep_for(self, level)`
+  - `render` (method, line 146) `def render(self, context)`
+  - `rendered` (method, line 170) `def rendered(self, context, funding_level)`
+  - `tab` (method, line 227) `def tab(self, key)`
+  - `tab_keys` (method, line 236) `def tab_keys(self)`
+  - `funded_cards` (method, line 241) `def funded_cards(self)`
+  - `card` (method, line 252) `def card(self, key)`
+- Depends on: `game/agents/fsm.py`, `game/campaign/state/__init__.py`, `game/core/content.py`, `game/core/validation.py`, `game/society/__init__.py`, `game/world/nations.py`
+- Imported by: `game/campaign/state/base.py`, `game/campaign/state/serialization.py`, `game/politics/decisions.py`, `game/screens/realm/institutions.py`, `tests/test_politics_coup.py`
+
+## game/politics/strategy.py
+- Doc: Оперативно-стратегическое планирование: приказы штаба.  Игрок каждый ход отмечает любые...
+- Layer: business_logic
+- Language: py
+- Symbols:
+  - `icon_for` (function, line 37) `def icon_for(key)`
+  - `_effect_context` (function, line 43) `def _effect_context(effects)`
+  - `cost_text` (function, line 78) `def cost_text(key)`
+  - `allocate` (function, line 96) `def allocate(state, key, delta)`
+  - `set_target` (function, line 138) `def set_target(state, key)`
+  - `reset_strategy_orders` (function, line 147) `def reset_strategy_orders(state)`
+  - `effect_text` (function, line 153) `def effect_text(state, key)`
+  - `_apply_effects` (function, line 162) `def _apply_effects(state, key, effects)`
+  - `apply_strategy_orders` (function, line 235) `def apply_strategy_orders(state)`
+  - `target_label` (function, line 252) `def target_label(state)`
+  - `detail_for` (function, line 259) `def detail_for(key)`
+  - `label_for` (function, line 265) `def label_for(key)`
+- Depends on: `game/campaign/state/__init__.py`, `game/core/content.py`, `game/world/__init__.py`, `game/world/nations.py`
+- Imported by: `game/campaign/state/actions.py`, `game/screens/command/strategy.py`

@@ -1,0 +1,3564 @@
+{
+  "screen": {
+    "header": "Имперские законы",
+    "topbar_label": "Законы",
+    "topbar_icon": "lorc/law-star",
+    "subtitle": "Законопроекты Верховного Совета и действующие законы Империи",
+    "section_hint": "Три раздела: экономика и деньги, военные людские ресурсы и строй, социальная мана",
+    "state_hint": "Ход {turn} · {date} · {nation} · действующих законов: {active_laws} · законопроектов на рассмотрении: {pending_bills}",
+    "scroll_hint": "Колесо мыши — прокрутка · кнопка на карточке вносит законопроект или отмену в Верховный Совет",
+    "tabs_hint": "Разделы законов",
+    "bills_title": "Законопроекты",
+    "active_title": "Действующие законы",
+    "bills_hint": "Выберите законопроект и внесите его в Верховный Совет: решение принимается через указанный срок.",
+    "active_hint": "Действующий закон отменяется только через законопроект об отмене, который рассматривает Верховный Совет.",
+    "empty_bills": "В этом разделе нет доступных законопроектов.",
+    "empty_active": "В этом разделе пока нет действующих законов.",
+    "no_game": "Нет активной партии.",
+    "bills_count_format": "Законопроектов: {count}",
+    "active_count_format": "Действующих законов: {count}",
+    "bill_cost_format": "Внесение: {cost}",
+    "repeal_cost_format": "Отмена: {cost}",
+    "cost_money_format": "{amount} зол.",
+    "cost_mana_format": "{amount} маны",
+    "cost_both_format": "{money} и {mana}",
+    "risk_format": "Риск отклонения: {percent}% · Совет решит через {turns} х.",
+    "repeal_risk_format": "Риск отклонения отмены: {percent}% · Совет решит через {turns} х.",
+    "pending_enact_format": "Внесён в Верховный Совет · решение через {turns} х.",
+    "pending_repeal_format": "Отмена внесена в Верховный Совет · решение через {turns} х.",
+    "pending_due_format": "Верховный Совет примет решение в конце хода {turn}.",
+    "active_since_format": "Действует с хода {turn}",
+    "bill_badge": "Законопроект",
+    "repeal_badge": "Отмена закона",
+    "active_badge": "Действует",
+    "effects_title": "Эффекты закона",
+    "bill_action_label": "Внести законопроект",
+    "repeal_action_label": "Внести отмену"
+  },
+  "sections": {
+    "order": [
+      "economic",
+      "military",
+      "social"
+    ],
+    "items": {
+      "economic": {
+        "label": "Экономические законы",
+        "tab": "Экономика",
+        "description": "Деньги: доходы казны, налоги и расходы.",
+        "icon": "delapouite/granary"
+      },
+      "military": {
+        "label": "Военные законы",
+        "tab": "Военные",
+        "description": "Людские ресурсы и модификаторы боевых единиц.",
+        "icon": "delapouite/military-fort"
+      },
+      "social": {
+        "label": "Социальные законы",
+        "tab": "Социальные",
+        "description": "Мана: восстановление магического резерва.",
+        "icon": "delapouite/ionic-column"
+      }
+    }
+  },
+  "laws": {
+    "order": [
+      "guild_charter",
+      "free_trade",
+      "war_requisitions",
+      "rail_tariff",
+      "treasury_unity",
+      "port_tariff",
+      "state_warehouses",
+      "public_works",
+      "open_budget",
+      "price_controls",
+      "motor_transport",
+      "imperial_bank",
+      "rural_credit",
+      "oil_monopoly",
+      "artisan_cooperatives",
+      "victory_loans",
+      "industrial_orders",
+      "artillery_doctrine",
+      "conscription_act",
+      "veteran_legion",
+      "frontier_militia",
+      "officer_academies",
+      "fortress_charter",
+      "mechanized_corps",
+      "officer_code",
+      "glider_landing",
+      "ballistics_school",
+      "military_police",
+      "submarine_warfare",
+      "air_fleet",
+      "trench_warfare",
+      "armored_trains",
+      "general_staff",
+      "gas_corps",
+      "synod_concordat",
+      "secular_curriculum",
+      "public_parishes",
+      "mages_guild",
+      "pilgrimage_roads",
+      "veterans_care",
+      "child_protection",
+      "mass_sport",
+      "birth_bounties",
+      "eugenic_selection",
+      "social_mobility",
+      "imperial_university",
+      "press_charter",
+      "war_censorship",
+      "public_health",
+      "monastic_orders",
+      "imperial_academy"
+    ],
+    "items": [
+      {
+        "key": "guild_charter",
+        "section": "economic",
+        "name": "Гильдейская хартия",
+        "summary": "Закрепляет права ремесленных гильдий и цеховой суд.",
+        "description": "Гильдии получают самоуправление и монополию на ремесло в обмен на регулярный взнос в казну.",
+        "icon": "delapouite/warehouse",
+        "money_cost": 130,
+        "mana_cost": 0,
+        "introduction_risk": 0.3,
+        "review_turns": 4,
+        "repeal_money_cost": 60,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.25,
+        "repeal_review_turns": 3,
+        "effect_text": "Доход казны: +3%.",
+        "effects": {
+          "rules": {
+            "income_percent": 0.03
+          },
+          "unit_modifiers": {},
+          "on_enact": {
+            "money": -45,
+            "support_people": {
+              "workers": -2,
+              "peasants": 1,
+              "officials": 2
+            },
+            "support_institutions": {
+              "government": 1,
+              "court": 1
+            },
+            "discontent": {
+              "workers": 3
+            }
+          },
+          "on_repeal": {
+            "money": -25,
+            "support_people": {
+              "officials": -2
+            },
+            "support_institutions": {
+              "court": -1
+            }
+          },
+          "strength": {
+            "mode": "constant",
+            "initial": 1.0,
+            "step": 0.0,
+            "floor": 1.0,
+            "cap": 1.0
+          }
+        },
+        "excludes": [
+          "free_trade",
+          "motor_transport",
+          "artisan_cooperatives"
+        ],
+        "requires": [],
+        "complements": [
+          "state_warehouses"
+        ]
+      },
+      {
+        "key": "free_trade",
+        "section": "economic",
+        "name": "Свободная торговля",
+        "summary": "Открывает внутренний рынок для купеческих компаний и отменяет часть сборов.",
+        "description": "Купцы получают свободный проезд по внутренним рубежам; оживление оборота увеличивает налоговые поступления.",
+        "icon": "delapouite/cargo-ship",
+        "money_cost": 110,
+        "mana_cost": 0,
+        "introduction_risk": 0.35,
+        "review_turns": 4,
+        "repeal_money_cost": 50,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.3,
+        "repeal_review_turns": 3,
+        "effect_text": "Доход казны: +3%.",
+        "effects": {
+          "rules": {
+            "income_percent": 0.03
+          },
+          "unit_modifiers": {},
+          "on_enact": {
+            "money": -35,
+            "support_people": {
+              "peasants": -2,
+              "workers": -2,
+              "intelligentsia": 1
+            },
+            "support_institutions": {
+              "government": 1
+            },
+            "discontent": {
+              "peasants": 2,
+              "workers": 2
+            }
+          },
+          "on_repeal": {
+            "money": -20,
+            "support_people": {
+              "peasants": 1,
+              "workers": 2
+            },
+            "support_institutions": {
+              "government": -1
+            }
+          },
+          "strength": {
+            "mode": "constant",
+            "initial": 1.0,
+            "step": 0.0,
+            "floor": 1.0,
+            "cap": 1.0
+          }
+        },
+        "excludes": [
+          "guild_charter",
+          "price_controls",
+          "port_tariff",
+          "oil_monopoly"
+        ],
+        "requires": [],
+        "complements": [
+          "artisan_cooperatives"
+        ]
+      },
+      {
+        "key": "war_requisitions",
+        "section": "economic",
+        "name": "Военные реквизиции",
+        "summary": "Военные власти изымают часть обозов и припасов для нужд армии.",
+        "description": "Реквизиции сокращают торговый оборот и уменьшают поступления в казну, но обеспечивают армию на местах.",
+        "icon": "delapouite/gold-mine",
+        "money_cost": 90,
+        "mana_cost": 0,
+        "introduction_risk": 0.2,
+        "review_turns": 2,
+        "repeal_money_cost": 30,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.15,
+        "repeal_review_turns": 2,
+        "effect_text": "Доход казны: −3%.",
+        "effects": {
+          "rules": {
+            "income_percent": -0.03
+          },
+          "unit_modifiers": {},
+          "on_enact": {
+            "money": 60,
+            "manpower": {
+              "peasants": -1500,
+              "burghers": -300
+            },
+            "support_people": {
+              "peasants": -4,
+              "workers": -2,
+              "military": 3,
+              "officials": 1
+            },
+            "discontent": {
+              "peasants": 5,
+              "workers": 2
+            },
+            "stability": -2
+          },
+          "on_repeal": {
+            "money": -40,
+            "support_people": {
+              "peasants": 3,
+              "military": -2
+            },
+            "stability": 1
+          },
+          "strength": {
+            "mode": "constant",
+            "initial": 1.0,
+            "step": 0.0,
+            "floor": 1.0,
+            "cap": 1.0
+          }
+        },
+        "excludes": [
+          "public_works"
+        ],
+        "requires": [],
+        "complements": [
+          "state_warehouses",
+          "price_controls",
+          "military_police"
+        ]
+      },
+      {
+        "key": "rail_tariff",
+        "section": "economic",
+        "name": "Железнодорожный тариф",
+        "summary": "Вводит единый казённый тариф на перевозку грузов и войск.",
+        "description": "Упорядочение железнодорожных перевозок приносит доход и сокращает расходы на снабжение.",
+        "icon": "caro-asercion/subway-train",
+        "money_cost": 140,
+        "mana_cost": 0,
+        "introduction_risk": 0.4,
+        "review_turns": 5,
+        "repeal_money_cost": 70,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.3,
+        "repeal_review_turns": 3,
+        "effect_text": "Доход казны: +2%; расходы: −1,5%; развитие: +0,15.",
+        "effects": {
+          "rules": {
+            "income_percent": 0.02,
+            "expense_reduction": 0.015,
+            "development_bonus": 0.15
+          },
+          "unit_modifiers": {},
+          "on_enact": {
+            "money": -70,
+            "manpower": {
+              "peasants": -1200,
+              "burghers": -400
+            },
+            "support_people": {
+              "workers": 1,
+              "peasants": -1
+            },
+            "support_institutions": {
+              "government": 1
+            }
+          },
+          "on_repeal": {
+            "money": -50,
+            "support_people": {
+              "officials": -1
+            },
+            "support_institutions": {
+              "government": -1
+            }
+          },
+          "strength": {
+            "mode": "growing",
+            "initial": 1.0,
+            "step": 0.05,
+            "floor": 1.0,
+            "cap": 1.5
+          }
+        },
+        "excludes": [],
+        "requires": [],
+        "complements": [
+          "motor_transport"
+        ]
+      },
+      {
+        "key": "treasury_unity",
+        "section": "economic",
+        "name": "Единая казна",
+        "summary": "Сводит сборы и расходы всех ведомств в единый казначейский баланс.",
+        "description": "Централизация казначейства сокращает утечки и повышает собираемость налогов.",
+        "icon": "lorc/clockwork",
+        "money_cost": 150,
+        "mana_cost": 0,
+        "introduction_risk": 0.45,
+        "review_turns": 5,
+        "repeal_money_cost": 80,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.35,
+        "repeal_review_turns": 4,
+        "effect_text": "Доход казны: +4%; расходы: −1%.",
+        "effects": {
+          "rules": {
+            "income_percent": 0.04,
+            "expense_reduction": 0.01
+          },
+          "unit_modifiers": {},
+          "on_enact": {
+            "money": -80,
+            "support_people": {
+              "officials": -2
+            },
+            "support_institutions": {
+              "government": 2,
+              "supreme_council": 1
+            },
+            "discontent": {
+              "officials": 3
+            },
+            "stability": 2
+          },
+          "on_repeal": {
+            "money": -45,
+            "support_people": {
+              "officials": 1
+            },
+            "support_institutions": {
+              "government": -2
+            },
+            "stability": -2
+          },
+          "strength": {
+            "mode": "growing",
+            "initial": 1.0,
+            "step": 0.05,
+            "floor": 1.0,
+            "cap": 1.35
+          }
+        },
+        "excludes": [],
+        "requires": [
+          "rail_tariff"
+        ],
+        "complements": [
+          "price_controls",
+          "imperial_bank"
+        ]
+      },
+      {
+        "key": "port_tariff",
+        "section": "economic",
+        "name": "Портовый тариф",
+        "summary": "Вводит единый казённый сбор за заход судов и хранение товаров в имперских гаванях.",
+        "description": "Портовые пошлины и складские сборы наполняют казну, однако купцы перекладывают их в цены, а содержание таможен увеличивает расходы.",
+        "icon": "delapouite/lighthouse",
+        "money_cost": 130,
+        "mana_cost": 0,
+        "introduction_risk": 0.35,
+        "review_turns": 4,
+        "repeal_money_cost": 60,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.25,
+        "repeal_review_turns": 3,
+        "effect_text": "Доход казны: +4%; расходы: +1%.",
+        "effects": {
+          "rules": {
+            "income_percent": 0.04,
+            "expense_reduction": -0.01
+          },
+          "unit_modifiers": {},
+          "on_enact": {
+            "money": 40,
+            "support_people": {
+              "workers": -1,
+              "peasants": -1,
+              "officials": 1
+            },
+            "support_institutions": {
+              "government": 1
+            },
+            "discontent": {
+              "workers": 1
+            }
+          },
+          "on_repeal": {
+            "money": -25,
+            "support_people": {
+              "officials": -1
+            },
+            "support_institutions": {
+              "government": -1
+            }
+          },
+          "strength": {
+            "mode": "constant",
+            "initial": 1.0,
+            "step": 0.0,
+            "floor": 1.0,
+            "cap": 1.0
+          }
+        },
+        "excludes": [
+          "free_trade"
+        ],
+        "requires": [
+          "rail_tariff"
+        ],
+        "complements": [
+          "public_works",
+          "submarine_warfare"
+        ]
+      },
+      {
+        "key": "state_warehouses",
+        "section": "economic",
+        "name": "Казённые склады",
+        "summary": "Создаёт государственную сеть зерновых, угольных и военных складов.",
+        "description": "Централизованные закупки сглаживают цены и сокращают потери при перевозках, но требуют постоянного содержания и уменьшают торговый оборот.",
+        "icon": "lorc/cargo-crane",
+        "money_cost": 120,
+        "mana_cost": 0,
+        "introduction_risk": 0.3,
+        "review_turns": 4,
+        "repeal_money_cost": 55,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.2,
+        "repeal_review_turns": 3,
+        "effect_text": "Расходы: −2,5%; доход казны: −1%.",
+        "effects": {
+          "rules": {
+            "expense_reduction": 0.025,
+            "income_percent": -0.01
+          },
+          "unit_modifiers": {},
+          "on_enact": {
+            "money": -55,
+            "manpower": {
+              "peasants": -600
+            },
+            "support_people": {
+              "peasants": 1,
+              "workers": 1,
+              "officials": -1
+            },
+            "support_institutions": {
+              "government": 1
+            }
+          },
+          "on_repeal": {
+            "money": -30,
+            "support_people": {
+              "workers": -1
+            },
+            "support_institutions": {
+              "government": -1
+            }
+          },
+          "strength": {
+            "mode": "decaying",
+            "initial": 1.0,
+            "step": -0.08,
+            "floor": 0.4,
+            "cap": 1.0
+          }
+        },
+        "excludes": [],
+        "requires": [
+          "rail_tariff"
+        ],
+        "complements": [
+          "guild_charter",
+          "war_requisitions"
+        ]
+      },
+      {
+        "key": "public_works",
+        "section": "economic",
+        "name": "Общественные работы",
+        "summary": "Направляет разорившихся крестьян и городских бедняков на казённые стройки.",
+        "description": "Дороги, дамбы и казармы дают работу нуждающимся и оживляют подряд, но жалованье рабочим и закупка материалов дорого обходятся казне.",
+        "icon": "caro-asercion/steamroller",
+        "money_cost": 100,
+        "mana_cost": 0,
+        "introduction_risk": 0.25,
+        "review_turns": 3,
+        "repeal_money_cost": 45,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.2,
+        "repeal_review_turns": 2,
+        "effect_text": "Доход казны: +3%; расходы: +2%; развитие: +0,2; грамотность: +2%; смертность: −0,02%.",
+        "effects": {
+          "rules": {
+            "income_percent": 0.03,
+            "expense_reduction": -0.02,
+            "development_bonus": 0.2,
+            "literacy_bonus": 0.02,
+            "death_rate_reduction": 0.0002
+          },
+          "unit_modifiers": {},
+          "on_enact": {
+            "money": -90,
+            "manpower": {
+              "peasants": -2500,
+              "burghers": -900
+            },
+            "support_people": {
+              "workers": 4,
+              "peasants": 2,
+              "intelligentsia": 1
+            },
+            "support_institutions": {
+              "government": 1
+            },
+            "stability": 1
+          },
+          "on_repeal": {
+            "money": -40,
+            "support_people": {
+              "workers": -4
+            },
+            "discontent": {
+              "workers": 4
+            },
+            "stability": -1
+          },
+          "strength": {
+            "mode": "growing",
+            "initial": 1.0,
+            "step": 0.06,
+            "floor": 1.0,
+            "cap": 1.5
+          }
+        },
+        "excludes": [
+          "war_requisitions"
+        ],
+        "requires": [
+          "treasury_unity"
+        ],
+        "complements": [
+          "open_budget",
+          "port_tariff",
+          "rural_credit"
+        ]
+      },
+      {
+        "key": "open_budget",
+        "section": "economic",
+        "name": "Гласность казны",
+        "summary": "Публикует доходы и расходы ведомств для Совета и сословий.",
+        "description": "Открытая отчётность сокращает казнокрадство и укрепляет доверие торговцев, но мешает тайным военным закупкам и повышает риск для чиновников.",
+        "icon": "delapouite/window",
+        "money_cost": 160,
+        "mana_cost": 0,
+        "introduction_risk": 0.45,
+        "review_turns": 5,
+        "repeal_money_cost": 80,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.35,
+        "repeal_review_turns": 4,
+        "effect_text": "Доход казны: +2%; расходы: −2%.",
+        "effects": {
+          "rules": {
+            "income_percent": 0.02,
+            "expense_reduction": 0.02
+          },
+          "unit_modifiers": {},
+          "on_enact": {
+            "money": -45,
+            "support_people": {
+              "intelligentsia": 2,
+              "workers": 1,
+              "officials": -2
+            },
+            "support_institutions": {
+              "supreme_council": 2,
+              "court": 2,
+              "government": 1
+            },
+            "discontent": {
+              "officials": 2
+            },
+            "stability": 2
+          },
+          "on_repeal": {
+            "money": -30,
+            "support_institutions": {
+              "supreme_council": -2,
+              "court": -2
+            },
+            "stability": -1
+          },
+          "strength": {
+            "mode": "decaying",
+            "initial": 1.0,
+            "step": -0.07,
+            "floor": 0.35,
+            "cap": 1.0
+          }
+        },
+        "excludes": [
+          "victory_loans"
+        ],
+        "requires": [
+          "treasury_unity"
+        ],
+        "complements": [
+          "public_works",
+          "press_charter"
+        ]
+      },
+      {
+        "key": "price_controls",
+        "section": "economic",
+        "name": "Контроль цен",
+        "summary": "Замораживает цены на хлеб, уголь и военные материалы.",
+        "description": "Твёрдые цены защищают горожан и армию от спекуляции, но порождают дефицит, урезают торговую прибыль и снижают поступления в казну.",
+        "icon": "delapouite/traffic-lights-red",
+        "money_cost": 95,
+        "mana_cost": 0,
+        "introduction_risk": 0.3,
+        "review_turns": 3,
+        "repeal_money_cost": 45,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.25,
+        "repeal_review_turns": 3,
+        "effect_text": "Расходы: −3%; доход казны: −2%.",
+        "effects": {
+          "rules": {
+            "expense_reduction": 0.03,
+            "income_percent": -0.02
+          },
+          "unit_modifiers": {},
+          "on_enact": {
+            "money": -20,
+            "support_people": {
+              "workers": 3,
+              "peasants": 2,
+              "intelligentsia": -1,
+              "officials": 1
+            },
+            "support_institutions": {
+              "government": 1
+            },
+            "discontent": {
+              "officials": 1
+            },
+            "stability": 1
+          },
+          "on_repeal": {
+            "money": -25,
+            "support_people": {
+              "workers": -3
+            },
+            "discontent": {
+              "workers": 3
+            }
+          },
+          "strength": {
+            "mode": "decaying",
+            "initial": 1.0,
+            "step": -0.08,
+            "floor": 0.35,
+            "cap": 1.0
+          }
+        },
+        "excludes": [
+          "free_trade"
+        ],
+        "requires": [
+          "state_warehouses"
+        ],
+        "complements": [
+          "war_requisitions",
+          "treasury_unity"
+        ]
+      },
+      {
+        "key": "motor_transport",
+        "section": "economic",
+        "name": "Моторный транспорт",
+        "summary": "Даёт льготы заводам и перевозчикам за выпуск грузовиков и бронеавтомобилей.",
+        "description": "Автомобили ускоряют снабжение городов и армии, но требуют импорта топлива, дорог и ремонта; часть расходов ложится на казну.",
+        "icon": "lorc/tyre",
+        "money_cost": 135,
+        "mana_cost": 0,
+        "introduction_risk": 0.35,
+        "review_turns": 4,
+        "repeal_money_cost": 65,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.25,
+        "repeal_review_turns": 3,
+        "effect_text": "Расходы: −3%; доход казны: −2%; развитие: +0,1; моторизованная пехота и бронеавтомобили: сила +6%.",
+        "effects": {
+          "rules": {
+            "expense_reduction": 0.03,
+            "income_percent": -0.02,
+            "development_bonus": 0.1
+          },
+          "unit_modifiers": {
+            "armored_cars": {
+              "power_percent": 0.06
+            },
+            "motorized_infantry": {
+              "power_percent": 0.06
+            }
+          },
+          "on_enact": {
+            "money": -85,
+            "manpower": {
+              "burghers": -500,
+              "peasants": -800
+            },
+            "support_people": {
+              "workers": 2,
+              "officials": 1,
+              "peasants": -1
+            },
+            "support_institutions": {
+              "army": 1
+            }
+          },
+          "on_repeal": {
+            "money": -45,
+            "support_people": {
+              "workers": -1
+            },
+            "support_institutions": {
+              "army": -1
+            }
+          },
+          "strength": {
+            "mode": "growing",
+            "initial": 1.0,
+            "step": 0.05,
+            "floor": 1.0,
+            "cap": 1.4
+          }
+        },
+        "excludes": [
+          "guild_charter"
+        ],
+        "requires": [
+          "treasury_unity"
+        ],
+        "complements": [
+          "rail_tariff",
+          "mechanized_corps"
+        ]
+      },
+      {
+        "key": "imperial_bank",
+        "section": "economic",
+        "name": "Имперский банк",
+        "summary": "Учреждает центральный банк Империи и единый учёт казны.",
+        "description": "Имперский банк выпускает расчётную марку, держит резервы провинций и кредитует казну под залог будущих сборов.",
+        "icon": "delapouite/bank",
+        "money_cost": 145,
+        "mana_cost": 0,
+        "introduction_risk": 0.4,
+        "review_turns": 5,
+        "repeal_money_cost": 70,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.3,
+        "repeal_review_turns": 4,
+        "effect_text": "Доход казны: +3% · Расходы: −0,5%.",
+        "effects": {
+          "rules": {
+            "income_percent": 0.03,
+            "expense_reduction": 0.005
+          },
+          "unit_modifiers": {},
+          "on_enact": {
+            "money": -30,
+            "support_people": {
+              "officials": 2,
+              "intelligentsia": 1
+            },
+            "support_institutions": {
+              "government": 1
+            }
+          },
+          "on_repeal": {
+            "money": -20,
+            "support_people": {
+              "officials": -1
+            },
+            "support_institutions": {
+              "government": -1
+            }
+          },
+          "strength": {
+            "mode": "growing",
+            "initial": 1.0,
+            "step": 0.05,
+            "floor": 1.0,
+            "cap": 1.35
+          }
+        },
+        "excludes": [],
+        "requires": [],
+        "complements": [
+          "treasury_unity"
+        ]
+      },
+      {
+        "key": "rural_credit",
+        "section": "economic",
+        "name": "Сельский кредит",
+        "summary": "Открывает крестьянские банки и дешёвые ссуды на хозяйство.",
+        "description": "Сельские кассы выдают крестьянам ссуды на семена, скот и постройки, оживляя деревню и расширяя рынок для городов.",
+        "icon": "delapouite/round-silo",
+        "money_cost": 115,
+        "mana_cost": 0,
+        "introduction_risk": 0.3,
+        "review_turns": 4,
+        "repeal_money_cost": 55,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.25,
+        "repeal_review_turns": 3,
+        "effect_text": "Доход казны: +1,5% · Развитие: +0,1 · Расходы: +1%.",
+        "effects": {
+          "rules": {
+            "income_percent": 0.015,
+            "development_bonus": 0.1,
+            "expense_reduction": -0.01
+          },
+          "unit_modifiers": {},
+          "on_enact": {
+            "money": -25,
+            "support_people": {
+              "peasants": 3,
+              "workers": 1
+            },
+            "support_institutions": {
+              "government": 1
+            }
+          },
+          "on_repeal": {
+            "money": -15,
+            "support_people": {
+              "peasants": -2
+            },
+            "support_institutions": {
+              "government": -1
+            }
+          },
+          "strength": {
+            "mode": "growing",
+            "initial": 1.0,
+            "step": 0.04,
+            "floor": 1.0,
+            "cap": 1.3
+          }
+        },
+        "excludes": [],
+        "requires": [],
+        "complements": [
+          "public_works"
+        ]
+      },
+      {
+        "key": "oil_monopoly",
+        "section": "economic",
+        "name": "Нефтяная монополия",
+        "summary": "Передаёт нефтяные промыслы и переработку под казённый контроль.",
+        "description": "Государство скупает нефтяные вышки и заводы, получая огромную прибыль, но вызывая ропот рабочих и деревни.",
+        "icon": "delapouite/oil-pump",
+        "money_cost": 150,
+        "mana_cost": 0,
+        "introduction_risk": 0.45,
+        "review_turns": 5,
+        "repeal_money_cost": 75,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.35,
+        "repeal_review_turns": 4,
+        "effect_text": "Доход казны: +5% · Расходы: +1,5%.",
+        "effects": {
+          "rules": {
+            "income_percent": 0.05,
+            "expense_reduction": -0.015
+          },
+          "unit_modifiers": {},
+          "on_enact": {
+            "money": -20,
+            "support_people": {
+              "officials": 1,
+              "peasants": -2,
+              "workers": -1
+            },
+            "support_institutions": {
+              "government": 1
+            },
+            "discontent": {
+              "peasants": 2,
+              "workers": 2
+            }
+          },
+          "on_repeal": {
+            "money": -10,
+            "support_people": {
+              "officials": -1
+            },
+            "discontent": {
+              "workers": -1
+            }
+          },
+          "strength": {
+            "mode": "decaying",
+            "initial": 1.0,
+            "step": -0.06,
+            "floor": 0.55,
+            "cap": 1.0
+          }
+        },
+        "excludes": [
+          "free_trade"
+        ],
+        "requires": [],
+        "complements": []
+      },
+      {
+        "key": "artisan_cooperatives",
+        "section": "economic",
+        "name": "Ремесленные кооперативы",
+        "summary": "Разрешает артелям ремесленников конкурировать с гильдиями.",
+        "description": "Кооперативы объединяют мастеров и подмастерьев, делят заказы и прибыль и постепенно вытесняют замкнутые цеха.",
+        "icon": "caro-asercion/spinning-wheel",
+        "money_cost": 125,
+        "mana_cost": 0,
+        "introduction_risk": 0.35,
+        "review_turns": 4,
+        "repeal_money_cost": 60,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.25,
+        "repeal_review_turns": 3,
+        "effect_text": "Доход казны: +2% · Грамотность: +1,5%.",
+        "effects": {
+          "rules": {
+            "income_percent": 0.02,
+            "literacy_bonus": 0.015
+          },
+          "unit_modifiers": {},
+          "on_enact": {
+            "money": -15,
+            "support_people": {
+              "workers": 2,
+              "intelligentsia": 1
+            }
+          },
+          "on_repeal": {
+            "money": -10,
+            "support_people": {
+              "workers": -1,
+              "intelligentsia": -1
+            }
+          },
+          "strength": {
+            "mode": "constant",
+            "initial": 1.0,
+            "step": 0.0,
+            "floor": 1.0,
+            "cap": 1.0
+          }
+        },
+        "excludes": [
+          "guild_charter"
+        ],
+        "requires": [],
+        "complements": [
+          "free_trade"
+        ]
+      },
+      {
+        "key": "victory_loans",
+        "section": "economic",
+        "name": "Военные займы",
+        "summary": "Размещает на биржах патриотические облигации победы.",
+        "description": "Казна берёт деньги у банков и состоятельных граждан под обещание скорой победы, но долг ложится на налогоплательщиков.",
+        "icon": "delapouite/post-office",
+        "money_cost": 100,
+        "mana_cost": 0,
+        "introduction_risk": 0.3,
+        "review_turns": 3,
+        "repeal_money_cost": 50,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.25,
+        "repeal_review_turns": 2,
+        "effect_text": "Доход казны: +2% · Расходы: −1%.",
+        "effects": {
+          "rules": {
+            "income_percent": 0.02,
+            "expense_reduction": 0.01
+          },
+          "unit_modifiers": {},
+          "on_enact": {
+            "money": 160,
+            "support_people": {
+              "officials": 1,
+              "workers": -1,
+              "peasants": -2
+            },
+            "support_institutions": {
+              "army": 1
+            },
+            "discontent": {
+              "workers": 1,
+              "peasants": 2
+            }
+          },
+          "on_repeal": {
+            "money": -80,
+            "support_people": {
+              "officials": -1
+            },
+            "support_institutions": {
+              "army": -1
+            }
+          },
+          "strength": {
+            "mode": "decaying",
+            "initial": 1.0,
+            "step": -0.07,
+            "floor": 0.5,
+            "cap": 1.0
+          }
+        },
+        "excludes": [
+          "open_budget"
+        ],
+        "requires": [],
+        "complements": []
+      },
+      {
+        "key": "industrial_orders",
+        "section": "economic",
+        "name": "Промышленные заказы",
+        "summary": "Загружает заводы казёнными заказами на годы вперёд.",
+        "description": "Военные и гражданские ведомства размещают долгосрочные заказы на станки, вагоны и снаряды, ускоряя рост городов.",
+        "icon": "delapouite/factory",
+        "money_cost": 140,
+        "mana_cost": 0,
+        "introduction_risk": 0.4,
+        "review_turns": 5,
+        "repeal_money_cost": 70,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.3,
+        "repeal_review_turns": 3,
+        "effect_text": "Доход казны: +2% · Развитие: +0,15 · Расходы: +1%.",
+        "effects": {
+          "rules": {
+            "income_percent": 0.02,
+            "expense_reduction": -0.01,
+            "development_bonus": 0.15
+          },
+          "unit_modifiers": {},
+          "on_enact": {
+            "money": -35,
+            "support_people": {
+              "workers": 2,
+              "officials": 1
+            },
+            "support_institutions": {
+              "government": 1
+            }
+          },
+          "on_repeal": {
+            "money": -20,
+            "support_people": {
+              "workers": -1
+            },
+            "support_institutions": {
+              "government": -1
+            }
+          },
+          "strength": {
+            "mode": "growing",
+            "initial": 1.0,
+            "step": 0.05,
+            "floor": 1.0,
+            "cap": 1.4
+          }
+        },
+        "excludes": [],
+        "requires": [
+          "rail_tariff"
+        ],
+        "complements": [
+          "mechanized_corps",
+          "armored_trains"
+        ]
+      },
+      {
+        "key": "artillery_doctrine",
+        "section": "military",
+        "name": "Артиллерийский устав",
+        "summary": "Единый устав стрельбы и управления огнём для артиллерийских батарей.",
+        "description": "Устав уточняет корректировку огня и снабжение батарей, усиливая артиллерию во всех соединениях.",
+        "icon": "quoting/field-gun",
+        "money_cost": 120,
+        "mana_cost": 0,
+        "introduction_risk": 0.25,
+        "review_turns": 3,
+        "repeal_money_cost": 50,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.2,
+        "repeal_review_turns": 2,
+        "effect_text": "Артиллерия: атака +10%, оборона +5%, сила +10%.",
+        "effects": {
+          "rules": {},
+          "unit_modifiers": {
+            "artillery": {
+              "attack_percent": 0.1,
+              "defense_percent": 0.05,
+              "power_percent": 0.1
+            }
+          },
+          "on_enact": {
+            "money": -40,
+            "support_people": {
+              "military": 2,
+              "officials": 1
+            },
+            "support_institutions": {
+              "army": 2
+            }
+          },
+          "on_repeal": {
+            "money": -25,
+            "support_institutions": {
+              "army": -2
+            }
+          },
+          "strength": {
+            "mode": "constant",
+            "initial": 1.0,
+            "step": 0.0,
+            "floor": 1.0,
+            "cap": 1.0
+          }
+        },
+        "excludes": [],
+        "requires": [],
+        "complements": [
+          "officer_academies",
+          "fortress_charter"
+        ]
+      },
+      {
+        "key": "conscription_act",
+        "section": "military",
+        "name": "Закон о всеобщей воинской повинности",
+        "summary": "Распространяет воинскую повинность на все сословия и упорядочивает призыв.",
+        "description": "Всеобщий призыв расширяет естественное пополнение людских ресурсов, но требует развитого учёта.",
+        "icon": "skoll/stahlhelm",
+        "money_cost": 110,
+        "mana_cost": 0,
+        "introduction_risk": 0.35,
+        "review_turns": 4,
+        "repeal_money_cost": 60,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.25,
+        "repeal_review_turns": 3,
+        "effect_text": "Естественный прирост людских ресурсов: +6%; призыв с 17 лет; годны к службе: +5%.",
+        "effects": {
+          "rules": {
+            "manpower_growth_percent": 0.06,
+            "conscription_age_delta": -1,
+            "fit_share_bonus": 0.05
+          },
+          "unit_modifiers": {},
+          "on_enact": {
+            "money": -55,
+            "manpower": {
+              "peasants": -3000,
+              "burghers": -700,
+              "nobles": -100
+            },
+            "support_people": {
+              "peasants": -3,
+              "workers": -2,
+              "military": 4,
+              "officials": 2
+            },
+            "discontent": {
+              "peasants": 3,
+              "workers": 2
+            },
+            "stability": -1
+          },
+          "on_repeal": {
+            "money": -35,
+            "support_people": {
+              "military": -3,
+              "peasants": 2,
+              "workers": 1
+            },
+            "support_institutions": {
+              "army": -1
+            },
+            "stability": 1
+          },
+          "strength": {
+            "mode": "growing",
+            "initial": 1.0,
+            "step": 0.05,
+            "floor": 1.0,
+            "cap": 1.35
+          }
+        },
+        "excludes": [
+          "frontier_militia"
+        ],
+        "requires": [],
+        "complements": [
+          "military_police",
+          "fortress_charter"
+        ]
+      },
+      {
+        "key": "veteran_legion",
+        "section": "military",
+        "name": "Легион ветеранов",
+        "summary": "Создаёт запасной корпус ветеранов-наставников для обучения пехотных полков.",
+        "description": "Ветераны передают опыт молодым бойцам, повышая стойкость и ударную мощь пехоты.",
+        "icon": "skoll/brodie-helmet",
+        "money_cost": 140,
+        "mana_cost": 0,
+        "introduction_risk": 0.4,
+        "review_turns": 5,
+        "repeal_money_cost": 70,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.3,
+        "repeal_review_turns": 3,
+        "effect_text": "Пехота: атака +10%, оборона +8%, сила +8%.",
+        "effects": {
+          "rules": {},
+          "unit_modifiers": {
+            "infantry": {
+              "attack_percent": 0.1,
+              "defense_percent": 0.08,
+              "power_percent": 0.08
+            }
+          },
+          "on_enact": {
+            "money": -65,
+            "manpower": {
+              "peasants": -500,
+              "burghers": -300
+            },
+            "support_people": {
+              "military": 3,
+              "officials": 1,
+              "peasants": -1
+            },
+            "support_institutions": {
+              "army": 2
+            },
+            "stability": 1
+          },
+          "on_repeal": {
+            "money": -30,
+            "support_people": {
+              "military": -3
+            },
+            "support_institutions": {
+              "army": -2
+            },
+            "discontent": {
+              "military": 3
+            }
+          },
+          "strength": {
+            "mode": "decaying",
+            "initial": 1.0,
+            "step": -0.06,
+            "floor": 0.4,
+            "cap": 1.0
+          }
+        },
+        "excludes": [],
+        "requires": [
+          "conscription_act"
+        ],
+        "complements": [
+          "officer_academies",
+          "veterans_care"
+        ]
+      },
+      {
+        "key": "frontier_militia",
+        "section": "military",
+        "name": "Пограничная милиция",
+        "summary": "Вооружает поселенцев пограничных округов и обучает их конному строю.",
+        "description": "Пограничные отряды усиливают кавалерию и немного ускоряют пополнение людских ресурсов.",
+        "icon": "delapouite/block-house",
+        "money_cost": 90,
+        "mana_cost": 0,
+        "introduction_risk": 0.3,
+        "review_turns": 4,
+        "repeal_money_cost": 45,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.2,
+        "repeal_review_turns": 2,
+        "effect_text": "Прирост людских ресурсов: +3%; призыв с 20 лет; годны к службе: −2%; кавалерия: атака +4%, оборона +8%.",
+        "effects": {
+          "rules": {
+            "manpower_growth_percent": 0.03,
+            "conscription_age_delta": 2,
+            "fit_share_bonus": -0.02
+          },
+          "unit_modifiers": {
+            "cavalry": {
+              "attack_percent": 0.04,
+              "defense_percent": 0.08
+            }
+          },
+          "on_enact": {
+            "money": -35,
+            "manpower": {
+              "peasants": -1200
+            },
+            "support_people": {
+              "peasants": 2,
+              "military": 1,
+              "workers": -1
+            },
+            "support_institutions": {
+              "army": 1
+            }
+          },
+          "on_repeal": {
+            "money": -20,
+            "support_people": {
+              "peasants": -2
+            },
+            "support_institutions": {
+              "army": -1
+            }
+          },
+          "strength": {
+            "mode": "decaying",
+            "initial": 1.0,
+            "step": -0.07,
+            "floor": 0.35,
+            "cap": 1.0
+          }
+        },
+        "excludes": [
+          "conscription_act"
+        ],
+        "requires": [],
+        "complements": [
+          "fortress_charter"
+        ]
+      },
+      {
+        "key": "officer_academies",
+        "section": "military",
+        "name": "Офицерские училища",
+        "summary": "Открывает училища для подготовки младших офицеров всех родов войск.",
+        "description": "Систематическое обучение командиров повышает боевые качества пехоты, кавалерии и артиллерии.",
+        "icon": "lorc/drill",
+        "money_cost": 160,
+        "mana_cost": 0,
+        "introduction_risk": 0.45,
+        "review_turns": 5,
+        "repeal_money_cost": 80,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.35,
+        "repeal_review_turns": 4,
+        "effect_text": "Пехота и кавалерия: атака +6%, оборона +4%; артиллерия: атака +8%, оборона +6%; грамотность: +3%.",
+        "effects": {
+          "rules": {
+            "literacy_bonus": 0.03
+          },
+          "unit_modifiers": {
+            "infantry": {
+              "attack_percent": 0.06,
+              "defense_percent": 0.04
+            },
+            "cavalry": {
+              "attack_percent": 0.06,
+              "defense_percent": 0.04
+            },
+            "artillery": {
+              "attack_percent": 0.08,
+              "defense_percent": 0.06
+            }
+          },
+          "on_enact": {
+            "money": -95,
+            "manpower": {
+              "nobles": -100,
+              "burghers": -200
+            },
+            "support_people": {
+              "military": 2,
+              "intelligentsia": 2,
+              "officials": 1
+            },
+            "support_institutions": {
+              "army": 2,
+              "government": 1
+            }
+          },
+          "on_repeal": {
+            "money": -50,
+            "support_people": {
+              "military": -2,
+              "intelligentsia": -1
+            },
+            "support_institutions": {
+              "army": -2,
+              "government": -1
+            }
+          },
+          "strength": {
+            "mode": "growing",
+            "initial": 1.0,
+            "step": 0.06,
+            "floor": 1.0,
+            "cap": 1.45
+          }
+        },
+        "excludes": [],
+        "requires": [],
+        "complements": [
+          "artillery_doctrine",
+          "veteran_legion",
+          "air_fleet"
+        ]
+      },
+      {
+        "key": "fortress_charter",
+        "section": "military",
+        "name": "Устав крепостей",
+        "summary": "Закрепляет единый устав гарнизонов и порядок содержания крепостей.",
+        "description": "Крепостные гарнизоны получают обучение и запасы, но укрепления и ремонт требуют постоянных расходов.",
+        "icon": "skoll/steel-door",
+        "money_cost": 130,
+        "mana_cost": 0,
+        "introduction_risk": 0.3,
+        "review_turns": 4,
+        "repeal_money_cost": 60,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.2,
+        "repeal_review_turns": 3,
+        "effect_text": "Пехота: оборона +6%; артиллерия: оборона +8%; сапёры: оборона +5%; расходы: +1%.",
+        "effects": {
+          "rules": {
+            "expense_reduction": -0.01
+          },
+          "unit_modifiers": {
+            "artillery": {
+              "defense_percent": 0.08
+            },
+            "engineers": {
+              "defense_percent": 0.05
+            },
+            "infantry": {
+              "defense_percent": 0.06
+            }
+          },
+          "on_enact": {
+            "money": -80,
+            "manpower": {
+              "peasants": -1800,
+              "burghers": -300
+            },
+            "support_people": {
+              "military": 2,
+              "peasants": -1,
+              "workers": -1
+            },
+            "support_institutions": {
+              "army": 2,
+              "government": -1
+            },
+            "stability": 1
+          },
+          "on_repeal": {
+            "money": -45,
+            "support_people": {
+              "military": -2
+            },
+            "support_institutions": {
+              "army": -2
+            }
+          },
+          "strength": {
+            "mode": "constant",
+            "initial": 1.0,
+            "step": 0.0,
+            "floor": 1.0,
+            "cap": 1.0
+          }
+        },
+        "excludes": [
+          "glider_landing"
+        ],
+        "requires": [],
+        "complements": [
+          "artillery_doctrine",
+          "conscription_act",
+          "frontier_militia",
+          "ballistics_school"
+        ]
+      },
+      {
+        "key": "mechanized_corps",
+        "section": "military",
+        "name": "Механизированные корпуса",
+        "summary": "Сводит танки и бронеавтомобили в отдельные ударные корпуса.",
+        "description": "Механизированные соединения получают штабы и ремонтные базы, но требуют дорогого горючего и запасных частей.",
+        "icon": "skoll/tank-tread",
+        "money_cost": 165,
+        "mana_cost": 0,
+        "introduction_risk": 0.45,
+        "review_turns": 5,
+        "repeal_money_cost": 85,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.35,
+        "repeal_review_turns": 4,
+        "effect_text": "Танки: атака +10%, сила +8%; лёгкие танки: атака +8%, сила +8%; бронеавтомобили: атака +6%, сила +6%; расходы: +1,5%.",
+        "effects": {
+          "rules": {
+            "expense_reduction": -0.015
+          },
+          "unit_modifiers": {
+            "armored_cars": {
+              "attack_percent": 0.06,
+              "power_percent": 0.06
+            },
+            "light_tanks": {
+              "attack_percent": 0.08,
+              "power_percent": 0.08
+            },
+            "tank": {
+              "attack_percent": 0.1,
+              "power_percent": 0.08
+            }
+          },
+          "on_enact": {
+            "money": -110,
+            "manpower": {
+              "burghers": -600,
+              "nobles": -100
+            },
+            "support_people": {
+              "military": 3,
+              "workers": 1,
+              "intelligentsia": 1,
+              "peasants": -1
+            },
+            "support_institutions": {
+              "army": 2
+            }
+          },
+          "on_repeal": {
+            "money": -60,
+            "support_people": {
+              "military": -2
+            },
+            "support_institutions": {
+              "army": -2
+            }
+          },
+          "strength": {
+            "mode": "growing",
+            "initial": 1.0,
+            "step": 0.05,
+            "floor": 1.0,
+            "cap": 1.4
+          }
+        },
+        "excludes": [
+          "glider_landing"
+        ],
+        "requires": [
+          "rail_tariff"
+        ],
+        "complements": [
+          "motor_transport",
+          "industrial_orders"
+        ]
+      },
+      {
+        "key": "officer_code",
+        "section": "military",
+        "name": "Офицерский устав",
+        "summary": "Устанавливает единые требования к офицерам и офицерскому суду чести.",
+        "description": "Дисциплина и управление войсками улучшаются, но жалованье кадровым офицерам и офицерские собрания тяжелы для казны.",
+        "icon": "john-colburn/pistol-gun",
+        "money_cost": 120,
+        "mana_cost": 0,
+        "introduction_risk": 0.35,
+        "review_turns": 4,
+        "repeal_money_cost": 60,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.25,
+        "repeal_review_turns": 3,
+        "effect_text": "Кадровые офицеры: атака +8%, оборона +8%, сила +6%; пехота: оборона +4%; расходы: +2%.",
+        "effects": {
+          "rules": {
+            "expense_reduction": -0.02
+          },
+          "unit_modifiers": {
+            "infantry": {
+              "defense_percent": 0.04
+            },
+            "officer_corps": {
+              "attack_percent": 0.08,
+              "defense_percent": 0.08,
+              "power_percent": 0.06
+            }
+          },
+          "on_enact": {
+            "money": -55,
+            "support_people": {
+              "military": 2,
+              "officials": -1,
+              "workers": -1
+            },
+            "support_institutions": {
+              "army": 1,
+              "government": 1,
+              "court": 1
+            },
+            "stability": 1
+          },
+          "on_repeal": {
+            "money": -30,
+            "support_people": {
+              "military": -2
+            },
+            "support_institutions": {
+              "army": -1,
+              "court": -1
+            },
+            "discontent": {
+              "military": 2
+            }
+          },
+          "strength": {
+            "mode": "decaying",
+            "initial": 1.0,
+            "step": -0.05,
+            "floor": 0.4,
+            "cap": 1.0
+          }
+        },
+        "excludes": [],
+        "requires": [
+          "officer_academies"
+        ],
+        "complements": [
+          "military_police"
+        ]
+      },
+      {
+        "key": "glider_landing",
+        "section": "military",
+        "name": "Планёрные роты",
+        "summary": "Формирует воздушно-десантные роты на планёрах и лёгких аэропланах.",
+        "description": "Внезапные высадки в тылу усиливают авиацию и штурмовиков, но каждый вылет дорог и рискован для подготовки экипажей.",
+        "icon": "skoll/hang-glider",
+        "money_cost": 145,
+        "mana_cost": 0,
+        "introduction_risk": 0.4,
+        "review_turns": 5,
+        "repeal_money_cost": 75,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.3,
+        "repeal_review_turns": 4,
+        "effect_text": "Авиация: атака +10%, сила +8%; планёрный десант: атака +12%, сила +10%; штурмовики: атака +6%; расходы: +1%; смертность: +0,03%; доля инвалидов: +1%; годны к службе: −2%.",
+        "effects": {
+          "rules": {
+            "expense_reduction": -0.01,
+            "death_rate_reduction": -0.0003,
+            "disabled_share_delta": 0.01,
+            "fit_share_bonus": -0.02
+          },
+          "unit_modifiers": {
+            "air": {
+              "attack_percent": 0.1,
+              "power_percent": 0.08
+            },
+            "glider_troops": {
+              "attack_percent": 0.12,
+              "power_percent": 0.1
+            },
+            "stormtroopers": {
+              "attack_percent": 0.06
+            }
+          },
+          "on_enact": {
+            "money": -70,
+            "manpower": {
+              "burghers": -250,
+              "peasants": -150
+            },
+            "support_people": {
+              "military": 2,
+              "intelligentsia": 1,
+              "peasants": -1
+            },
+            "support_institutions": {
+              "army": 2
+            }
+          },
+          "on_repeal": {
+            "money": -40,
+            "support_people": {
+              "military": -2
+            },
+            "support_institutions": {
+              "army": -2
+            }
+          },
+          "strength": {
+            "mode": "decaying",
+            "initial": 1.0,
+            "step": -0.08,
+            "floor": 0.3,
+            "cap": 1.0
+          }
+        },
+        "excludes": [
+          "mechanized_corps",
+          "fortress_charter",
+          "trench_warfare"
+        ],
+        "requires": [
+          "officer_academies"
+        ],
+        "complements": [
+          "mass_sport"
+        ]
+      },
+      {
+        "key": "ballistics_school",
+        "section": "military",
+        "name": "Баллистическая школа",
+        "summary": "Открывает школу точной стрельбы и испытательный полигон для артиллерии.",
+        "description": "Расчёты получают таблицы дальности и новые снаряды, но полигон, закупки и содержание преподавателей требуют больших средств.",
+        "icon": "lorc/supersonic-bullet",
+        "money_cost": 150,
+        "mana_cost": 0,
+        "introduction_risk": 0.4,
+        "review_turns": 5,
+        "repeal_money_cost": 70,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.3,
+        "repeal_review_turns": 4,
+        "effect_text": "Артиллерия: атака +8%, сила +6%; осадная гаубица: атака +8%, сила +6%; миномёты: атака +6%, сила +6%; ПВО: оборона +5%; расходы: +1%.",
+        "effects": {
+          "rules": {
+            "expense_reduction": -0.01
+          },
+          "unit_modifiers": {
+            "anti_air": {
+              "defense_percent": 0.05
+            },
+            "artillery": {
+              "attack_percent": 0.08,
+              "power_percent": 0.06
+            },
+            "heavy_artillery": {
+              "attack_percent": 0.08,
+              "power_percent": 0.06
+            },
+            "mortar_battery": {
+              "attack_percent": 0.06,
+              "power_percent": 0.06
+            }
+          },
+          "on_enact": {
+            "money": -90,
+            "mana": -15,
+            "manpower": {
+              "nobles": -100,
+              "burghers": -200
+            },
+            "support_people": {
+              "military": 2,
+              "intelligentsia": 2,
+              "officials": 1
+            },
+            "support_institutions": {
+              "army": 2,
+              "government": 1
+            }
+          },
+          "on_repeal": {
+            "money": -45,
+            "support_institutions": {
+              "army": -2,
+              "government": -1
+            }
+          },
+          "strength": {
+            "mode": "growing",
+            "initial": 1.0,
+            "step": 0.05,
+            "floor": 1.0,
+            "cap": 1.4
+          }
+        },
+        "excludes": [],
+        "requires": [
+          "artillery_doctrine"
+        ],
+        "complements": [
+          "fortress_charter",
+          "general_staff"
+        ]
+      },
+      {
+        "key": "military_police",
+        "section": "military",
+        "name": "Военная полиция",
+        "summary": "Создаёт полевую жандармерию для охраны тыла и дисциплинарных арестов.",
+        "description": "Порядок в тылу и на железных дорогах растёт, но комендантские команды отвлекают людей от фронта и сокращают приток новобранцев.",
+        "icon": "skoll/halt",
+        "money_cost": 105,
+        "mana_cost": 0,
+        "introduction_risk": 0.3,
+        "review_turns": 4,
+        "repeal_money_cost": 50,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.25,
+        "repeal_review_turns": 3,
+        "effect_text": "Расходы: −1,5%; прирост людских ресурсов: −3%; военная полиция: атака +8%, оборона +8%, сила +8%; жандармы: оборона +6%.",
+        "effects": {
+          "rules": {
+            "expense_reduction": 0.015,
+            "manpower_growth_percent": -0.03
+          },
+          "unit_modifiers": {
+            "army_police": {
+              "attack_percent": 0.08,
+              "defense_percent": 0.08,
+              "power_percent": 0.08
+            },
+            "gendarmes": {
+              "defense_percent": 0.06
+            }
+          },
+          "on_enact": {
+            "money": -45,
+            "manpower": {
+              "burghers": -200,
+              "peasants": -300
+            },
+            "support_people": {
+              "military": 2,
+              "officials": 2,
+              "workers": -2,
+              "peasants": -1,
+              "intelligentsia": -1
+            },
+            "support_institutions": {
+              "army": 1,
+              "court": -1
+            },
+            "discontent": {
+              "workers": 2,
+              "intelligentsia": 2
+            },
+            "stability": 2
+          },
+          "on_repeal": {
+            "money": -25,
+            "support_people": {
+              "workers": 2,
+              "intelligentsia": 1
+            },
+            "support_institutions": {
+              "court": 1
+            },
+            "stability": -1
+          },
+          "strength": {
+            "mode": "constant",
+            "initial": 1.0,
+            "step": 0.0,
+            "floor": 1.0,
+            "cap": 1.0
+          }
+        },
+        "excludes": [],
+        "requires": [],
+        "complements": [
+          "war_requisitions",
+          "conscription_act",
+          "officer_code",
+          "war_censorship"
+        ]
+      },
+      {
+        "key": "submarine_warfare",
+        "section": "military",
+        "name": "Подводная война",
+        "summary": "Разворачивает подводные лодки против торговых путей.",
+        "description": "Подводный флот выходит на коммуникации противника: казне это стоит дорого, зато вражеские эскадры и конвои тают без боя.",
+        "icon": "delapouite/submarine",
+        "money_cost": 145,
+        "mana_cost": 0,
+        "introduction_risk": 0.4,
+        "review_turns": 5,
+        "repeal_money_cost": 75,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.3,
+        "repeal_review_turns": 4,
+        "effect_text": "Расходы: +1,5% · Подлодки и водолазы сильнее.",
+        "effects": {
+          "rules": {
+            "expense_reduction": -0.015
+          },
+          "unit_modifiers": {
+            "submarine": {
+              "attack_percent": 0.1,
+              "defense_percent": 0.05,
+              "power_percent": 0.1
+            },
+            "submarine_scouts": {
+              "attack_percent": 0.08,
+              "power_percent": 0.06
+            },
+            "divers": {
+              "defense_percent": 0.05
+            }
+          },
+          "on_enact": {
+            "money": -30,
+            "support_people": {
+              "military": 2,
+              "officials": 1
+            },
+            "support_institutions": {
+              "army": 2
+            }
+          },
+          "on_repeal": {
+            "money": -20,
+            "support_people": {
+              "military": -1
+            },
+            "support_institutions": {
+              "army": -1
+            }
+          },
+          "strength": {
+            "mode": "growing",
+            "initial": 1.0,
+            "step": 0.05,
+            "floor": 1.0,
+            "cap": 1.4
+          }
+        },
+        "excludes": [],
+        "requires": [],
+        "complements": [
+          "port_tariff"
+        ]
+      },
+      {
+        "key": "air_fleet",
+        "section": "military",
+        "name": "Воздушный флот",
+        "summary": "Создаёт военную авиацию империи и дирижабельные эскадры.",
+        "description": "Заводы переходят на выпуск аэропланов и цеппелинов, а лучшие офицеры получают назначения в новые воздушные полки.",
+        "icon": "skoll/zeppelin",
+        "money_cost": 165,
+        "mana_cost": 0,
+        "introduction_risk": 0.45,
+        "review_turns": 5,
+        "repeal_money_cost": 85,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.35,
+        "repeal_review_turns": 4,
+        "effect_text": "Расходы: +1,5% · Авиация и дирижабли сильнее.",
+        "effects": {
+          "rules": {
+            "expense_reduction": -0.015
+          },
+          "unit_modifiers": {
+            "air": {
+              "attack_percent": 0.08,
+              "power_percent": 0.08
+            },
+            "bombers": {
+              "attack_percent": 0.08,
+              "power_percent": 0.08
+            },
+            "zeppelin": {
+              "attack_percent": 0.06,
+              "defense_percent": 0.06,
+              "power_percent": 0.08
+            },
+            "biplane_fighter": {
+              "attack_percent": 0.1,
+              "power_percent": 0.08
+            },
+            "heavy_bomber": {
+              "attack_percent": 0.08,
+              "power_percent": 0.08
+            }
+          },
+          "on_enact": {
+            "money": -40,
+            "support_people": {
+              "military": 2,
+              "workers": 1
+            },
+            "support_institutions": {
+              "army": 1
+            }
+          },
+          "on_repeal": {
+            "money": -20,
+            "support_people": {
+              "military": -1
+            }
+          },
+          "strength": {
+            "mode": "growing",
+            "initial": 1.0,
+            "step": 0.05,
+            "floor": 1.0,
+            "cap": 1.45
+          }
+        },
+        "excludes": [],
+        "requires": [
+          "industrial_orders"
+        ],
+        "complements": [
+          "officer_academies"
+        ]
+      },
+      {
+        "key": "trench_warfare",
+        "section": "military",
+        "name": "Окопный устав",
+        "summary": "Закрепляет позиционную оборону и систему траншей.",
+        "description": "Пехота учится держать линию в грязи и под огнём, но долгая позиционная война выедает людские резервы.",
+        "icon": "quoting/trench-assault",
+        "money_cost": 110,
+        "mana_cost": 0,
+        "introduction_risk": 0.3,
+        "review_turns": 4,
+        "repeal_money_cost": 55,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.25,
+        "repeal_review_turns": 3,
+        "effect_text": "Расходы: −1% · Прирост людей: −2% · Оборона пехоты выше.",
+        "effects": {
+          "rules": {
+            "expense_reduction": 0.01,
+            "manpower_growth_percent": -0.02
+          },
+          "unit_modifiers": {
+            "infantry": {
+              "attack_percent": 0.03,
+              "defense_percent": 0.1
+            },
+            "stormtroopers": {
+              "attack_percent": 0.06,
+              "defense_percent": 0.04
+            },
+            "machine_gunners": {
+              "defense_percent": 0.08
+            },
+            "landwehr": {
+              "defense_percent": 0.06
+            }
+          },
+          "on_enact": {
+            "money": -20,
+            "support_people": {
+              "military": 2,
+              "peasants": -1
+            },
+            "support_institutions": {
+              "army": 1
+            }
+          },
+          "on_repeal": {
+            "money": -10,
+            "support_people": {
+              "military": -1
+            },
+            "support_institutions": {
+              "army": -1
+            }
+          },
+          "strength": {
+            "mode": "decaying",
+            "initial": 1.0,
+            "step": -0.05,
+            "floor": 0.55,
+            "cap": 1.0
+          }
+        },
+        "excludes": [
+          "glider_landing"
+        ],
+        "requires": [],
+        "complements": []
+      },
+      {
+        "key": "armored_trains",
+        "section": "military",
+        "name": "Бронепоезда",
+        "summary": "Ставит на рельсы бронированные батареи и десантные роты.",
+        "description": "Бронепоезда с пулемётами и лёгкими орудиями патрулируют железные дороги, быстро перебрасывая подкрепления к угрожаемым участкам.",
+        "icon": "skoll/flatbed-covered",
+        "money_cost": 150,
+        "mana_cost": 0,
+        "introduction_risk": 0.4,
+        "review_turns": 5,
+        "repeal_money_cost": 70,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.3,
+        "repeal_review_turns": 4,
+        "effect_text": "Расходы: +1% · Бронепоезда, пехота и артиллерия сильнее.",
+        "effects": {
+          "rules": {
+            "expense_reduction": -0.01
+          },
+          "unit_modifiers": {
+            "armored_train": {
+              "attack_percent": 0.1,
+              "defense_percent": 0.08,
+              "power_percent": 0.1
+            },
+            "infantry": {
+              "defense_percent": 0.03
+            },
+            "artillery": {
+              "attack_percent": 0.04
+            }
+          },
+          "on_enact": {
+            "money": -35,
+            "support_people": {
+              "military": 2,
+              "workers": 1
+            },
+            "support_institutions": {
+              "army": 1
+            }
+          },
+          "on_repeal": {
+            "money": -15,
+            "support_people": {
+              "military": -1
+            },
+            "support_institutions": {
+              "army": -1
+            }
+          },
+          "strength": {
+            "mode": "growing",
+            "initial": 1.0,
+            "step": 0.05,
+            "floor": 1.0,
+            "cap": 1.4
+          }
+        },
+        "excludes": [],
+        "requires": [
+          "rail_tariff"
+        ],
+        "complements": [
+          "industrial_orders"
+        ]
+      },
+      {
+        "key": "general_staff",
+        "section": "military",
+        "name": "Генеральный штаб",
+        "summary": "Сводит планирование операций в единый орган при Верховном командовании.",
+        "description": "Генеральный штаб координирует дивизии, тыл и разведку, превращая разрозненные распоряжения в единый план кампании.",
+        "icon": "lord-berandas/diagram",
+        "money_cost": 160,
+        "mana_cost": 0,
+        "introduction_risk": 0.45,
+        "review_turns": 5,
+        "repeal_money_cost": 80,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.35,
+        "repeal_review_turns": 4,
+        "effect_text": "Сила армии: +3% · Расходы: +1% · Штабные и гвардейские части сильнее.",
+        "effects": {
+          "rules": {
+            "army_power_percent": 0.03,
+            "expense_reduction": -0.01
+          },
+          "unit_modifiers": {
+            "officer_corps": {
+              "attack_percent": 0.1,
+              "defense_percent": 0.08,
+              "power_percent": 0.1
+            },
+            "guards": {
+              "attack_percent": 0.05,
+              "defense_percent": 0.05
+            },
+            "officer_squadron": {
+              "attack_percent": 0.08,
+              "power_percent": 0.08
+            }
+          },
+          "on_enact": {
+            "money": -40,
+            "support_people": {
+              "military": 3,
+              "officials": 1
+            },
+            "support_institutions": {
+              "army": 2
+            }
+          },
+          "on_repeal": {
+            "money": -20,
+            "support_people": {
+              "military": -2
+            },
+            "support_institutions": {
+              "army": -1
+            }
+          },
+          "strength": {
+            "mode": "growing",
+            "initial": 1.0,
+            "step": 0.06,
+            "floor": 1.0,
+            "cap": 1.5
+          }
+        },
+        "excludes": [],
+        "requires": [
+          "officer_academies"
+        ],
+        "complements": [
+          "ballistics_school"
+        ]
+      },
+      {
+        "key": "gas_corps",
+        "section": "military",
+        "name": "Газовые войска",
+        "summary": "Формирует химические части и газовые батареи.",
+        "description": "Газовые войска обещают прорыв любой обороны, но отравленные поля и искалеченные солдаты ложатся тяжким грузом на страну.",
+        "icon": "lorc/gas-mask",
+        "money_cost": 135,
+        "mana_cost": 0,
+        "introduction_risk": 0.5,
+        "review_turns": 6,
+        "repeal_money_cost": 65,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.4,
+        "repeal_review_turns": 5,
+        "effect_text": "Расходы: +2% · Людские потери и нездоровье растут · Газовые войска сильнее.",
+        "effects": {
+          "rules": {
+            "expense_reduction": -0.02,
+            "death_rate_reduction": -0.0003,
+            "disabled_share_delta": 0.02,
+            "fit_share_bonus": -0.03
+          },
+          "unit_modifiers": {
+            "gas_troops": {
+              "attack_percent": 0.12,
+              "power_percent": 0.1
+            },
+            "artillery": {
+              "attack_percent": 0.04
+            },
+            "mortar_battery": {
+              "attack_percent": 0.06
+            }
+          },
+          "on_enact": {
+            "money": -25,
+            "support_people": {
+              "military": 1,
+              "intelligentsia": 1,
+              "peasants": -1
+            },
+            "support_institutions": {
+              "army": 1
+            },
+            "discontent": {
+              "peasants": 2
+            }
+          },
+          "on_repeal": {
+            "money": -10,
+            "support_people": {
+              "military": -1,
+              "intelligentsia": -1
+            }
+          },
+          "strength": {
+            "mode": "decaying",
+            "initial": 1.0,
+            "step": -0.06,
+            "floor": 0.45,
+            "cap": 1.0
+          }
+        },
+        "excludes": [],
+        "requires": [],
+        "complements": []
+      },
+      {
+        "key": "synod_concordat",
+        "section": "social",
+        "name": "Конкордат с Синодом",
+        "summary": "Закрепляет за Синодом церковные школы и право духовного окормления армии.",
+        "description": "Соглашение с Синодом усиливает молитвенную поддержку войск и ускоряет восстановление маны.",
+        "icon": "delapouite/church",
+        "money_cost": 100,
+        "mana_cost": 20,
+        "introduction_risk": 0.3,
+        "review_turns": 3,
+        "repeal_money_cost": 50,
+        "repeal_mana_cost": 10,
+        "repeal_risk": 0.25,
+        "repeal_review_turns": 2,
+        "effect_text": "Восстановление маны: +1 за ход.",
+        "effects": {
+          "rules": {
+            "mana_regen": 1
+          },
+          "unit_modifiers": {},
+          "on_enact": {
+            "money": -35,
+            "mana": 5,
+            "support_people": {
+              "clergy": 4,
+              "peasants": 1,
+              "intelligentsia": -1
+            },
+            "support_institutions": {
+              "synod": 3,
+              "government": 1
+            },
+            "discontent": {
+              "intelligentsia": 1
+            },
+            "stability": 1
+          },
+          "on_repeal": {
+            "money": -25,
+            "support_people": {
+              "clergy": -3
+            },
+            "support_institutions": {
+              "synod": -3
+            },
+            "stability": -1
+          },
+          "strength": {
+            "mode": "constant",
+            "initial": 1.0,
+            "step": 0.0,
+            "floor": 1.0,
+            "cap": 1.0
+          }
+        },
+        "excludes": [],
+        "requires": [],
+        "complements": [
+          "pilgrimage_roads"
+        ]
+      },
+      {
+        "key": "secular_curriculum",
+        "section": "social",
+        "name": "Светская программа школ",
+        "summary": "Передаёт часть церковных школ земским училищам со светской программой.",
+        "description": "Светское образование подрывает монополию Синода на учёбу и сокращает восстановление маны.",
+        "icon": "lorc/light-bulb",
+        "money_cost": 80,
+        "mana_cost": 0,
+        "introduction_risk": 0.2,
+        "review_turns": 2,
+        "repeal_money_cost": 40,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.15,
+        "repeal_review_turns": 2,
+        "effect_text": "Восстановление маны: −1 за ход.",
+        "effects": {
+          "rules": {
+            "mana_regen": -1
+          },
+          "unit_modifiers": {},
+          "on_enact": {
+            "money": -30,
+            "support_people": {
+              "intelligentsia": 3,
+              "workers": 1,
+              "clergy": -2,
+              "peasants": -1
+            },
+            "support_institutions": {
+              "synod": -2,
+              "government": 1
+            },
+            "discontent": {
+              "clergy": 2
+            },
+            "stability": -1
+          },
+          "on_repeal": {
+            "money": -20,
+            "support_people": {
+              "clergy": 2,
+              "intelligentsia": -2
+            },
+            "support_institutions": {
+              "synod": 2
+            }
+          },
+          "strength": {
+            "mode": "constant",
+            "initial": 1.0,
+            "step": 0.0,
+            "floor": 1.0,
+            "cap": 1.0
+          }
+        },
+        "excludes": [
+          "public_parishes"
+        ],
+        "requires": [],
+        "complements": [
+          "mages_guild"
+        ]
+      },
+      {
+        "key": "public_parishes",
+        "section": "social",
+        "name": "Приходские школы",
+        "summary": "Расширяет сеть приходских школ и готовит грамотных псаломщиков.",
+        "description": "Приходские школы укрепляют влияние духовенства и заметно увеличивают восстановление маны.",
+        "icon": "delapouite/byzantin-temple",
+        "money_cost": 110,
+        "mana_cost": 0,
+        "introduction_risk": 0.35,
+        "review_turns": 4,
+        "repeal_money_cost": 55,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.3,
+        "repeal_review_turns": 3,
+        "effect_text": "Восстановление маны: +2 за ход; грамотность: +4%; развитие: +0,05.",
+        "effects": {
+          "rules": {
+            "mana_regen": 2,
+            "literacy_bonus": 0.04,
+            "development_bonus": 0.05
+          },
+          "unit_modifiers": {},
+          "on_enact": {
+            "money": -45,
+            "support_people": {
+              "clergy": 4,
+              "peasants": 2,
+              "intelligentsia": -1,
+              "workers": -1
+            },
+            "support_institutions": {
+              "synod": 3
+            }
+          },
+          "on_repeal": {
+            "money": -25,
+            "support_people": {
+              "clergy": -3
+            },
+            "support_institutions": {
+              "synod": -2
+            }
+          },
+          "strength": {
+            "mode": "decaying",
+            "initial": 1.0,
+            "step": -0.06,
+            "floor": 0.4,
+            "cap": 1.0
+          }
+        },
+        "excludes": [
+          "secular_curriculum"
+        ],
+        "requires": [
+          "synod_concordat"
+        ],
+        "complements": [
+          "monastic_orders"
+        ]
+      },
+      {
+        "key": "mages_guild",
+        "section": "social",
+        "name": "Коллегия магов",
+        "summary": "Объединяет придворных магов и армейских чародеев в единую коллегию.",
+        "description": "Коллегия усиливает магические части и увеличивает приток маны.",
+        "icon": "caro-asercion/orrery",
+        "money_cost": 80,
+        "mana_cost": 25,
+        "introduction_risk": 0.4,
+        "review_turns": 5,
+        "repeal_money_cost": 60,
+        "repeal_mana_cost": 15,
+        "repeal_risk": 0.3,
+        "repeal_review_turns": 3,
+        "effect_text": "Восстановление маны: +1 за ход; маги: атака +12%, оборона +8%, сила +12%.",
+        "effects": {
+          "rules": {
+            "mana_regen": 1
+          },
+          "unit_modifiers": {
+            "mages": {
+              "attack_percent": 0.12,
+              "defense_percent": 0.08,
+              "power_percent": 0.12
+            }
+          },
+          "on_enact": {
+            "money": -50,
+            "mana": -15,
+            "support_people": {
+              "intelligentsia": 3,
+              "officials": 1,
+              "clergy": -2,
+              "peasants": -1
+            },
+            "support_institutions": {
+              "government": 1,
+              "court": -1
+            },
+            "discontent": {
+              "clergy": 3
+            }
+          },
+          "on_repeal": {
+            "money": -35,
+            "mana": -5,
+            "support_people": {
+              "intelligentsia": -2
+            },
+            "support_institutions": {
+              "government": -1
+            }
+          },
+          "strength": {
+            "mode": "growing",
+            "initial": 1.0,
+            "step": 0.06,
+            "floor": 1.0,
+            "cap": 1.5
+          }
+        },
+        "excludes": [
+          "eugenic_selection"
+        ],
+        "requires": [
+          "social_mobility"
+        ],
+        "complements": [
+          "secular_curriculum",
+          "imperial_university"
+        ]
+      },
+      {
+        "key": "pilgrimage_roads",
+        "section": "social",
+        "name": "Дороги паломников",
+        "summary": "Строит и охраняет дороги к монастырям и святым местам.",
+        "description": "Паломничество оживляет торговлю и усиливает молитвенный настрой, добавляя ману и небольшой доход.",
+        "icon": "delapouite/greek-temple",
+        "money_cost": 90,
+        "mana_cost": 10,
+        "introduction_risk": 0.25,
+        "review_turns": 3,
+        "repeal_money_cost": 45,
+        "repeal_mana_cost": 5,
+        "repeal_risk": 0.2,
+        "repeal_review_turns": 2,
+        "effect_text": "Восстановление маны: +1 за ход; доход казны: +1%.",
+        "effects": {
+          "rules": {
+            "mana_regen": 1,
+            "income_percent": 0.01
+          },
+          "unit_modifiers": {},
+          "on_enact": {
+            "money": -40,
+            "mana": -5,
+            "support_people": {
+              "peasants": 2,
+              "clergy": 2,
+              "workers": -1
+            },
+            "support_institutions": {
+              "synod": 2
+            }
+          },
+          "on_repeal": {
+            "money": -20,
+            "support_people": {
+              "clergy": -1
+            },
+            "support_institutions": {
+              "synod": -1
+            }
+          },
+          "strength": {
+            "mode": "decaying",
+            "initial": 1.0,
+            "step": -0.05,
+            "floor": 0.5,
+            "cap": 1.0
+          }
+        },
+        "excludes": [],
+        "requires": [],
+        "complements": [
+          "synod_concordat"
+        ]
+      },
+      {
+        "key": "veterans_care",
+        "section": "social",
+        "name": "Ветеранская опека",
+        "summary": "Назначает пенсии и протезы ветеранам и семьям погибших.",
+        "description": "Забота о раненых возвращает доверие к армии и сохраняет людские резервы, но обходится казне в постоянные выплаты.",
+        "icon": "quoting/lost-limb",
+        "money_cost": 120,
+        "mana_cost": 0,
+        "introduction_risk": 0.3,
+        "review_turns": 4,
+        "repeal_money_cost": 55,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.2,
+        "repeal_review_turns": 3,
+        "effect_text": "Расходы: +2%; прирост людских ресурсов: +4%; смертность: −0,03%; доля инвалидов: −1%; годны к службе: +1%.",
+        "effects": {
+          "rules": {
+            "expense_reduction": -0.02,
+            "manpower_growth_percent": 0.04,
+            "death_rate_reduction": 0.0003,
+            "disabled_share_delta": -0.01,
+            "fit_share_bonus": 0.01
+          },
+          "unit_modifiers": {},
+          "on_enact": {
+            "money": -50,
+            "support_people": {
+              "military": 3,
+              "peasants": 1,
+              "workers": 1,
+              "officials": -1
+            },
+            "support_institutions": {
+              "army": 2,
+              "government": 1
+            }
+          },
+          "on_repeal": {
+            "money": -30,
+            "support_people": {
+              "military": -3
+            },
+            "support_institutions": {
+              "army": -2
+            },
+            "discontent": {
+              "military": 3
+            }
+          },
+          "strength": {
+            "mode": "growing",
+            "initial": 1.0,
+            "step": 0.05,
+            "floor": 1.0,
+            "cap": 1.35
+          }
+        },
+        "excludes": [],
+        "requires": [
+          "conscription_act"
+        ],
+        "complements": [
+          "veteran_legion",
+          "child_protection"
+        ]
+      },
+      {
+        "key": "child_protection",
+        "section": "social",
+        "name": "Охрана детства",
+        "summary": "Вводит пособия многодетным семьям и надзор за детскими приютами.",
+        "description": "Детские пособия и ясли снижают смертность и поддерживают рождаемость, но требуют постоянных расходов ведомства призрения.",
+        "icon": "delapouite/kid-slide",
+        "money_cost": 115,
+        "mana_cost": 0,
+        "introduction_risk": 0.3,
+        "review_turns": 4,
+        "repeal_money_cost": 55,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.2,
+        "repeal_review_turns": 3,
+        "effect_text": "Рождаемость: +0,2%; смертность: −0,04%; доля инвалидов: −1%; годны к службе: +1%; расходы: +1,5%.",
+        "effects": {
+          "rules": {
+            "birth_rate_bonus": 0.002,
+            "expense_reduction": -0.015,
+            "death_rate_reduction": 0.0004,
+            "disabled_share_delta": -0.01,
+            "fit_share_bonus": 0.01
+          },
+          "unit_modifiers": {},
+          "on_enact": {
+            "money": -60,
+            "support_people": {
+              "workers": 2,
+              "peasants": 2,
+              "intelligentsia": 2,
+              "clergy": 1,
+              "officials": -1
+            },
+            "support_institutions": {
+              "government": 1
+            },
+            "stability": 1
+          },
+          "on_repeal": {
+            "money": -30,
+            "support_people": {
+              "workers": -2,
+              "peasants": -2
+            },
+            "discontent": {
+              "workers": 2,
+              "peasants": 2
+            }
+          },
+          "strength": {
+            "mode": "growing",
+            "initial": 1.0,
+            "step": 0.05,
+            "floor": 1.0,
+            "cap": 1.4
+          }
+        },
+        "excludes": [
+          "eugenic_selection"
+        ],
+        "requires": [],
+        "complements": [
+          "veterans_care",
+          "birth_bounties",
+          "public_health"
+        ]
+      },
+      {
+        "key": "mass_sport",
+        "section": "social",
+        "name": "Массовый спорт",
+        "summary": "Строит гимнастические залы и поощряет спортивные общества.",
+        "description": "Крепкие и здоровые призывники повышают боеготовность пехоты и штурмовиков, но содержание площадок требует денег.",
+        "icon": "delapouite/boxing-ring",
+        "money_cost": 95,
+        "mana_cost": 0,
+        "introduction_risk": 0.25,
+        "review_turns": 3,
+        "repeal_money_cost": 45,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.2,
+        "repeal_review_turns": 2,
+        "effect_text": "Пехота: оборона +4%, сила +5%; кавалерия: сила +4%; штурмовики: атака +4%, оборона +4%; расходы: +1%; смертность: −0,02%; доля инвалидов: −1,5%; годны к службе: +3%.",
+        "effects": {
+          "rules": {
+            "expense_reduction": -0.01,
+            "death_rate_reduction": 0.0002,
+            "disabled_share_delta": -0.015,
+            "fit_share_bonus": 0.03
+          },
+          "unit_modifiers": {
+            "cavalry": {
+              "power_percent": 0.04
+            },
+            "infantry": {
+              "defense_percent": 0.04,
+              "power_percent": 0.05
+            },
+            "stormtroopers": {
+              "attack_percent": 0.04,
+              "defense_percent": 0.04
+            }
+          },
+          "on_enact": {
+            "money": -40,
+            "manpower": {
+              "peasants": -300,
+              "burghers": -200
+            },
+            "support_people": {
+              "workers": 2,
+              "peasants": 1,
+              "military": 2,
+              "intelligentsia": 1
+            },
+            "support_institutions": {
+              "army": 1,
+              "government": 1
+            }
+          },
+          "on_repeal": {
+            "money": -20,
+            "support_people": {
+              "workers": -1,
+              "military": -1
+            },
+            "support_institutions": {
+              "army": -1
+            }
+          },
+          "strength": {
+            "mode": "growing",
+            "initial": 1.0,
+            "step": 0.05,
+            "floor": 1.0,
+            "cap": 1.4
+          }
+        },
+        "excludes": [],
+        "requires": [],
+        "complements": [
+          "glider_landing",
+          "social_mobility"
+        ]
+      },
+      {
+        "key": "birth_bounties",
+        "section": "social",
+        "name": "Поощрение рождаемости",
+        "summary": "Назначает выплаты за рождение детей и налоговые льготы многодетным.",
+        "description": "Рождаемость растёт, но вместе с ней увеличивается число иждивенцев и расходы казны на пособия.",
+        "icon": "sbed/expander",
+        "money_cost": 125,
+        "mana_cost": 0,
+        "introduction_risk": 0.4,
+        "review_turns": 5,
+        "repeal_money_cost": 65,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.3,
+        "repeal_review_turns": 4,
+        "effect_text": "Рождаемость: +0,3%; прирост людских ресурсов: +3%; расходы: +2%; смертность: −0,02%; доля инвалидов: −0,5%; годны к службе: +2%.",
+        "effects": {
+          "rules": {
+            "birth_rate_bonus": 0.003,
+            "manpower_growth_percent": 0.03,
+            "expense_reduction": -0.02,
+            "death_rate_reduction": 0.0002,
+            "disabled_share_delta": -0.005,
+            "fit_share_bonus": 0.02
+          },
+          "unit_modifiers": {},
+          "on_enact": {
+            "money": -70,
+            "support_people": {
+              "peasants": 2,
+              "workers": 1,
+              "clergy": 2,
+              "intelligentsia": -1
+            },
+            "support_institutions": {
+              "government": 1
+            },
+            "stability": 1
+          },
+          "on_repeal": {
+            "money": -30,
+            "support_people": {
+              "peasants": -2,
+              "clergy": -1
+            },
+            "discontent": {
+              "peasants": 2
+            }
+          },
+          "strength": {
+            "mode": "decaying",
+            "initial": 1.0,
+            "step": -0.06,
+            "floor": 0.4,
+            "cap": 1.0
+          }
+        },
+        "excludes": [
+          "eugenic_selection"
+        ],
+        "requires": [],
+        "complements": [
+          "child_protection"
+        ]
+      },
+      {
+        "key": "eugenic_selection",
+        "section": "social",
+        "name": "Евгенический отбор",
+        "summary": "Вводит врачебные комиссии и ограничения браков для неполноценных сословий.",
+        "description": "Комиссии отсеивают больных и снижают нагрузку на призрение, но подрывают доверие общества и право на семью.",
+        "icon": "sbed/cancel",
+        "money_cost": 140,
+        "mana_cost": 0,
+        "introduction_risk": 0.55,
+        "review_turns": 6,
+        "repeal_money_cost": 80,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.45,
+        "repeal_review_turns": 5,
+        "effect_text": "Прирост людских ресурсов: +3%; рождаемость: −0,1%; смертность: −0,03%; доля инвалидов: −3%; годны к службе: +4%; расходы: −2%.",
+        "effects": {
+          "rules": {
+            "manpower_growth_percent": 0.03,
+            "birth_rate_bonus": -0.001,
+            "expense_reduction": 0.02,
+            "disabled_share_delta": -0.03,
+            "fit_share_bonus": 0.04,
+            "death_rate_reduction": 0.0003
+          },
+          "unit_modifiers": {},
+          "on_enact": {
+            "money": -35,
+            "support_people": {
+              "intelligentsia": -4,
+              "workers": -3,
+              "peasants": -3,
+              "clergy": -4,
+              "officials": 1,
+              "military": 2
+            },
+            "support_institutions": {
+              "synod": -2,
+              "court": -2,
+              "government": 1,
+              "army": 1
+            },
+            "discontent": {
+              "workers": 4,
+              "peasants": 4,
+              "intelligentsia": 4,
+              "clergy": 4
+            },
+            "stability": -4
+          },
+          "on_repeal": {
+            "money": -25,
+            "support_people": {
+              "intelligentsia": 2,
+              "workers": 2,
+              "peasants": 2,
+              "clergy": 2
+            },
+            "support_institutions": {
+              "court": 1,
+              "synod": 1
+            },
+            "stability": 2
+          },
+          "strength": {
+            "mode": "decaying",
+            "initial": 1.0,
+            "step": -0.05,
+            "floor": 0.5,
+            "cap": 1.0
+          }
+        },
+        "excludes": [
+          "mages_guild",
+          "child_protection",
+          "birth_bounties"
+        ],
+        "requires": [],
+        "complements": []
+      },
+      {
+        "key": "social_mobility",
+        "section": "social",
+        "name": "Сословная мобильность",
+        "summary": "Открывает доступ к чинам, училищам и магическим должностям по экзамену.",
+        "description": "Экзамены и стипендии усиливают грамотность и приток способных магов, но ломают старые сословные привилегии.",
+        "icon": "delapouite/escalator",
+        "money_cost": 130,
+        "mana_cost": 15,
+        "introduction_risk": 0.4,
+        "review_turns": 5,
+        "repeal_money_cost": 70,
+        "repeal_mana_cost": 5,
+        "repeal_risk": 0.3,
+        "repeal_review_turns": 4,
+        "effect_text": "Восстановление маны: +1 за ход; прирост людских ресурсов: +3%; грамотность: +4%; развитие: +0,1; годны к службе: +2%; маги: сила +6%.",
+        "effects": {
+          "rules": {
+            "mana_regen": 1,
+            "manpower_growth_percent": 0.03,
+            "literacy_bonus": 0.04,
+            "development_bonus": 0.1,
+            "fit_share_bonus": 0.02
+          },
+          "unit_modifiers": {
+            "mages": {
+              "power_percent": 0.06
+            }
+          },
+          "on_enact": {
+            "money": -55,
+            "mana": -10,
+            "support_people": {
+              "intelligentsia": 3,
+              "workers": 2,
+              "peasants": 1,
+              "officials": -2,
+              "clergy": -1,
+              "military": -1
+            },
+            "support_institutions": {
+              "court": 1,
+              "government": 1,
+              "synod": -1
+            },
+            "discontent": {
+              "officials": 2
+            },
+            "stability": 1
+          },
+          "on_repeal": {
+            "money": -35,
+            "mana": -5,
+            "support_people": {
+              "officials": 2,
+              "intelligentsia": -2
+            },
+            "support_institutions": {
+              "court": -1
+            },
+            "discontent": {
+              "intelligentsia": 2,
+              "workers": 2
+            }
+          },
+          "strength": {
+            "mode": "growing",
+            "initial": 1.0,
+            "step": 0.06,
+            "floor": 1.0,
+            "cap": 1.5
+          }
+        },
+        "excludes": [],
+        "requires": [
+          "secular_curriculum"
+        ],
+        "complements": [
+          "mass_sport",
+          "imperial_academy"
+        ]
+      },
+      {
+        "key": "imperial_university",
+        "section": "social",
+        "name": "Имперский университет",
+        "summary": "Открывает в столице университет с естественными и магическими кафедрами.",
+        "description": "Университет готовит инженеров, врачей и магистров, давая империи грамотных чиновников и новый приток маны.",
+        "icon": "delapouite/coliseum",
+        "money_cost": 160,
+        "mana_cost": 0,
+        "introduction_risk": 0.4,
+        "review_turns": 5,
+        "repeal_money_cost": 80,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.3,
+        "repeal_review_turns": 4,
+        "effect_text": "Грамотность: +4% · Мана: +1 · Развитие: +0,1.",
+        "effects": {
+          "rules": {
+            "literacy_bonus": 0.04,
+            "mana_regen": 1,
+            "development_bonus": 0.1
+          },
+          "unit_modifiers": {},
+          "on_enact": {
+            "money": -35,
+            "support_people": {
+              "intelligentsia": 3,
+              "officials": 1
+            },
+            "support_institutions": {
+              "government": 1
+            }
+          },
+          "on_repeal": {
+            "money": -20,
+            "support_people": {
+              "intelligentsia": -2
+            },
+            "support_institutions": {
+              "government": -1
+            }
+          },
+          "strength": {
+            "mode": "growing",
+            "initial": 1.0,
+            "step": 0.05,
+            "floor": 1.0,
+            "cap": 1.4
+          }
+        },
+        "excludes": [],
+        "requires": [
+          "secular_curriculum"
+        ],
+        "complements": [
+          "mages_guild"
+        ]
+      },
+      {
+        "key": "press_charter",
+        "section": "social",
+        "name": "Устав печати",
+        "summary": "Гарантирует газетам свободу публикации и отменяет предварительную цензуру.",
+        "description": "Газеты получают право обсуждать действия властей. Общество грамотнее и оживлённее, но чиновники недовольны потерей контроля.",
+        "icon": "delapouite/megaphone",
+        "money_cost": 95,
+        "mana_cost": 0,
+        "introduction_risk": 0.25,
+        "review_turns": 3,
+        "repeal_money_cost": 45,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.2,
+        "repeal_review_turns": 2,
+        "effect_text": "Грамотность: +2% · Развитие: +0,05 · Доход казны: −1%.",
+        "effects": {
+          "rules": {
+            "literacy_bonus": 0.02,
+            "development_bonus": 0.05,
+            "income_percent": -0.01
+          },
+          "unit_modifiers": {},
+          "on_enact": {
+            "money": -15,
+            "support_people": {
+              "intelligentsia": 2,
+              "workers": 1,
+              "officials": -1
+            },
+            "support_institutions": {
+              "supreme_council": 1
+            },
+            "discontent": {
+              "officials": 2
+            }
+          },
+          "on_repeal": {
+            "money": -10,
+            "support_people": {
+              "intelligentsia": -1
+            },
+            "support_institutions": {
+              "supreme_council": -1
+            }
+          },
+          "strength": {
+            "mode": "growing",
+            "initial": 1.0,
+            "step": 0.04,
+            "floor": 1.0,
+            "cap": 1.35
+          }
+        },
+        "excludes": [
+          "war_censorship"
+        ],
+        "requires": [],
+        "complements": [
+          "open_budget"
+        ]
+      },
+      {
+        "key": "war_censorship",
+        "section": "social",
+        "name": "Военная цензура",
+        "summary": "Вводит военную цензуру и надзор за печатью.",
+        "description": "Военная цензура глушит неудобные слухи и укрепляет порядок, но душит грамотность и вызывает озлобление интеллигенции.",
+        "icon": "delapouite/window-bars",
+        "money_cost": 90,
+        "mana_cost": 0,
+        "introduction_risk": 0.3,
+        "review_turns": 3,
+        "repeal_money_cost": 45,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.2,
+        "repeal_review_turns": 2,
+        "effect_text": "Доход казны: +1% · Расходы: −1% · Грамотность: −2%.",
+        "effects": {
+          "rules": {
+            "income_percent": 0.01,
+            "literacy_bonus": -0.02,
+            "expense_reduction": 0.01
+          },
+          "unit_modifiers": {},
+          "on_enact": {
+            "money": -10,
+            "support_people": {
+              "officials": 2,
+              "military": 1,
+              "intelligentsia": -2
+            },
+            "support_institutions": {
+              "government": 1
+            },
+            "discontent": {
+              "intelligentsia": 3
+            }
+          },
+          "on_repeal": {
+            "money": -5,
+            "support_people": {
+              "intelligentsia": 1,
+              "officials": -1
+            },
+            "support_institutions": {
+              "government": -1
+            }
+          },
+          "strength": {
+            "mode": "decaying",
+            "initial": 1.0,
+            "step": -0.07,
+            "floor": 0.4,
+            "cap": 1.0
+          }
+        },
+        "excludes": [
+          "press_charter"
+        ],
+        "requires": [],
+        "complements": [
+          "military_police"
+        ]
+      },
+      {
+        "key": "public_health",
+        "section": "social",
+        "name": "Общественное здравоохранение",
+        "summary": "Учреждает государственные больницы и санитарный надзор.",
+        "description": "Городские и земские больницы, прививки и инспекции снижают смертность и помогают выживать новорождённым.",
+        "icon": "delapouite/hospital",
+        "money_cost": 135,
+        "mana_cost": 0,
+        "introduction_risk": 0.35,
+        "review_turns": 4,
+        "repeal_money_cost": 65,
+        "repeal_mana_cost": 0,
+        "repeal_risk": 0.25,
+        "repeal_review_turns": 3,
+        "effect_text": "Смертность: −0,05% · Рождаемость: +0,1% · Расходы: +2% · Увечных меньше.",
+        "effects": {
+          "rules": {
+            "death_rate_reduction": 0.0005,
+            "expense_reduction": -0.02,
+            "birth_rate_bonus": 0.001,
+            "disabled_share_delta": -0.015
+          },
+          "unit_modifiers": {},
+          "on_enact": {
+            "money": -30,
+            "support_people": {
+              "workers": 2,
+              "peasants": 2
+            },
+            "support_institutions": {
+              "government": 1
+            }
+          },
+          "on_repeal": {
+            "money": -15,
+            "support_people": {
+              "workers": -1,
+              "peasants": -1
+            }
+          },
+          "strength": {
+            "mode": "growing",
+            "initial": 1.0,
+            "step": 0.05,
+            "floor": 1.0,
+            "cap": 1.4
+          }
+        },
+        "excludes": [],
+        "requires": [],
+        "complements": [
+          "child_protection"
+        ]
+      },
+      {
+        "key": "monastic_orders",
+        "section": "social",
+        "name": "Монашеские ордена",
+        "summary": "Возвращает монастырям земли и право вести школы и лечебницы.",
+        "description": "Монахи молятся о даровании маны, учат крестьян грамоте и содержат богадельни, но отвлекают силы от мирского развития.",
+        "icon": "delapouite/crucifix",
+        "money_cost": 105,
+        "mana_cost": 20,
+        "introduction_risk": 0.3,
+        "review_turns": 4,
+        "repeal_money_cost": 55,
+        "repeal_mana_cost": 10,
+        "repeal_risk": 0.25,
+        "repeal_review_turns": 3,
+        "effect_text": "Мана: +2 · Грамотность: +1,5% · Развитие: −0,05.",
+        "effects": {
+          "rules": {
+            "mana_regen": 2,
+            "literacy_bonus": 0.015,
+            "development_bonus": -0.05
+          },
+          "unit_modifiers": {},
+          "on_enact": {
+            "money": -20,
+            "support_people": {
+              "clergy": 3,
+              "peasants": 1,
+              "intelligentsia": -1
+            },
+            "support_institutions": {
+              "synod": 2
+            }
+          },
+          "on_repeal": {
+            "money": -10,
+            "support_people": {
+              "clergy": -2
+            },
+            "support_institutions": {
+              "synod": -1
+            }
+          },
+          "strength": {
+            "mode": "growing",
+            "initial": 1.0,
+            "step": 0.05,
+            "floor": 1.0,
+            "cap": 1.4
+          }
+        },
+        "excludes": [],
+        "requires": [
+          "synod_concordat"
+        ],
+        "complements": [
+          "public_parishes"
+        ]
+      },
+      {
+        "key": "imperial_academy",
+        "section": "social",
+        "name": "Имперская академия",
+        "summary": "Объединяет учёных, магов и архивистов под покровительством короны.",
+        "description": "Академия хранит тайные знания, ведёт летопись империи и помогает суду и университету, усиливая интеллектуальную жизнь страны.",
+        "icon": "delapouite/observatory",
+        "money_cost": 145,
+        "mana_cost": 15,
+        "introduction_risk": 0.4,
+        "review_turns": 5,
+        "repeal_money_cost": 70,
+        "repeal_mana_cost": 5,
+        "repeal_risk": 0.3,
+        "repeal_review_turns": 4,
+        "effect_text": "Грамотность: +3% · Мана: +1 · Расходы: +1%.",
+        "effects": {
+          "rules": {
+            "literacy_bonus": 0.03,
+            "mana_regen": 1,
+            "expense_reduction": -0.01
+          },
+          "unit_modifiers": {},
+          "on_enact": {
+            "money": -25,
+            "mana": -10,
+            "support_people": {
+              "intelligentsia": 2,
+              "clergy": 1
+            },
+            "support_institutions": {
+              "court": 1
+            }
+          },
+          "on_repeal": {
+            "money": -12,
+            "support_people": {
+              "intelligentsia": -1
+            },
+            "support_institutions": {
+              "court": -1
+            }
+          },
+          "strength": {
+            "mode": "growing",
+            "initial": 1.0,
+            "step": 0.05,
+            "floor": 1.0,
+            "cap": 1.4
+          }
+        },
+        "excludes": [],
+        "requires": [
+          "imperial_university"
+        ],
+        "complements": [
+          "social_mobility"
+        ]
+      }
+    ]
+  },
+  "initial_active": [
+    "free_trade",
+    "war_requisitions",
+    "artillery_doctrine",
+    "synod_concordat",
+    "secular_curriculum"
+  ],
+  "reasons": {
+    "unknown_law": "Неизвестный закон.",
+    "already_active": "Этот закон уже действует.",
+    "not_active": "Этот закон не действует.",
+    "already_pending": "По этому закону уже есть законопроект на рассмотрении Верховного Совета.",
+    "not_enough_gold": "Не хватает золота: нужно {cost}.",
+    "not_enough_mana": "Не хватает маны: нужно {cost}.",
+    "invalid_action": "Неизвестное действие с законом.",
+    "conflict": "Закон «{name}» несовместим с действующим законом «{conflict}».",
+    "conflict_pending": "Закон «{name}» несовместим с законопроектом «{conflict}» на рассмотрении Совета.",
+    "missing_required": "Для закона «{name}» нужен действующий закон «{required}»."
+  },
+  "messages": {
+    "bill_submitted": "Законопроект «{name}» внесён в Верховный Совет; решение через {turns} х.",
+    "repeal_submitted": "Отмена закона «{name}» внесена в Верховный Совет; решение через {turns} х.",
+    "bill_adopted": "Верховный Совет принял закон «{name}».",
+    "bill_rejected": "Верховный Совет отклонил законопроект «{name}».",
+    "repeal_adopted": "Верховный Совет отменил закон «{name}».",
+    "repeal_rejected": "Верховный Совет отклонил отмену закона «{name}»; закон продолжает действовать.",
+    "bill_rejected_conflict": "Верховный Совет отклонил законопроект «{name}»: он конфликтует с законом «{conflict}».",
+    "bill_rejected_required": "Верховный Совет отклонил законопроект «{name}»: не хватает закона «{required}».",
+    "bill_adopted_complement": "Верховный Совет принял закон «{name}»; он дополняет закон «{partner}»."
+  },
+  "relations": {
+    "excludes_label": "Несовместим с",
+    "requires_label": "Требует",
+    "complements_label": "Дополняет",
+    "excludes_hint": "Пока действует несовместимый закон, другой закон нельзя внести или принять.",
+    "requires_hint": "Закон доступен только при действующем базовом законе.",
+    "complements_hint": "При совместном действии законы усиливают друг друга.",
+    "symmetry_rule": "Связи excludes и complements взаимны; requires направлен от зависимого закона к базовому и не образует циклов.",
+    "self_reference_rule": "Закон не может ссылаться на себя ни в одной связи.",
+    "unknown_key_rule": "Связи могут указывать только на ключи из laws.items."
+  }
+}

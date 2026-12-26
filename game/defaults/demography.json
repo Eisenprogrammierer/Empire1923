@@ -1,0 +1,338 @@
+{
+  "age_groups": {
+    "order": [
+      "children",
+      "young",
+      "middle",
+      "old"
+    ],
+    "labels": {
+      "children": "Дети (до 18)",
+      "young": "Молодые (18–35)",
+      "middle": "Средний возраст (35–55)",
+      "old": "Старые (55+)"
+    },
+    "short_labels": {
+      "children": "Дети",
+      "young": "Молодые",
+      "middle": "Средние",
+      "old": "Старые"
+    },
+    "min_age": {
+      "children": 0,
+      "young": 18,
+      "middle": 35,
+      "old": 55
+    },
+    "shares": {
+      "children": 0.24,
+      "young": 0.28,
+      "middle": 0.3,
+      "old": 0.18
+    },
+    "military_allowed": [
+      "young",
+      "middle",
+      "old"
+    ],
+    "transition_per_turn": {
+      "children": 0.004,
+      "young": 0.001,
+      "middle": 0.0015
+    },
+    "mortality_weights": {
+      "children": 0.6,
+      "young": 0.8,
+      "middle": 1.2,
+      "old": 2.4
+    }
+  },
+  "sexes": {
+    "order": [
+      "male",
+      "female"
+    ],
+    "labels": {
+      "male": "Мужчины",
+      "female": "Женщины"
+    },
+    "shares": {
+      "male": 0.49,
+      "female": 0.51
+    },
+    "birth_shares": {
+      "male": 0.51,
+      "female": 0.49
+    }
+  },
+  "intelligence": {
+    "order": [
+      "mentally_retarded",
+      "stupid",
+      "average",
+      "smart",
+      "genius"
+    ],
+    "labels": {
+      "mentally_retarded": "Умственно отсталые",
+      "stupid": "Глупые",
+      "average": "Средние",
+      "smart": "Умные",
+      "genius": "Гении"
+    },
+    "descriptions": {
+      "mentally_retarded": "Нуждаются в опеке и простом труде.",
+      "stupid": "С трудом осваивают грамоту и ремесло.",
+      "average": "Основная масса подданных Империи.",
+      "smart": "Быстро учатся и хорошо работают.",
+      "genius": "Редкий дар к наукам, магии и управлению."
+    },
+    "gaussian": {
+      "mean": 0.0,
+      "sigma": 1.0,
+      "thresholds": [
+        -1.5,
+        -0.5,
+        0.5,
+        1.5
+      ]
+    },
+    "multipliers": {
+      "mentally_retarded": 0.75,
+      "stupid": 0.9,
+      "average": 1.0,
+      "smart": 1.1,
+      "genius": 1.25
+    }
+  },
+  "strength": {
+    "order": [
+      "disabled",
+      "weak",
+      "average",
+      "strong",
+      "champions"
+    ],
+    "labels": {
+      "disabled": "Инвалиды",
+      "weak": "Слабые",
+      "average": "Средние",
+      "strong": "Сильные",
+      "champions": "Чемпионы"
+    },
+    "descriptions": {
+      "disabled": "Не годны к тяжёлому труду и службе.",
+      "weak": "Выносливость ниже средней.",
+      "average": "Обычное здоровье и сила подданного.",
+      "strong": "Крепкие, выносливые работники и бойцы.",
+      "champions": "Выдающиеся атлеты и силачи."
+    },
+    "gaussian": {
+      "mean": 0.0,
+      "sigma": 1.0,
+      "thresholds": [
+        -1.5,
+        -0.5,
+        0.5,
+        1.5
+      ]
+    },
+    "multipliers": {
+      "disabled": 0.7,
+      "weak": 0.88,
+      "average": 1.0,
+      "strong": 1.1,
+      "champions": 1.25
+    }
+  },
+  "demography": {
+    "base_birth_rate": 0.012,
+    "base_death_rate": 0.008,
+    "birth_rate_per_welfare_level": 0.0008,
+    "death_rate_reduction_per_healthcare_level": 0.0006,
+    "death_rate_reduction_per_welfare_level": 0.0002,
+    "min_birth_rate": 0.001,
+    "min_death_rate": 0.001,
+    "birth_rate_per_education_level": 0.0002,
+    "death_rate_reduction_per_education_level": 0.0001,
+    "birth_rate_per_development": 0.0002,
+    "death_rate_reduction_per_development": 0.0001,
+    "development_base": 1.0
+  },
+  "education": {
+    "base_literacy": 0.42,
+    "max_literacy": 0.98,
+    "literacy_gain_base": 0.002,
+    "literacy_gain_per_level": 0.003,
+    "literacy_per_education_level": 0.08,
+    "literacy_per_development": 0.04,
+    "children_student_share": 0.55,
+    "young_student_share": 0.08,
+    "student_share_per_education_level": 0.03,
+    "study_base": 1.0,
+    "study_per_education_level": 1.5,
+    "athletes_base_share": 0.06,
+    "athletes_share_per_education_level": 0.015,
+    "athletes_share_per_healthcare_level": 0.01,
+    "sport_base": 1.0,
+    "sport_per_education_level": 1.2,
+    "sport_per_healthcare_level": 0.6
+  },
+  "formats": {
+    "people": "{value} чел.",
+    "percent": "{percent}%",
+    "per_1000": "{value} на 1000",
+    "signed": "{value}",
+    "progress": "{value}"
+  },
+  "messages": {
+    "tick": "Демография: родилось {births}, умерло {deaths}, естественное движение {natural}",
+    "education": "Учёба и спорт: грамотность {literacy}, учащихся {students}, спортсменов {athletes}.",
+    "growth": "Численность подданных выросла на {natural} человек."
+  },
+  "composition": {
+    "age_order": [
+      "young",
+      "middle",
+      "old"
+    ],
+    "sex_order": [
+      "male",
+      "female"
+    ],
+    "step": 10,
+    "step_min": 1,
+    "step_max": 100,
+    "presets": {
+      "sex": [
+        {
+          "male": 100,
+          "female": 0
+        },
+        {
+          "male": 70,
+          "female": 30
+        },
+        {
+          "male": 50,
+          "female": 50
+        },
+        {
+          "male": 30,
+          "female": 70
+        },
+        {
+          "male": 0,
+          "female": 100
+        }
+      ],
+      "age": [
+        {
+          "young": 100,
+          "middle": 0,
+          "old": 0
+        },
+        {
+          "young": 70,
+          "middle": 30,
+          "old": 0
+        },
+        {
+          "young": 50,
+          "middle": 30,
+          "old": 20
+        },
+        {
+          "young": 30,
+          "middle": 50,
+          "old": 20
+        },
+        {
+          "young": 0,
+          "middle": 100,
+          "old": 0
+        },
+        {
+          "young": 0,
+          "middle": 50,
+          "old": 50
+        }
+      ]
+    }
+  },
+  "screen": {
+    "header": "Демографическая статистика",
+    "subtitle": "Половозрастной состав, ум и физическая сила подданных Империи",
+    "close_label": "Закрыть",
+    "population_title": "Половозрастной состав",
+    "intelligence_title": "Распределение по уму",
+    "strength_title": "Распределение по силе",
+    "summary_title": "Общие показатели",
+    "total_label": "Всего",
+    "people_column": "Человек",
+    "share_column": "Доля",
+    "summary_population_format": "Население: {population}",
+    "summary_education_format": "Грамотность: {literacy} · учащиеся: {students} · спортсмены: {athletes}",
+    "summary_dynamics_format": "Рождаемость: {birth_rate} · смертность: {death_rate} · естественное движение: {natural_growth}",
+    "summary_funding_format": "Финансирование: образование {education_level}, здравоохранение {healthcare_level}, соцобеспечение {welfare_level}",
+    "summary_service_format": "Годны к службе: {fit_for_service} ({fit_share}) · непригодны: {unfit} ({unfit_share}) · инвалиды: {disabled} ({disabled_share}) · призыв с {conscription_age} лет",
+    "quality_value_format": "{people} · {percent}",
+    "hint": "ESC или «Закрыть» — вернуться на предыдущий экран",
+    "literacy_title": "Грамотность и образование",
+    "readiness_title": "Боеготовность населения"
+  },
+  "literacy": {
+    "order": [
+      "illiterate",
+      "minimal",
+      "general",
+      "secondary",
+      "special",
+      "higher",
+      "academic"
+    ],
+    "labels": {
+      "illiterate": "Безграмотные",
+      "minimal": "Минимально грамотные",
+      "general": "Общее образование",
+      "secondary": "Среднее образование",
+      "special": "Специальное образование",
+      "higher": "Высшее образование",
+      "academic": "Учёная степень"
+    },
+    "descriptions": {
+      "illiterate": "Не умеют читать, писать и считать.",
+      "minimal": "Умеют читать, писать и считать.",
+      "general": "Начальные школы и общая грамота.",
+      "secondary": "Гимназии и средние училища.",
+      "special": "Техникумы, ремесленные и военные училища.",
+      "higher": "Университеты и институты.",
+      "academic": "Магистры, доктора и учёные."
+    },
+    "weights": {
+      "illiterate": 0.46,
+      "minimal": 0.24,
+      "general": 0.14,
+      "secondary": 0.09,
+      "special": 0.045,
+      "higher": 0.02,
+      "academic": 0.005
+    },
+    "progress_gain": {
+      "illiterate": -0.44,
+      "minimal": -0.2,
+      "general": -0.08,
+      "secondary": 0.1,
+      "special": 0.22,
+      "higher": 0.24,
+      "academic": 0.16
+    }
+  },
+  "service": {
+    "base_min_age": 18,
+    "min_age_limit": 16,
+    "max_age_limit": 60,
+    "disabled_category": "disabled",
+    "unfit_intelligence_category": "mentally_retarded"
+  }
+}

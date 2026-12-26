@@ -1,0 +1,118 @@
+# Subsystem: laws
+
+## game/politics/laws/__init__.py
+- Doc: Имперские законы: каталог, законопроекты и действующие законы.  Публичный фасад пакета: модели и...
+- Layer: utility
+- Language: py
+- Depends on: `game/politics/laws/catalog.py`, `game/politics/laws/effects.py`, `game/politics/laws/state.py`
+- Imported by: `game/army/military/runtime.py`, `game/campaign/state/actions.py`, `game/campaign/state/base.py`, `game/campaign/state/serialization.py`, `game/config.py`, `game/screens/politics/laws/base.py`, `game/screens/politics/laws/draw.py`, `tests/test_demography.py`, `tests/test_laws.py`, `tests/test_ui_buttons.py`
+
+## game/politics/laws/catalog.py
+- Doc: Законы Империи: строгий разбор JSON, модели и загрузка каталога.  Весь контент экрана «Законы» —...
+- Layer: utility
+- Language: py
+- Symbols:
+  - `LawBill` (class, line 177) `class LawBill`
+  - `ActiveLaw` (class, line 257) `class ActiveLaw`
+  - `LawSection` (class, line 330) `class LawSection`
+  - `LawDefinition` (class, line 341) `class LawDefinition`
+  - `LawsCatalog` (class, line 400) `class LawsCatalog`
+  - `_reject_unknown` (function, line 444) `def _reject_unknown(data, allowed, where)`
+  - `_parse_text_section` (function, line 452) `def _parse_text_section(raw, keys, where)`
+  - `_parse_screen` (function, line 462) `def _parse_screen(raw)`
+  - `_parse_relations` (function, line 466) `def _parse_relations(raw)`
+  - `_parse_relation_list` (function, line 470) `def _parse_relation_list(raw, where, law_key)`
+  - `_validate_relations` (function, line 485) `def _validate_relations(laws)`
+  - `_check_requires_cycles` (function, line 520) `def _check_requires_cycles(laws)`
+  - `_validate_initial_relations` (function, line 547) `def _validate_initial_relations(initial, laws)`
+  - `_parse_sections` (function, line 569) `def _parse_sections(raw)`
+  - `_parse_review_period` (function, line 604) `def _parse_review_period(risk, review_turns, where)`
+  - `_parse_effects` (function, line 626) `def _parse_effects(raw, where)`
+  - `_parse_law` (function, line 694) `def _parse_law(raw, where, section_order)`
+  - `_parse_laws` (function, line 783) `def _parse_laws(raw, section_order)`
+  - `_parse_initial_active` (function, line 818) `def _parse_initial_active(raw, law_order)`
+  - `_collect_icons` (function, line 834) `def _collect_icons(data, sections, laws)`
+  - `_parse_catalog` (function, line 864) `def _parse_catalog(data)`
+  - `initial_active_law_keys` (function, line 904) `def initial_active_law_keys()`
+  - `initial_active_laws` (function, line 910) `def initial_active_laws(turn)`
+  - `build_context` (function, line 917) `def build_context(state)`
+  - `__post_init__` (method, line 190) `def __post_init__(self)`
+  - `action` (method, line 211) `def action(self)`
+  - `is_repeal` (method, line 217) `def is_repeal(self)`
+  - `to_dict` (method, line 222) `def to_dict(self)`
+  - `from_dict` (method, line 233) `def from_dict(cls, data)`
+  - `__post_init__` (method, line 264) `def __post_init__(self)`
+  - `action` (method, line 280) `def action(self)`
+  - `effect_scale` (method, line 285) `def effect_scale(self)`
+  - `to_dict` (method, line 293) `def to_dict(self)`
+  - `from_dict` (method, line 303) `def from_dict(cls, data)`
+  - `has_effects` (method, line 368) `def has_effects(self)`
+  - `effect_scale` (method, line 378) `def effect_scale(self, turns_active)`
+  - `conflicts_with` (method, line 383) `def conflicts_with(self, other)`
+  - `needs` (method, line 388) `def needs(self, other)`
+  - `synergizes_with` (method, line 393) `def synergizes_with(self, other)`
+  - `law_keys` (method, line 414) `def law_keys(self)`
+  - `law` (method, line 419) `def law(self, key)`
+  - `section` (method, line 424) `def section(self, key)`
+  - `laws_in_section` (method, line 429) `def laws_in_section(self, section_key)`
+  - `initial_active_keys` (method, line 438) `def initial_active_keys(self)`
+  - `visit` (function, line 526) `def visit(key)`
+- Depends on: `game/agents/fsm.py`, `game/army/units.py`, `game/core/content.py`, `game/core/validation.py`, `game/politics/actions.py`, `game/politics/laws/consequences.py`
+- Imported by: `game/politics/laws/__init__.py`, `game/politics/laws/effects.py`, `game/politics/laws/state.py`
+
+## game/politics/laws/consequences.py
+- Doc: Модель последствий законов: разовые эффекты и сила действия во времени.  Однократные последствия...
+- Layer: utility
+- Language: py
+- Symbols:
+  - `OneTimeEffects` (class, line 46) `class OneTimeEffects`
+  - `EffectStrength` (class, line 94) `class EffectStrength`
+  - `_reject_unknown` (function, line 134) `def _reject_unknown(data, allowed, where)`
+  - `_parse_number_map` (function, line 142) `def _parse_number_map(raw, where, allowed)`
+  - `_parse_manpower_map` (function, line 166) `def _parse_manpower_map(raw, where)`
+  - `parse_one_time_effects` (function, line 184) `def parse_one_time_effects(raw, where)`
+  - `parse_effect_strength` (function, line 255) `def parse_effect_strength(raw, where)`
+  - `is_empty` (method, line 57) `def is_empty(self)`
+  - `to_dict` (method, line 70) `def to_dict(self)`
+  - `is_constant` (method, line 103) `def is_constant(self)`
+  - `multiplier` (method, line 108) `def multiplier(self, turns_active)`
+  - `to_dict` (method, line 122) `def to_dict(self)`
+- Depends on: `game/core/validation.py`, `game/politics/actions.py`, `game/world/__init__.py`
+- Imported by: `game/politics/laws/catalog.py`
+
+## game/politics/laws/effects.py
+- Doc: Эффекты действующих законов: правила державы и модификаторы юнитов.  Законопроекты здесь не...
+- Layer: utility
+- Language: py
+- Symbols:
+  - `_active_law_entries` (function, line 17) `def _active_law_entries(active_laws)`
+  - `law_rule_totals` (function, line 41) `def law_rule_totals(active_laws)`
+  - `law_rule_effect` (function, line 55) `def law_rule_effect(state, rule)`
+  - `unit_modifier_value` (function, line 61) `def unit_modifier_value(state, unit_key, stat)`
+  - `unit_stat_multiplier` (function, line 80) `def unit_stat_multiplier(state, unit_key, stat)`
+- Depends on: `game/politics/laws/catalog.py`
+- Imported by: `game/politics/laws/__init__.py`
+
+## game/politics/laws/state.py
+- Doc: Нормализация и строгая проверка состояния законов для сохранений.  Функции работают со списками...
+- Layer: utility
+- Language: py
+- Symbols:
+  - `_record_to_active` (function, line 23) `def _record_to_active(item)`
+  - `_record_to_bill` (function, line 34) `def _record_to_bill(item)`
+  - `_law_key` (function, line 45) `def _law_key(item)`
+  - `active_conflict_law` (function, line 55) `def active_conflict_law(law_key, active_laws)`
+  - `pending_conflict_law` (function, line 77) `def pending_conflict_law(law_key, law_bills)`
+  - `missing_required_law` (function, line 100) `def missing_required_law(law_key, active_laws)`
+  - `active_dependent_law` (function, line 115) `def active_dependent_law(law_key, active_laws)`
+  - `active_complement_law` (function, line 130) `def active_complement_law(law_key, active_laws)`
+  - `normalize_active_laws` (function, line 148) `def normalize_active_laws(raw)`
+  - `normalize_law_bills` (function, line 181) `def normalize_law_bills(raw, active_laws)`
+  - `parse_active_laws` (function, line 224) `def parse_active_laws(raw, turn)`
+  - `_expected_review_turns` (function, line 268) `def _expected_review_turns(bill)`
+  - `parse_law_bills` (function, line 279) `def parse_law_bills(raw, active_laws, turn)`
+  - `normalize_laws_state` (function, line 340) `def normalize_laws_state(active_laws, law_bills)`
+  - `advance_active_laws` (function, line 350) `def advance_active_laws(active_laws)`
+  - `initial_laws_state` (function, line 358) `def initial_laws_state(turn)`
+- Depends on: `game/core/validation.py`, `game/politics/laws/catalog.py`
+- Imported by: `game/politics/laws/__init__.py`

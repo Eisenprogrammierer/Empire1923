@@ -1,0 +1,986 @@
+{
+  "category_order": [
+    "prayer",
+    "ritual",
+    "curse",
+    "sorcery"
+  ],
+  "categories": {
+    "prayer": {
+      "label": "Молитвы",
+      "description": "Мгновенно дают державе благословение за ману.",
+      "icon": "delapouite/crucifix"
+    },
+    "ritual": {
+      "label": "Ритуалы",
+      "description": "Долгий обряд: бафф действует, пока вы платите ману, и ещё несколько ходов после окончания.",
+      "icon": "lorc/magic-portal"
+    },
+    "curse": {
+      "label": "Проклятия",
+      "description": "Мгновенно обрушивают на выбранную державу дебафф за ману.",
+      "icon": "delapouite/graveyard"
+    },
+    "sorcery": {
+      "label": "Ворожба",
+      "description": "Долгое колдовство против выбранной державы: дебафф за постоянную трату маны и остаточный след.",
+      "icon": "caro-asercion/spinning-wheel"
+    }
+  },
+  "texts": {
+    "cost": "{cost} маны",
+    "upkeep": "{upkeep} маны/ход",
+    "duration": "{turns} х.",
+    "residual": "остаток {turns} х.",
+    "active_status": "действует: {turns} х.",
+    "residual_status": "остаток: {turns} х.",
+    "target_prefix": "цель: {name}",
+    "active_empty": "Активных чар нет.",
+    "active_more": "и ещё {count}",
+    "target_updated": "Цель заклинаний: {name}."
+  },
+  "messages": {
+    "cast_prayer": "{name}: {effect_text}. Длительность: {duration}.",
+    "cast_ritual": "{name}: {effect_text}. Длится {duration} х., поддержание — {upkeep} маны/ход, остаток — {residual} х.",
+    "cast_curse": "{name} обрушивается на державу «{nation}»: {effect_text}.",
+    "cast_sorcery": "Ворожба «{name}» сковывает державу «{nation}»: {effect_text}. Длится {duration} х., поддержание — {upkeep} маны/ход, остаток — {residual} х.",
+    "upkeep_paid": "Поддержание «{name}»: −{upkeep} маны.",
+    "upkeep_failed": "«{name}» прервано: не хватает маны на поддержание ({upkeep}).",
+    "residual_start": "«{name}» переходит в остаточную фазу: ещё {turns} х.",
+    "expired": "«{name}» рассеивается.",
+    "stability_tick": "«{name}»: держава «{nation}» теряет {loss} стабильности.",
+    "unknown_target": "Неизвестная держава-цель."
+  },
+  "spells": {
+    "morning_prayer": {
+      "name": "Утренняя молитва",
+      "category": "prayer",
+      "cost": 12,
+      "duration": 2,
+      "description": "Благословляет труд и поля: сбор налогов +20% на 2 хода.",
+      "effect_text": "+20% к сбору налогов",
+      "icon": "lorc/sunrise",
+      "effect": {
+        "modifiers": {
+          "income_multiplier": 1.2
+        }
+      }
+    },
+    "battle_blessing": {
+      "name": "Благословение рати",
+      "category": "prayer",
+      "cost": 16,
+      "duration": 2,
+      "description": "Осеняет полки знамением: сила армии +20% на 2 хода.",
+      "effect_text": "+20% к силе армии",
+      "icon": "delapouite/jerusalem-cross",
+      "effect": {
+        "modifiers": {
+          "army_power_multiplier": 1.2
+        }
+      }
+    },
+    "grace_prayer": {
+      "name": "Молитва о благодати",
+      "category": "prayer",
+      "cost": 10,
+      "duration": 3,
+      "description": "Наполняет алтари светом: +4 маны за ход на 3 хода.",
+      "effect_text": "+4 маны за ход",
+      "icon": "caro-asercion/ophanim",
+      "effect": {
+        "modifiers": {
+          "mana_regen_bonus": 4
+        }
+      }
+    },
+    "ward_prayer": {
+      "name": "Оберег от набегов",
+      "category": "prayer",
+      "cost": 14,
+      "duration": 2,
+      "description": "Ограждает провинции молитвой: урон от рейдов −20% на 2 хода.",
+      "effect_text": "урон от рейдов −20%",
+      "icon": "delapouite/templar-shield",
+      "effect": {
+        "modifiers": {
+          "raid_damage_reduction": 0.2
+        }
+      }
+    },
+    "harvest_prayer": {
+      "name": "Молитва об урожае",
+      "category": "prayer",
+      "cost": 14,
+      "duration": 2,
+      "description": "Просит благословения для полей: сбор налогов +15% на 2 хода.",
+      "effect_text": "+15% к сбору налогов",
+      "icon": "caro-asercion/medieval-village-01",
+      "effect": {
+        "modifiers": {
+          "income_multiplier": 1.15
+        }
+      }
+    },
+    "iron_prayer": {
+      "name": "Молитва о стойкости",
+      "category": "prayer",
+      "cost": 15,
+      "duration": 2,
+      "description": "Укрепляет дух войск и тыл: сила армии +10%, урон от рейдов −12% на 2 хода.",
+      "effect_text": "сила армии +10%, урон от рейдов −12%",
+      "icon": "sbed/health-increase",
+      "effect": {
+        "modifiers": {
+          "army_power_multiplier": 1.1,
+          "raid_damage_reduction": 0.12
+        }
+      }
+    },
+    "warding_prayer": {
+      "name": "Молитва против чар",
+      "category": "prayer",
+      "cost": 14,
+      "duration": 3,
+      "description": "Ограждает державу от ворожбы: негативные эффекты враждебной ворожбы слабее на 30% на 3 хода.",
+      "effect_text": "враждебная ворожба слабее на 30%",
+      "icon": "lorc/embrassed-energy",
+      "effect": {
+        "modifiers": {
+          "sorcery_resistance": 0.3
+        }
+      }
+    },
+    "pilgrim_prayer": {
+      "name": "Молитва паломников",
+      "category": "prayer",
+      "cost": 12,
+      "duration": 2,
+      "description": "Паломники жертвуют на храмы: сбор налогов +8%, +3 маны за ход на 2 хода.",
+      "effect_text": "+8% к сбору налогов, +3 маны за ход",
+      "icon": "delapouite/pagoda",
+      "effect": {
+        "modifiers": {
+          "income_multiplier": 1.08,
+          "mana_regen_bonus": 3
+        }
+      }
+    },
+    "battle_hymn": {
+      "name": "Боевой псалом",
+      "category": "prayer",
+      "cost": 18,
+      "duration": 3,
+      "description": "Псалом ведёт полки в атаку: сила армии +15% на 3 хода.",
+      "effect_text": "+15% к силе армии",
+      "icon": "lord-berandas/amplitude",
+      "effect": {
+        "modifiers": {
+          "army_power_multiplier": 1.15
+        }
+      }
+    },
+    "thanksgiving": {
+      "name": "Благодарственная молитва",
+      "category": "prayer",
+      "cost": 16,
+      "duration": 3,
+      "description": "Благодарение после побед: сбор налогов +10%, +2 маны за ход на 3 хода.",
+      "effect_text": "+10% к сбору налогов, +2 маны за ход",
+      "icon": "delapouite/temple-gate",
+      "effect": {
+        "modifiers": {
+          "income_multiplier": 1.1,
+          "mana_regen_bonus": 2
+        }
+      }
+    },
+    "abundance_ritual": {
+      "name": "Обряд изобилия",
+      "category": "ritual",
+      "cost": 20,
+      "duration": 3,
+      "upkeep": 5,
+      "residual_turns": 2,
+      "description": "Долгий обряд плодородия: сбор налогов +30%, пока вы платите ману, и ещё 2 хода после окончания.",
+      "effect_text": "+30% к сбору налогов",
+      "icon": "delapouite/granary",
+      "effect": {
+        "modifiers": {
+          "income_multiplier": 1.3
+        }
+      }
+    },
+    "steel_ritual": {
+      "name": "Обряд закалённой стали",
+      "category": "ritual",
+      "cost": 22,
+      "duration": 3,
+      "upkeep": 6,
+      "residual_turns": 2,
+      "description": "Закаляет оружие и броню: сила армии +30%, пока вы платите ману, и ещё 2 хода после окончания.",
+      "effect_text": "+30% к силе армии",
+      "icon": "skoll/bayonet",
+      "effect": {
+        "modifiers": {
+          "army_power_multiplier": 1.3
+        }
+      }
+    },
+    "arcane_ritual": {
+      "name": "Обряд живой маны",
+      "category": "ritual",
+      "cost": 18,
+      "duration": 3,
+      "upkeep": 4,
+      "residual_turns": 2,
+      "description": "Ограждает державу от чужой ворожбы: негативные эффекты враждебной ворожбы ослаблены на 50%, пока вы платите ману, и ещё 2 хода после окончания.",
+      "effect_text": "Негативные эффекты враждебной ворожбы слабее на 50%",
+      "icon": "lorc/magic-gate",
+      "effect": {
+        "modifiers": {
+          "sorcery_resistance": 0.5
+        }
+      }
+    },
+    "golden_rite": {
+      "name": "Обряд золотого тельца",
+      "category": "ritual",
+      "cost": 24,
+      "duration": 3,
+      "upkeep": 7,
+      "residual_turns": 2,
+      "description": "Привлекает богатство и жертвы: сбор налогов +35%, +3 маны за ход, пока вы платите ману, и ещё 2 хода после окончания.",
+      "effect_text": "+35% к сбору налогов, +3 маны за ход",
+      "icon": "delapouite/arc-triomphe",
+      "effect": {
+        "modifiers": {
+          "income_multiplier": 1.35,
+          "mana_regen_bonus": 3
+        }
+      }
+    },
+    "fortress_rite": {
+      "name": "Обряд каменной стены",
+      "category": "ritual",
+      "cost": 20,
+      "duration": 4,
+      "upkeep": 5,
+      "residual_turns": 2,
+      "description": "Возводит незримую стену: урон от рейдов −35%, пока вы платите ману, и ещё 2 хода после окончания.",
+      "effect_text": "урон от рейдов −35%",
+      "icon": "delapouite/triple-gate",
+      "effect": {
+        "modifiers": {
+          "raid_damage_reduction": 0.35
+        }
+      }
+    },
+    "mana_fountain": {
+      "name": "Обряд живого источника",
+      "category": "ritual",
+      "cost": 18,
+      "duration": 3,
+      "upkeep": 5,
+      "residual_turns": 2,
+      "description": "Открывает живой источник: +8 маны за ход, пока вы платите ману, и ещё 2 хода после окончания.",
+      "effect_text": "+8 маны за ход",
+      "icon": "lorc/afterburn",
+      "effect": {
+        "modifiers": {
+          "mana_regen_bonus": 8
+        }
+      }
+    },
+    "fertility_rite": {
+      "name": "Обряд плодородия",
+      "category": "ritual",
+      "cost": 26,
+      "duration": 4,
+      "upkeep": 6,
+      "residual_turns": 3,
+      "description": "Благословляет пашни на долгий срок: сбор налогов +25%, пока вы платите ману, и ещё 3 хода после окончания.",
+      "effect_text": "+25% к сбору налогов",
+      "icon": "caro-asercion/water-mill",
+      "effect": {
+        "modifiers": {
+          "income_multiplier": 1.25
+        }
+      }
+    },
+    "guardian_ritual": {
+      "name": "Обряд хранителей",
+      "category": "ritual",
+      "cost": 22,
+      "duration": 3,
+      "upkeep": 5,
+      "residual_turns": 2,
+      "description": "Хранители берегут рубежи и умы: урон от рейдов −20%, враждебная ворожба слабее на 50%, пока вы платите ману, и ещё 2 хода после окончания.",
+      "effect_text": "урон от рейдов −20%, враждебная ворожба слабее на 50%",
+      "icon": "delapouite/gate",
+      "effect": {
+        "modifiers": {
+          "raid_damage_reduction": 0.2,
+          "sorcery_resistance": 0.5
+        }
+      }
+    },
+    "war_ritual": {
+      "name": "Обряд военной славы",
+      "category": "ritual",
+      "cost": 28,
+      "duration": 3,
+      "upkeep": 8,
+      "residual_turns": 2,
+      "description": "Воспламеняет полки славой предков: сила армии +40%, пока вы платите ману, и ещё 2 хода после окончания.",
+      "effect_text": "+40% к силе армии",
+      "icon": "skoll/allied-star",
+      "effect": {
+        "modifiers": {
+          "army_power_multiplier": 1.4
+        }
+      }
+    },
+    "covenant_ritual": {
+      "name": "Обряд нерушимого завета",
+      "category": "ritual",
+      "cost": 26,
+      "duration": 3,
+      "upkeep": 7,
+      "residual_turns": 2,
+      "description": "Скрепляет завет крови и стали: сбор налогов +20%, сила армии +20%, пока вы платите ману, и ещё 2 хода после окончания.",
+      "effect_text": "+20% к сбору налогов и силе армии",
+      "icon": "delapouite/djed-pillar",
+      "effect": {
+        "modifiers": {
+          "income_multiplier": 1.2,
+          "army_power_multiplier": 1.2
+        }
+      }
+    },
+    "withered_harvest": {
+      "name": "Порча урожая",
+      "category": "curse",
+      "cost": 18,
+      "description": "Иссушает поля выбранной державы: казна −90, стабильность −6.",
+      "effect_text": "казна −90, стабильность −6",
+      "icon": "lorc/arson",
+      "effect": {
+        "instant": {
+          "money": -90,
+          "stability": -6
+        }
+      }
+    },
+    "broken_banner": {
+      "name": "Порча знамени",
+      "category": "curse",
+      "cost": 22,
+      "description": "Ломает волю войск выбранной державы: армия −70, стабильность −10.",
+      "effect_text": "армия −70, стабильность −10",
+      "icon": "lorc/broken-ribbon",
+      "effect": {
+        "instant": {
+          "army": -70,
+          "stability": -10
+        }
+      }
+    },
+    "evil_eye": {
+      "name": "Сглаз",
+      "category": "curse",
+      "cost": 20,
+      "description": "Сглаз иссушает казну и умы выбранной державы: стабильность −16, казна −40.",
+      "effect_text": "стабильность −16, казна −40",
+      "icon": "lorc/skull-crossed-bones",
+      "effect": {
+        "instant": {
+          "stability": -16,
+          "money": -40
+        }
+      }
+    },
+    "plague_breath": {
+      "name": "Дыхание мора",
+      "category": "curse",
+      "cost": 24,
+      "description": "Мор косит людей и войска выбранной державы: армия −60, казна −70, стабильность −5.",
+      "effect_text": "армия −60, казна −70, стабильность −5",
+      "icon": "lorc/mucous-pillar",
+      "effect": {
+        "instant": {
+          "army": -60,
+          "money": -70,
+          "stability": -5
+        }
+      }
+    },
+    "silver_famine": {
+      "name": "Серебряный голод",
+      "category": "curse",
+      "cost": 20,
+      "description": "Скудость и дороговизна вытягивают казну выбранной державы: казна −140.",
+      "effect_text": "казна −140",
+      "icon": "delapouite/round-silo",
+      "effect": {
+        "instant": {
+          "money": -140
+        }
+      }
+    },
+    "panic_wave": {
+      "name": "Волна паники",
+      "category": "curse",
+      "cost": 21,
+      "description": "Паника катится по городам выбранной державы: стабильность −22.",
+      "effect_text": "стабильность −22",
+      "icon": "lorc/skid-mark",
+      "effect": {
+        "instant": {
+          "stability": -22
+        }
+      }
+    },
+    "rats_and_rust": {
+      "name": "Ржавчина и крысы",
+      "category": "curse",
+      "cost": 23,
+      "description": "Порча разъедает арсеналы выбранной державы: армия −110.",
+      "effect_text": "армия −110",
+      "icon": "delapouite/warehouse",
+      "effect": {
+        "instant": {
+          "army": -110
+        }
+      }
+    },
+    "crown_rot": {
+      "name": "Гниль короны",
+      "category": "curse",
+      "cost": 23,
+      "description": "Поражает власть и казну выбранной державы: стабильность −12, казна −80.",
+      "effect_text": "стабильность −12, казна −80",
+      "icon": "delapouite/spooky-house",
+      "effect": {
+        "instant": {
+          "stability": -12,
+          "money": -80
+        }
+      }
+    },
+    "black_frost": {
+      "name": "Чёрный мороз",
+      "category": "curse",
+      "cost": 25,
+      "description": "Мороз сковывает поля, войска и города выбранной державы: армия −50, казна −60, стабильность −8.",
+      "effect_text": "армия −50, казна −60, стабильность −8",
+      "icon": "delapouite/igloo",
+      "effect": {
+        "instant": {
+          "army": -50,
+          "money": -60,
+          "stability": -8
+        }
+      }
+    },
+    "doubt_seeds": {
+      "name": "Семена сомнения",
+      "category": "curse",
+      "cost": 22,
+      "description": "Сеет недоверие в выбранной державе: стабильность −14, армия −40.",
+      "effect_text": "стабильность −14, армия −40",
+      "icon": "lorc/mushroom-cloud",
+      "effect": {
+        "instant": {
+          "stability": -14,
+          "army": -40
+        }
+      }
+    },
+    "famine_shadow": {
+      "name": "Тень голода",
+      "category": "sorcery",
+      "cost": 26,
+      "duration": 3,
+      "upkeep": 6,
+      "residual_turns": 2,
+      "description": "Тень голода душит выбранную державу: доход −30%, стабильность −4 каждый ход; след держится 2 хода после окончания.",
+      "effect_text": "доход −30%, стабильность −4/ход",
+      "icon": "sbed/health-decrease",
+      "effect": {
+        "modifiers": {
+          "income_multiplier": 0.7,
+          "stability_per_turn": -4
+        }
+      }
+    },
+    "numbing_sorcery": {
+      "name": "Оцепенение",
+      "category": "sorcery",
+      "cost": 24,
+      "duration": 3,
+      "upkeep": 5,
+      "residual_turns": 2,
+      "description": "Оцепенение сковывает армию выбранной державы: сила врага −25%, стабильность −2 каждый ход; след держится 2 хода после окончания.",
+      "effect_text": "армия −25%, стабильность −2/ход",
+      "icon": "delapouite/stun-grenade",
+      "effect": {
+        "modifiers": {
+          "army_multiplier": 0.75,
+          "stability_per_turn": -2
+        }
+      }
+    },
+    "fate_wheel": {
+      "name": "Колесо судьбы",
+      "category": "sorcery",
+      "cost": 28,
+      "duration": 2,
+      "upkeep": 7,
+      "residual_turns": 1,
+      "description": "Колесо судьбы подтачивает выбранную державу: доход и армия −15%, стабильность −5 каждый ход; след держится 1 ход после окончания.",
+      "effect_text": "доход и армия −15%, стабильность −5/ход",
+      "icon": "caro-asercion/spinning-wheel",
+      "effect": {
+        "modifiers": {
+          "income_multiplier": 0.85,
+          "army_multiplier": 0.85,
+          "stability_per_turn": -5
+        }
+      }
+    },
+    "iron_plague": {
+      "name": "Железная чума",
+      "category": "sorcery",
+      "cost": 30,
+      "duration": 3,
+      "upkeep": 7,
+      "residual_turns": 2,
+      "description": "Ржавчина и хворь подтачивают выбранную державу: армия −35%, доход −10%, стабильность −2 каждый ход; след держится 2 хода после окончания.",
+      "effect_text": "армия −35%, доход −10%, стабильность −2/ход",
+      "icon": "lorc/cogsplosion",
+      "effect": {
+        "modifiers": {
+          "army_multiplier": 0.65,
+          "income_multiplier": 0.9,
+          "stability_per_turn": -2
+        }
+      }
+    },
+    "golden_wither": {
+      "name": "Золотое увядание",
+      "category": "sorcery",
+      "cost": 28,
+      "duration": 4,
+      "upkeep": 6,
+      "residual_turns": 2,
+      "description": "Увядание сушит казну выбранной державы: доход −35%, стабильность −3 каждый ход; след держится 2 хода после окончания.",
+      "effect_text": "доход −35%, стабильность −3/ход",
+      "icon": "delapouite/broken-wall",
+      "effect": {
+        "modifiers": {
+          "income_multiplier": 0.65,
+          "stability_per_turn": -3
+        }
+      }
+    },
+    "dread_fog": {
+      "name": "Пелена ужаса",
+      "category": "sorcery",
+      "cost": 27,
+      "duration": 3,
+      "upkeep": 6,
+      "residual_turns": 2,
+      "description": "Пелена страха душит выбранную державу: стабильность −6 каждый ход, армия −10%; след держится 2 хода после окончания.",
+      "effect_text": "стабильность −6/ход, армия −10%",
+      "icon": "delapouite/flood",
+      "effect": {
+        "modifiers": {
+          "stability_per_turn": -6,
+          "army_multiplier": 0.9
+        }
+      }
+    },
+    "rust_sorcery": {
+      "name": "Заклятье ржавчины",
+      "category": "sorcery",
+      "cost": 25,
+      "duration": 4,
+      "upkeep": 5,
+      "residual_turns": 3,
+      "description": "Ржавчина разъедает доспехи выбранной державы: армия −30%; след держится 3 хода после окончания.",
+      "effect_text": "армия −30%",
+      "icon": "lorc/cog",
+      "effect": {
+        "modifiers": {
+          "army_multiplier": 0.7
+        }
+      }
+    },
+    "void_ledger": {
+      "name": "Пустая казна",
+      "category": "sorcery",
+      "cost": 24,
+      "duration": 3,
+      "upkeep": 5,
+      "residual_turns": 2,
+      "description": "Счётная книга пустеет у выбранной державы: доход −25%, стабильность −2 каждый ход; след держится 2 хода после окончания.",
+      "effect_text": "доход −25%, стабильность −2/ход",
+      "icon": "lorc/processor",
+      "effect": {
+        "modifiers": {
+          "income_multiplier": 0.75,
+          "stability_per_turn": -2
+        }
+      }
+    },
+    "nightmare_web": {
+      "name": "Паутина кошмаров",
+      "category": "sorcery",
+      "cost": 29,
+      "duration": 3,
+      "upkeep": 6,
+      "residual_turns": 2,
+      "description": "Кошмары опутывают выбранную державу: доход −15%, армия −20%, стабильность −3 каждый ход; след держится 2 хода после окончания.",
+      "effect_text": "доход −15%, армия −20%, стабильность −3/ход",
+      "icon": "lorc/spinning-ribbons",
+      "effect": {
+        "modifiers": {
+          "income_multiplier": 0.85,
+          "army_multiplier": 0.8,
+          "stability_per_turn": -3
+        }
+      }
+    },
+    "eclipse_rite": {
+      "name": "Затмение",
+      "category": "sorcery",
+      "cost": 32,
+      "duration": 2,
+      "upkeep": 8,
+      "residual_turns": 2,
+      "description": "Затмение ослепляет выбранную державу: доход −20%, армия −10%, стабильность −4 каждый ход; след держится 2 хода после окончания.",
+      "effect_text": "доход −20%, армия −10%, стабильность −4/ход",
+      "icon": "caro-asercion/tarot-16-the-tower",
+      "effect": {
+        "modifiers": {
+          "income_multiplier": 0.8,
+          "army_multiplier": 0.9,
+          "stability_per_turn": -4
+        }
+      }
+    },
+    "ladder_of_promise": {
+      "name": "Лестница обетования",
+      "category": "prayer",
+      "cost": 15,
+      "duration": 2,
+      "description": "Ведёт молитву к небу: сбор налогов +12% на 2 хода.",
+      "effect_text": "+12% к сбору налогов",
+      "icon": "delapouite/stairs",
+      "effect": {
+        "modifiers": {
+          "income_multiplier": 1.12
+        }
+      }
+    },
+    "sign_of_cross": {
+      "name": "Крестное знамение",
+      "category": "prayer",
+      "cost": 13,
+      "duration": 2,
+      "description": "Осеняет рубежи крестом: урон от рейдов −15% на 2 хода.",
+      "effect_text": "урон от рейдов −15%",
+      "icon": "lorc/gamepad-cross",
+      "effect": {
+        "modifiers": {
+          "raid_damage_reduction": 0.15
+        }
+      }
+    },
+    "healing_prayer": {
+      "name": "Молитва исцеления",
+      "category": "prayer",
+      "cost": 14,
+      "duration": 2,
+      "description": "Исцеляет раненых и укрепляет дух: сила армии +12% на 2 хода.",
+      "effect_text": "+12% к силе армии",
+      "icon": "lorc/hospital-cross",
+      "effect": {
+        "modifiers": {
+          "army_power_multiplier": 1.12
+        }
+      }
+    },
+    "cathedral_prayer": {
+      "name": "Соборная молитва",
+      "category": "prayer",
+      "cost": 20,
+      "duration": 3,
+      "description": "Единая молитва соборов: сбор налогов +10%, +2 маны за ход на 3 хода.",
+      "effect_text": "+10% к сбору налогов, +2 маны за ход",
+      "icon": "delapouite/convergence-target",
+      "effect": {
+        "modifiers": {
+          "income_multiplier": 1.1,
+          "mana_regen_bonus": 2
+        }
+      }
+    },
+    "gothic_blessing": {
+      "name": "Готическое благословение",
+      "category": "prayer",
+      "cost": 17,
+      "duration": 3,
+      "description": "Суровая вера готических храмов: сила армии +10%, враждебная ворожба слабее на 20% на 3 хода.",
+      "effect_text": "сила армии +10%, враждебная ворожба слабее на 20%",
+      "icon": "lorc/gothic-cross",
+      "effect": {
+        "modifiers": {
+          "army_power_multiplier": 1.1,
+          "sorcery_resistance": 0.2
+        }
+      }
+    },
+    "gates_of_grace": {
+      "name": "Врата благодати",
+      "category": "ritual",
+      "cost": 22,
+      "duration": 3,
+      "upkeep": 5,
+      "residual_turns": 2,
+      "description": "Открывает врата благодати: +7 маны за ход, пока платите ману, и ещё 2 хода после.",
+      "effect_text": "+7 маны за ход",
+      "icon": "delapouite/entry-door",
+      "effect": {
+        "modifiers": {
+          "mana_regen_bonus": 7
+        }
+      }
+    },
+    "exaltation_rite": {
+      "name": "Обряд возвышения",
+      "category": "ritual",
+      "cost": 25,
+      "duration": 3,
+      "upkeep": 6,
+      "residual_turns": 2,
+      "description": "Возвышает державу: сила армии +25%, сбор налогов +15%, пока платите ману, и ещё 2 хода после.",
+      "effect_text": "+25% к силе армии, +15% к сбору налогов",
+      "icon": "delapouite/elevator",
+      "effect": {
+        "modifiers": {
+          "army_power_multiplier": 1.25,
+          "income_multiplier": 1.15
+        }
+      }
+    },
+    "warp_tunnel": {
+      "name": "Пространственный переход",
+      "category": "ritual",
+      "cost": 27,
+      "duration": 2,
+      "upkeep": 8,
+      "residual_turns": 1,
+      "description": "Туннель в пространстве укрывает тыл: урон от рейдов −30%, ворожба слабее на 40%, пока платите ману, и ещё 1 ход после.",
+      "effect_text": "урон от рейдов −30%, враждебная ворожба слабее на 40%",
+      "icon": "delapouite/warp-pipe",
+      "effect": {
+        "modifiers": {
+          "raid_damage_reduction": 0.3,
+          "sorcery_resistance": 0.4
+        }
+      }
+    },
+    "clockwork_rite": {
+      "name": "Обряд точного часа",
+      "category": "ritual",
+      "cost": 24,
+      "duration": 4,
+      "upkeep": 5,
+      "residual_turns": 2,
+      "description": "Заводит механизмы государства: сбор налогов +22%, +2 маны за ход, пока платите ману, и ещё 2 хода после.",
+      "effect_text": "+22% к сбору налогов, +2 маны за ход",
+      "icon": "lorc/clockwork",
+      "effect": {
+        "modifiers": {
+          "income_multiplier": 1.22,
+          "mana_regen_bonus": 2
+        }
+      }
+    },
+    "seal_rite": {
+      "name": "Обряд печати",
+      "category": "ritual",
+      "cost": 23,
+      "duration": 3,
+      "upkeep": 6,
+      "residual_turns": 3,
+      "description": "Печатает границы от чар: ворожба слабее на 60%, урон от рейдов −15%, пока платите ману, и ещё 3 хода после.",
+      "effect_text": "враждебная ворожба слабее на 60%, урон от рейдов −15%",
+      "icon": "lorc/cog-lock",
+      "effect": {
+        "modifiers": {
+          "sorcery_resistance": 0.6,
+          "raid_damage_reduction": 0.15
+        }
+      }
+    },
+    "gates_of_exile": {
+      "name": "Врата изгнания",
+      "category": "curse",
+      "cost": 24,
+      "description": "Изгоняет знать и капиталы выбранной державы: стабильность −14, казна −60.",
+      "effect_text": "стабильность −14, казна −60",
+      "icon": "delapouite/exit-door",
+      "effect": {
+        "instant": {
+          "stability": -14,
+          "money": -60
+        }
+      }
+    },
+    "ashen_curse": {
+      "name": "Пепельное проклятие",
+      "category": "curse",
+      "cost": 28,
+      "description": "Обращает земли в пепел у выбранной державы: армия −80, казна −90, стабильность −6.",
+      "effect_text": "армия −80, казна −90, стабильность −6",
+      "icon": "skoll/nuclear-bomb",
+      "effect": {
+        "instant": {
+          "army": -80,
+          "money": -90,
+          "stability": -6
+        }
+      }
+    },
+    "death_mark": {
+      "name": "Метка смерти",
+      "category": "curse",
+      "cost": 24,
+      "description": "Метит вражеских командиров: армия выбранной державы −130.",
+      "effect_text": "армия −130",
+      "icon": "delapouite/crosshair",
+      "effect": {
+        "instant": {
+          "army": -130
+        }
+      }
+    },
+    "black_banner": {
+      "name": "Чёрное знамя",
+      "category": "curse",
+      "cost": 25,
+      "description": "Чёрное знамя сеет уныние: стабильность −20, армия −50 у выбранной державы.",
+      "effect_text": "стабильность −20, армия −50",
+      "icon": "lorc/black-flag",
+      "effect": {
+        "instant": {
+          "stability": -20,
+          "army": -50
+        }
+      }
+    },
+    "desolation": {
+      "name": "Дом запустения",
+      "category": "curse",
+      "cost": 26,
+      "description": "Запустение охватывает города выбранной державы: казна −120, стабильность −10.",
+      "effect_text": "казна −120, стабильность −10",
+      "icon": "quoting/damaged-house",
+      "effect": {
+        "instant": {
+          "money": -120,
+          "stability": -10
+        }
+      }
+    },
+    "ray_execution": {
+      "name": "Лучевая казнь",
+      "category": "sorcery",
+      "cost": 30,
+      "duration": 2,
+      "upkeep": 7,
+      "residual_turns": 1,
+      "description": "Луч испепеляет вражеские полки: армия −35%, стабильность −3 каждый ход; след держится 1 ход после окончания.",
+      "effect_text": "армия −35%, стабильность −3/ход",
+      "icon": "lorc/laser-blast",
+      "effect": {
+        "modifiers": {
+          "army_multiplier": 0.65,
+          "stability_per_turn": -3
+        }
+      }
+    },
+    "watchtower_sorcery": {
+      "name": "Страж-башня",
+      "category": "sorcery",
+      "cost": 27,
+      "duration": 3,
+      "upkeep": 6,
+      "residual_turns": 2,
+      "description": "Башня следит за выбранной державой: доход −15%, армия −10%; след держится 2 хода после окончания.",
+      "effect_text": "доход −15%, армия −10%",
+      "icon": "delapouite/laser-turret",
+      "effect": {
+        "modifiers": {
+          "income_multiplier": 0.85,
+          "army_multiplier": 0.9
+        }
+      }
+    },
+    "subjugation": {
+      "name": "Порабощение",
+      "category": "sorcery",
+      "cost": 32,
+      "duration": 3,
+      "upkeep": 8,
+      "residual_turns": 2,
+      "description": "Воля выбранной державы подавлена: доход −30%, армия −20%, стабильность −2 каждый ход; след держится 2 хода после окончания.",
+      "effect_text": "доход −30%, армия −20%, стабильность −2/ход",
+      "icon": "occupy",
+      "effect": {
+        "modifiers": {
+          "income_multiplier": 0.7,
+          "army_multiplier": 0.8,
+          "stability_per_turn": -2
+        }
+      }
+    },
+    "far_mirror": {
+      "name": "Дальнее зеркало",
+      "category": "sorcery",
+      "cost": 25,
+      "duration": 4,
+      "upkeep": 5,
+      "residual_turns": 2,
+      "description": "Зеркало вытягивает казну выбранной державы: доход −20%, стабильность −2 каждый ход; след держится 2 хода после окончания.",
+      "effect_text": "доход −20%, стабильность −2/ход",
+      "icon": "lorc/radar-dish",
+      "effect": {
+        "modifiers": {
+          "income_multiplier": 0.8,
+          "stability_per_turn": -2
+        }
+      }
+    },
+    "battering_hex": {
+      "name": "Сокрушающий таран",
+      "category": "sorcery",
+      "cost": 29,
+      "duration": 2,
+      "upkeep": 7,
+      "residual_turns": 2,
+      "description": "Таран ломает оборону выбранной державы: армия −30%, стабильность −4 каждый ход; след держится 2 хода после окончания.",
+      "effect_text": "армия −30%, стабильность −4/ход",
+      "icon": "skoll/siege-ram",
+      "effect": {
+        "modifiers": {
+          "army_multiplier": 0.7,
+          "stability_per_turn": -4
+        }
+      }
+    }
+  }
+}

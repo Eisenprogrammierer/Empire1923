@@ -1,0 +1,197 @@
+# Subsystem: state
+
+## game/campaign/state/__init__.py
+- Doc: ruff: noqa: F401
+- Layer: utility
+- Language: py
+- Symbols:
+  - `GameState` (class, line 82) `class GameState(GameStateBase, GameStateActions, GameStateSerialization, GameStateFactionsMixin)`
+- Depends on: `game/army/units.py`, `game/campaign/spells.py`, `game/campaign/state/actions.py`, `game/campaign/state/base.py`, `game/campaign/state/models.py`, `game/campaign/state/serialization.py`, `game/politics/factions/state.py`, `game/world/__init__.py`, `game/world/nations.py`
+- Imported by: `game/agents/ai.py`, `game/agents/diplomacy.py`, `game/agents/fsm.py`, `game/army/military/catalog.py`, `game/army/military/operations.py`, `game/army/military/runtime.py`, `game/campaign/saves.py`, `game/campaign/state/serialization.py`, `game/campaign/story.py`, `game/mapping/audit.py`, `game/politics/actions.py`, `game/politics/decisions.py`, `game/politics/institutions.py`, `game/politics/projects/inflation.py`, `game/politics/projects/operations.py`, `game/politics/strategy.py`, `game/presentation/app.py`, `game/screens/command/strategy.py`, `game/screens/core/map_screen/base.py`, `game/screens/core/map_screen/map_view.py`, `game/screens/core/map_screen/side.py`, `game/screens/realm/army.py`, `game/screens/realm/projects/base.py`, `game/screens/realm/projects/draw.py`, `game/society/demography_core.py`, `game/society/demography_profile.py`, `game/world/settlements.py`, `tests/test_politics.py`, `tests/test_politics_coup.py`, `tests/test_politics_court.py`, `tests/test_politics_discontent.py`, `tests/test_politics_enactment.py`, `tests/test_politics_overview_ui.py`, `tests/test_politics_support.py`
+
+## game/campaign/state/actions.py
+- Doc: Магические действия и завершение хода партии.  Выделено из ``game.campaign.state`` в миксин...
+- Layer: presentation
+- Language: py
+- Symbols:
+  - `GameStateActions` (class, line 26) `class GameStateActions`
+  - `spell_block_reason` (method, line 29) `def spell_block_reason(self, spell_key, target)`
+  - `cast_spell` (method, line 48) `def cast_spell(self, spell_key, target)`
+  - `_process_active_effects` (method, line 115) `def _process_active_effects(self)`
+  - `_tick_active_effects` (method, line 169) `def _tick_active_effects(self)`
+  - `_format_support_number` (method, line 205) `def _format_support_number(value)`
+  - `_apply_support_changes` (method, line 213) `def _apply_support_changes(self, people, institutions)`
+  - `support_recalculation_due` (method, line 276) `def support_recalculation_due(self)`
+  - `_institution_support_shift` (method, line 286) `def _institution_support_shift(self, key)`
+  - `recalculate_support` (method, line 306) `def recalculate_support(self)`
+  - `political_action_block_reason` (method, line 338) `def political_action_block_reason(self, action_key, mode)`
+  - `enact_political_action` (method, line 378) `def enact_political_action(self, action_key, mode)`
+  - `_apply_court_penalty` (method, line 441) `def _apply_court_penalty(self, events)`
+  - `review_political_decrees` (method, line 457) `def review_political_decrees(self)`
+  - `law_bill_block_reason` (method, line 527) `def law_bill_block_reason(self, law_key, kind)`
+  - `_submit_law_bill` (method, line 603) `def _submit_law_bill(self, law_key, kind)`
+  - `propose_law` (method, line 637) `def propose_law(self, law_key)`
+  - `repeal_law` (method, line 642) `def repeal_law(self, law_key)`
+  - `_apply_one_time_law_effects` (method, line 647) `def _apply_one_time_law_effects(self, effects)`
+  - `review_law_bills` (method, line 690) `def review_law_bills(self)`
+  - `end_turn` (method, line 822) `def end_turn(self)`
+- Depends on: `game/agents/ai.py`, `game/agents/diplomacy.py`, `game/army/military/__init__.py`, `game/campaign/spells.py`, `game/campaign/state/models.py`, `game/core/content.py`, `game/politics/actions.py`, `game/politics/laws/__init__.py`, `game/politics/projects/__init__.py`, `game/politics/strategy.py`, `game/society/demography.py`, `game/world/__init__.py`, `game/world/nations.py`
+- Imported by: `game/campaign/state/__init__.py`
+
+## game/campaign/state/base.py
+- Doc: Базовая часть состояния партии: поля, видимость, экономика и армия.  Выделено из...
+- Layer: utility
+- Language: py
+- Symbols:
+  - `GameStateBase` (class, line 42) `class GameStateBase`
+  - `__post_init__` (method, line 101) `def __post_init__(self)`
+  - `ensure_magic` (method, line 123) `def ensure_magic(self)`
+  - `ensure_strategy` (method, line 136) `def ensure_strategy(self)`
+  - `ensure_observed` (method, line 154) `def ensure_observed(self)`
+  - `ensure_funding` (method, line 164) `def ensure_funding(self)`
+  - `ensure_projects` (method, line 183) `def ensure_projects(self)`
+  - `ensure_politics` (method, line 199) `def ensure_politics(self)`
+  - `ensure_support` (method, line 242) `def ensure_support(self)`
+  - `support_value` (method, line 281) `def support_value(self, key)`
+  - `adjust_support` (method, line 290) `def adjust_support(self, key, delta)`
+  - `active_political_acts` (method, line 314) `def active_political_acts(self)`
+  - `political_action_section` (method, line 326) `def political_action_section(self, action_key)`
+  - `political_rule_effects` (method, line 339) `def political_rule_effects(self)`
+  - `political_rule_effect` (method, line 356) `def political_rule_effect(self, rule)`
+  - `ensure_military` (method, line 361) `def ensure_military(self)`
+  - `ensure_demography` (method, line 366) `def ensure_demography(self)`
+  - `demography_summary` (method, line 371) `def demography_summary(self)`
+  - `demography_context` (method, line 376) `def demography_context(self)`
+  - `observe_province` (method, line 381) `def observe_province(self, key)`
+  - `visibility_at` (method, line 390) `def visibility_at(self, key)`
+  - `province_visibility` (method, line 414) `def province_visibility(self, key)`
+  - `is_observed` (method, line 419) `def is_observed(self, key, threshold)`
+  - `fog_by_owner` (method, line 424) `def fog_by_owner(self)`
+  - `strategy_spent` (method, line 439) `def strategy_spent(self)`
+  - `raid_damage_reduction` (method, line 445) `def raid_damage_reduction(self)`
+  - `active_effects_for` (method, line 459) `def active_effects_for(self, target)`
+  - `effect_active` (method, line 466) `def effect_active(self, spell_key, target)`
+  - `_sorcery_resistance` (method, line 475) `def _sorcery_resistance(self, target)`
+  - `_is_hostile_sorcery` (method, line 487) `def _is_hostile_sorcery(self, effect)`
+  - `_attenuate_hostile_sorcery` (method, line 493) `def _attenuate_hostile_sorcery(self, effect, value)`
+  - `_effect_multiplier` (method, line 503) `def _effect_multiplier(self, target, modifier)`
+  - `_effect_bonus` (method, line 526) `def _effect_bonus(self, target, modifier)`
+  - `_initial_reports` (method, line 548) `def _initial_reports(self)`
+  - `date_label` (method, line 571) `def date_label(self)`
+  - `player_provinces` (method, line 577) `def player_provinces(self)`
+  - `foreign_nations` (method, line 583) `def foreign_nations(self)`
+  - `ensure_nations` (method, line 592) `def ensure_nations(self)`
+  - `nation_state` (method, line 606) `def nation_state(self, key)`
+  - `nation_provinces` (method, line 611) `def nation_provinces(self, key)`
+  - `nation_population` (method, line 616) `def nation_population(self, key)`
+  - `nation_income` (method, line 621) `def nation_income(self, key)`
+  - `effective_nation_army` (method, line 643) `def effective_nation_army(self, key)`
+  - `strongest_foreign` (method, line 657) `def strongest_foreign(self)`
+  - `get_province` (method, line 669) `def get_province(self, key)`
+  - `inflation_parts` (method, line 679) `def inflation_parts(self)`
+  - `inflation_rate` (method, line 684) `def inflation_rate(self)`
+  - `inflation_multiplier` (method, line 689) `def inflation_multiplier(self)`
+  - `inflated_money` (method, line 694) `def inflated_money(self, amount)`
+  - `inflated_price` (method, line 699) `def inflated_price(self, money, mana)`
+  - `tax_income_preview` (method, line 704) `def tax_income_preview(self)`
+  - `army_upkeep` (method, line 719) `def army_upkeep(self)`
+  - `funding_upkeep` (method, line 728) `def funding_upkeep(self)`
+  - `ministry_effects` (method, line 733) `def ministry_effects(self)`
+  - `ministry_army_bonus` (method, line 738) `def ministry_army_bonus(self)`
+  - `ministry_mana_bonus` (method, line 743) `def ministry_mana_bonus(self)`
+  - `expense_reduction_fraction` (method, line 748) `def expense_reduction_fraction(self)`
+  - `academy_upkeep` (method, line 756) `def academy_upkeep(self)`
+  - `gross_expenses` (method, line 761) `def gross_expenses(self)`
+  - `expense_saving` (method, line 766) `def expense_saving(self)`
+  - `total_expenses` (method, line 771) `def total_expenses(self)`
+  - `net_income` (method, line 776) `def net_income(self)`
+  - `army_power` (method, line 781) `def army_power(self)`
+  - `mana_regen` (method, line 806) `def mana_regen(self)`
+  - `develop_cost` (method, line 824) `def develop_cost(self, province)`
+  - `build_block_reason` (method, line 830) `def build_block_reason(self, province)`
+  - `develop_province` (method, line 844) `def develop_province(self, key)`
+  - `construction_sites` (method, line 872) `def construction_sites(self)`
+  - `tick_construction` (method, line 877) `def tick_construction(self)`
+  - `set_tax_rate` (method, line 898) `def set_tax_rate(self, value)`
+  - `_valid_recruit_count` (method, line 905) `def _valid_recruit_count(count)`
+  - `_recruit_costs` (method, line 910) `def _recruit_costs(self, unit_key, count)`
+  - `recruit_block_reason` (method, line 924) `def recruit_block_reason(self, unit_key, count)`
+  - `recruit` (method, line 951) `def recruit(self, unit_key, count)`
+  - `disband` (method, line 980) `def disband(self, unit_key)`
+- Depends on: `game/army/military/__init__.py`, `game/army/units.py`, `game/campaign/spells.py`, `game/campaign/state/models.py`, `game/core/content.py`, `game/politics/actions.py`, `game/politics/factions/coup.py`, `game/politics/institutions.py`, `game/politics/laws/__init__.py`, `game/politics/projects/__init__.py`, `game/society/demography.py`, `game/world/__init__.py`, `game/world/nations.py`
+- Imported by: `game/campaign/state/__init__.py`
+
+## game/campaign/state/models.py
+- Doc: Состояние гранд-стратегии: метрики, провинции, державы, армия, штаб, ходы.  Модуль намеренно не...
+- Layer: business_logic
+- Language: py
+- Symbols:
+  - `default_province_tier` (function, line 55) `def default_province_tier(key)`
+  - `_parse_strategy` (function, line 77) `def _parse_strategy(data)`
+  - `_strategy_effect_amount` (function, line 217) `def _strategy_effect_amount(key, field, default)`
+  - `Province` (class, line 236) `class Province`
+  - `default_manpower` (function, line 377) `def default_manpower()`
+  - `_json_int` (function, line 383) `def _json_int(data, key)`
+  - `_json_number` (function, line 403) `def _json_number(data, key)`
+  - `_json_str` (function, line 423) `def _json_str(data, key)`
+  - `_parse_provinces` (function, line 440) `def _parse_provinces(data)`
+  - `_load_default_provinces` (function, line 460) `def _load_default_provinces()`
+  - `make_provinces` (function, line 481) `def make_provinces()`
+  - `Metrics` (class, line 504) `class Metrics`
+  - `ForeignNation` (class, line 589) `class ForeignNation`
+  - `default_foreign_nations` (function, line 705) `def default_foreign_nations()`
+  - `ActiveEffect` (class, line 721) `class ActiveEffect`
+  - `PoliticalAct` (class, line 807) `class PoliticalAct`
+  - `__post_init__` (method, line 253) `def __post_init__(self)`
+  - `is_building` (method, line 260) `def is_building(self)`
+  - `target_development` (method, line 266) `def target_development(self)`
+  - `tier_rank` (method, line 272) `def tier_rank(self)`
+  - `owner_label` (method, line 278) `def owner_label(self)`
+  - `terrain_label` (method, line 284) `def terrain_label(self)`
+  - `is_player` (method, line 290) `def is_player(self)`
+  - `tax_income` (method, line 295) `def tax_income(self, tax_rate)`
+  - `to_dict` (method, line 301) `def to_dict(self)`
+  - `from_dict` (method, line 321) `def from_dict(cls, data)`
+  - `total_manpower` (method, line 512) `def total_manpower(self)`
+  - `spend_money` (method, line 517) `def spend_money(self, amount)`
+  - `spend_mana` (method, line 525) `def spend_mana(self, amount)`
+  - `has_manpower` (method, line 533) `def has_manpower(self, cost)`
+  - `take_manpower` (method, line 538) `def take_manpower(self, cost)`
+  - `add_manpower` (method, line 547) `def add_manpower(self, gain)`
+  - `to_dict` (method, line 553) `def to_dict(self)`
+  - `from_dict` (method, line 565) `def from_dict(cls, data)`
+  - `__post_init__` (method, line 607) `def __post_init__(self)`
+  - `config` (method, line 620) `def config(self)`
+  - `name` (method, line 626) `def name(self)`
+  - `relation_label` (method, line 633) `def relation_label(self)`
+  - `to_dict` (method, line 638) `def to_dict(self)`
+  - `from_dict` (method, line 654) `def from_dict(cls, key, data)`
+  - `__post_init__` (method, line 738) `def __post_init__(self)`
+  - `in_residual` (method, line 750) `def in_residual(self)`
+  - `to_dict` (method, line 755) `def to_dict(self)`
+  - `from_dict` (method, line 769) `def from_dict(cls, data)`
+  - `__post_init__` (method, line 822) `def __post_init__(self)`
+  - `definition` (method, line 831) `def definition(self)`
+  - `has_review` (method, line 837) `def has_review(self)`
+  - `enacted_date` (method, line 843) `def enacted_date(self)`
+  - `review_date` (method, line 849) `def review_date(self)`
+  - `to_dict` (method, line 856) `def to_dict(self)`
+  - `from_dict` (method, line 867) `def from_dict(cls, data)`
+- Depends on: `game/army/units.py`, `game/campaign/spells.py`, `game/core/content.py`, `game/core/validation.py`, `game/politics/actions.py`, `game/world/__init__.py`, `game/world/nations.py`
+- Imported by: `game/campaign/state/__init__.py`, `game/campaign/state/actions.py`, `game/campaign/state/base.py`, `game/campaign/state/serialization.py`
+
+## game/campaign/state/serialization.py
+- Doc: Сериализация и загрузка состояния партии.  Выделено из ``game.campaign.state`` в миксин...
+- Layer: utility
+- Language: py
+- Symbols:
+  - `_validate_political_act` (function, line 49) `def _validate_political_act(item, where)`
+  - `_parse_political_acts` (function, line 118) `def _parse_political_acts(data, turn)`
+  - `_parse_support_scale` (function, line 167) `def _parse_support_scale(raw, where, order, minimum, maximum)`
+  - `_parse_faction_state` (function, line 196) `def _parse_faction_state(raw, support_people)`
+  - `_parse_support_state` (function, line 258) `def _parse_support_state(raw)`
+  - `GameStateSerialization` (class, line 285) `class GameStateSerialization`
+  - `to_dict` (method, line 288) `def to_dict(self)`
+  - `from_dict` (method, line 369) `def from_dict(cls, data)`
+- Depends on: `game/army/military/__init__.py`, `game/army/units.py`, `game/campaign/spells.py`, `game/campaign/state/__init__.py`, `game/campaign/state/models.py`, `game/core/validation.py`, `game/politics/actions.py`, `game/politics/factions/coup.py`, `game/politics/factions/state.py`, `game/politics/institutions.py`, `game/politics/laws/__init__.py`, `game/politics/projects/__init__.py`, `game/society/demography.py`, `game/world/__init__.py`, `game/world/nations.py`
+- Imported by: `game/campaign/state/__init__.py`

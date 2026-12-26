@@ -1,0 +1,197 @@
+{
+  "calendar": {
+    "months": [
+      "Январь",
+      "Февраль",
+      "Март",
+      "Апрель",
+      "Май",
+      "Июнь",
+      "Июль",
+      "Август",
+      "Сентябрь",
+      "Октябрь",
+      "Ноябрь",
+      "Декабрь"
+    ],
+    "date_format": "{month} {year} года",
+    "start_year": 1923
+  },
+  "metrics": {
+    "starting_money": 900.0,
+    "starting_mana": 60.0,
+    "starting_tax_rate": 0.25
+  },
+  "manpower": {
+    "order": [
+      "peasants",
+      "burghers",
+      "nobles",
+      "clergy"
+    ],
+    "labels": {
+      "peasants": "Крестьяне",
+      "burghers": "Горожане",
+      "nobles": "Дворяне",
+      "clergy": "Духовенство"
+    },
+    "starting": {
+      "peasants": 104500000,
+      "burghers": 21000000,
+      "nobles": 3700000,
+      "clergy": 4800000
+    },
+    "growth": {
+      "peasants": 0.004,
+      "burghers": 0.003,
+      "nobles": 0.0015,
+      "clergy": 0.002
+    }
+  },
+  "terrain": {
+    "labels": {
+      "plains": "равнины",
+      "forest": "лес",
+      "mountains": "горы",
+      "coast": "побережье",
+      "lake": "озёра",
+      "river": "река"
+    },
+    "flavor": {
+      "plains": "Поля и железные дороги: тыл армии и житница Империи.",
+      "forest": "Леса скрывают партизан, обозы и замаскированные аэродромы.",
+      "mountains": "Альпийские и балканские хребты — рубежи, которые держат маги и горные стрелки.",
+      "coast": "Порты, доки и линкоры: соль, уголь и морская блокада.",
+      "lake": "Озёра и речные флотилии снабжают фронт и укрывают гидропланы.",
+      "river": "Переправы и мосты решают исход наступления."
+    }
+  },
+  "tax": {
+    "min": 0.1,
+    "max": 0.4,
+    "step": 0.05
+  },
+  "development": {
+    "max": 5,
+    "cost_base": 260,
+    "build_turns": 2,
+    "income_bonus": 0.25,
+    "population_gain": 2000
+  },
+  "mana": {
+    "base_regen": 6,
+    "clergy_per": 1200000,
+    "clergy_regen": 1
+  },
+  "army": {
+    "starting": {
+      "infantry": 4,
+      "cavalry": 1,
+      "artillery": 0,
+      "mages": 0
+    },
+    "recruit_quantity": {
+      "label": "Найм, шт.",
+      "placeholder": "1",
+      "min": 1,
+      "max": 99,
+      "step": 1,
+      "default": 1,
+      "decrease_label": "−",
+      "increase_label": "+",
+      "scale_hint_format": "Цены и люди — за {count} шт."
+    },
+    "screen": {
+      "title": "Армия",
+      "units": {
+        "title": "Боевые единицы",
+        "icon": "delapouite/barracks"
+      },
+      "manpower": {
+        "title": "Людские ресурсы",
+        "icon": "delapouite/family-house"
+      },
+      "scroll_hint": "колесо мыши — прокрутка",
+      "camp_title": "ПОЛЕВОЙ ЛАГЕРЬ",
+      "manpower_unit": "человек",
+      "manpower_note": "Найм боевых единиц списывает людей из этих сословий. Роспуск возвращает половину. Каждый ход население растёт.",
+      "recruit_label": "Нанять",
+      "disband_label": "Распустить",
+      "summary": {
+        "power": "СУММАРНАЯ СИЛА",
+        "upkeep": "СОДЕРЖАНИЕ",
+        "regiments": "ПОЛКОВ",
+        "power_format": "{power} (+{bonus}%)",
+        "upkeep_format": "−{upkeep} / ход"
+      },
+      "poster": {
+        "title": "ПЛАКАТ НАБОРА",
+        "line_1": "Служи Империи —",
+        "line_2": "юниты ждут новобранцев.",
+        "emblem_fallback": "Герб"
+      },
+      "cost": {
+        "gold_format": "{amount} зол.",
+        "mana_format": "{amount} маны",
+        "manpower_format": "{amount} {label}",
+        "upkeep_format": "содержание {upkeep}",
+        "price_separator": " + ",
+        "parts_separator": " · "
+      }
+    }
+  },
+  "economy": {
+    "trade_pact_income": 12
+  },
+  "initial_log": [
+    "Вы приняли командование Империей. Генеральный штаб ждёт приказов.",
+    "Управление войной открыто на экране «Совет».",
+    "Проведите совещание и утвердите решения на ход."
+  ],
+  "initial_reports": {
+    "nation": "Держава «{nation}» присягнула Императору.",
+    "treasury": "Военная казна: {money} марок, налоговая ставка {tax_percent}%.",
+    "provinces": "Под вашей рукой {provinces} провинций; армия насчитывает {army} силы.",
+    "mana": "Магический резерв: {mana}; людские ресурсы: {people}."
+  },
+  "turn_events": {
+    "taxes": "Собраны налоги: +{taxes} золота.",
+    "upkeep": "Содержание армии: −{upkeep} золота.",
+    "mana": "Мана восстановлена: +{regen}.",
+    "growth": "Население и людские ресурсы выросли.",
+    "new_turn": "Начался ход {turn}: {date}.",
+    "ministry_upkeep": "Содержание ведомств: −{upkeep} золота.",
+    "expense_saving": "Эффективная работа ведомств сэкономила {saving} золота.",
+    "ministry_mana": "Благополучие и престиж державы дали +{bonus} маны."
+  },
+  "messages": {
+    "develop": "Заложена стройка: {province} — развитие до уровня {level} (−{cost} золота, {turns} х.).",
+    "recruit": "Нанята {unit} (всего {count}).",
+    "disband": "Распущена {unit}: люди частично вернулись к труду.",
+    "develop_done": "{province}: строительство завершено — развитие до уровня {level}."
+  },
+  "reasons": {
+    "not_yours": "Это не ваша земля.",
+    "max_development": "Провинция уже развита до предела.",
+    "not_enough_gold": "Не хватает золота: нужно {cost}.",
+    "province_not_found": "Провинция не найдена.",
+    "unknown_unit": "Неизвестная боевая единица.",
+    "not_enough_mana": "Не хватает маны: нужно {cost}.",
+    "not_enough_manpower": "Не хватает людских ресурсов: {missing}.",
+    "no_unit": "Такой боевой единицы нет.",
+    "unknown_spell": "Неизвестное заклинание.",
+    "spell_used": "Это заклинание уже применено в этом ходу.",
+    "already_building": "В провинции уже идёт строительство.",
+    "spell_active": "Это заклинание уже действует.",
+    "spell_no_target": "Не выбрана держава-цель для заклинания.",
+    "invalid_quantity": "Количество найма должно быть положительным целым числом."
+  },
+  "settlements": {
+    "tiers": [
+      "capital",
+      "regional",
+      "city",
+      "village"
+    ]
+  }
+}

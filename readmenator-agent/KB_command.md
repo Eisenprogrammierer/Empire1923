@@ -1,0 +1,100 @@
+# Subsystem: command
+
+## game/screens/command/__init__.py
+- Layer: presentation
+- Language: py
+
+## game/screens/command/magic.py
+- Layer: presentation
+- Language: py
+- Symbols:
+  - `MagicScreen` (class, line 33) `class MagicScreen(Screen)`
+  - `__init__` (method, line 38) `def __init__(self, app)`
+  - `_build_items` (method, line 81) `def _build_items(self)`
+  - `_target_rects` (method, line 97) `def _target_rects(self)`
+  - `_card_rect_at` (method, line 108) `def _card_rect_at(self, y, height)`
+  - `_content_height` (method, line 118) `def _content_height(self)`
+  - `_max_scroll` (method, line 124) `def _max_scroll(self)`
+  - `_layout_cards` (method, line 127) `def _layout_cards(self)`
+  - `_visible_keys` (method, line 141) `def _visible_keys(self)`
+  - `_visible_buttons` (method, line 148) `def _visible_buttons(self)`
+  - `_cast` (method, line 153) `def _cast(self, key)`
+  - `_select_target` (method, line 159) `def _select_target(self, key)`
+  - `handle_event` (method, line 165) `def handle_event(self, event)`
+  - `on_enter` (method, line 186) `def on_enter(self)`
+  - `on_new_game` (method, line 190) `def on_new_game(self)`
+  - `update` (method, line 195) `def update(self, dt)`
+  - `_draw_left` (method, line 217) `def _draw_left(self, surface)`
+  - `_draw_category_header` (method, line 416) `def _draw_category_header(self, surface, category, rect)`
+  - `_draw_card` (method, line 455) `def _draw_card(self, surface, key, card)`
+  - `_draw_right` (method, line 618) `def _draw_right(self, surface)`
+  - `draw` (method, line 667) `def draw(self, surface)`
+- Depends on: `game/campaign/spells.py`, `game/config.py`, `game/core/content.py`, `game/presentation/__init__.py`, `game/screens/core/base.py`, `game/world/nations.py`
+- Imported by: `game/presentation/app.py`
+
+## game/screens/command/strategy.py
+- Layer: presentation
+- Language: py
+- Symbols:
+  - `StrategyScreen` (class, line 28) `class StrategyScreen(Screen)`
+  - `__init__` (method, line 33) `def __init__(self, app)`
+  - `_layout` (method, line 59) `def _layout(self)`
+  - `_row_rects` (method, line 75) `def _row_rects(self)`
+  - `_content_height` (method, line 91) `def _content_height(self)`
+  - `_max_scroll` (method, line 96) `def _max_scroll(self)`
+  - `_target_rects` (method, line 99) `def _target_rects(self)`
+  - `on_enter` (method, line 115) `def on_enter(self)`
+  - `on_new_game` (method, line 118) `def on_new_game(self)`
+  - `handle_event` (method, line 122) `def handle_event(self, event)`
+  - `_toggle` (method, line 149) `def _toggle(self, key)`
+  - `_choose_target` (method, line 156) `def _choose_target(self, key)`
+  - `_reset` (method, line 163) `def _reset(self)`
+  - `update` (method, line 175) `def update(self, dt)`
+  - `_draw_header` (method, line 183) `def _draw_header(self, surface)`
+  - `_draw_row` (method, line 208) `def _draw_row(self, surface, key, row, toggle)`
+  - `_draw_left` (method, line 296) `def _draw_left(self, surface)`
+  - `_draw_right` (method, line 319) `def _draw_right(self, surface)`
+  - `draw` (method, line 489) `def draw(self, surface)`
+- Depends on: `game/agents/diplomacy.py`, `game/campaign/state/__init__.py`, `game/config.py`, `game/politics/strategy.py`, `game/presentation/__init__.py`, `game/screens/core/base.py`, `game/world/nations.py`
+- Imported by: `game/presentation/app.py`
+
+## game/screens/command/world.py
+- Layer: presentation
+- Language: py
+- Symbols:
+  - `_shade` (function, line 25) `def _shade(color, factor)`
+  - `WorldScreen` (class, line 29) `class WorldScreen(Screen)`
+  - `__init__` (method, line 34) `def __init__(self, app)`
+  - `_layout` (method, line 69) `def _layout(self)`
+  - `on_enter` (method, line 85) `def on_enter(self)`
+  - `on_new_game` (method, line 90) `def on_new_game(self)`
+  - `select` (method, line 96) `def select(self, key)`
+  - `_sync_button` (method, line 103) `def _sync_button(self)`
+  - `_open_diplomacy` (method, line 108) `def _open_diplomacy(self)`
+  - `_base_chart_rect` (method, line 117) `def _base_chart_rect(self, map_rect)`
+  - `_chart_rect` (method, line 126) `def _chart_rect(self, map_rect)`
+  - `zoom_at` (method, line 129) `def zoom_at(self, factor, anchor)`
+  - `pan_by` (method, line 140) `def pan_by(self, dx, dy)`
+  - `reset_view` (method, line 146) `def reset_view(self)`
+  - `_point` (method, line 151) `def _point(self, rect, nx, ny)`
+  - `_shape` (method, line 154) `def _shape(self, rect, polygon)`
+  - `_polygons` (method, line 159) `def _polygons(self, rect)`
+  - `_marker_rect` (method, line 166) `def _marker_rect(self, key, rect)`
+  - `_region_at` (method, line 171) `def _region_at(self, pos)`
+  - `_select_at` (method, line 183) `def _select_at(self, pos)`
+  - `handle_event` (method, line 197) `def handle_event(self, event)`
+  - `update` (method, line 210) `def update(self, dt)`
+  - `_draw_header` (method, line 221) `def _draw_header(self, surface)`
+  - `_draw_sea` (method, line 241) `def _draw_sea(self, surface, map_rect)`
+  - `_draw_land` (method, line 246) `def _draw_land(self, surface, map_rect)`
+  - `_draw_terrain` (method, line 262) `def _draw_terrain(self, surface, map_rect)`
+  - `_draw_fog` (method, line 268) `def _draw_fog(self, surface, map_rect)`
+  - `_draw_roads` (method, line 282) `def _draw_roads(self, surface, map_rect)`
+  - `_draw_markers` (method, line 286) `def _draw_markers(self, surface, map_rect)`
+  - `_label_plate` (method, line 355) `def _label_plate(self, surface, text, pos, anchor, color)`
+  - `_draw_parchment_fallback` (method, line 372) `def _draw_parchment_fallback(self, surface, map_rect)`
+  - `_draw_map` (method, line 385) `def _draw_map(self, surface)`
+  - `_draw_side` (method, line 492) `def _draw_side(self, surface)`
+  - `draw` (method, line 690) `def draw(self, surface)`
+- Depends on: `game/config.py`, `game/mapping/__init__.py`, `game/presentation/__init__.py`, `game/screens/core/base.py`, `game/world/mapdata.py`, `game/world/nations.py`
+- Imported by: `game/presentation/app.py`

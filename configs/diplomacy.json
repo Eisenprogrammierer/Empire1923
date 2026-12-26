@@ -1,0 +1,78 @@
+{
+  "action_order": [
+    "gift",
+    "trade",
+    "truce",
+    "tribute"
+  ],
+  "gift": {
+    "cost": 120,
+    "relation": 8,
+    "relation_limit": 100
+  },
+  "trade": {
+    "cost": 150,
+    "relation": 6,
+    "min_relation": 10
+  },
+  "truce": {
+    "cost": 90,
+    "relation": 4,
+    "min_relation": 0,
+    "turns": 3
+  },
+  "tribute": {
+    "relation": -12,
+    "stability": -3,
+    "min_money": 40,
+    "money_ratio": 0.15,
+    "power_ratio": 1.25
+  },
+  "icons": {
+    "gift": "delapouite/stockpiles",
+    "trade": "delapouite/cargo-ship",
+    "truce": "delapouite/congress",
+    "tribute": "delapouite/stockpiles"
+  },
+  "messages": {
+    "unknown_nation": "Неизвестная держава.",
+    "unknown_action": "Неизвестное дипломатическое действие.",
+    "disabled": "Действие сейчас недоступно.",
+    "gift_title": "Подарок",
+    "gift_detail": "Отношение +{relation}. Посольство соседа смягчится.",
+    "gift_cost": "{cost} золота",
+    "gift_limit": "Отношение уже достигло предела.",
+    "gift_result": "{nation} принимает подарок: отношение +{relation} (теперь {total}).",
+    "trade_title": "Торговый пакт",
+    "trade_detail": "Отношение +{relation}, казна +{income} золота каждый ход.",
+    "trade_cost": "{cost} золота",
+    "trade_exists": "Торговый пакт уже заключён.",
+    "trade_min_relation": "Нужно отношение не ниже {min_relation} (нейтралитет).",
+    "trade_result": "С державой «{nation}» заключён торговый пакт: +{income} золота каждый ход.",
+    "truce_title": "Перемирие",
+    "truce_detail": "Сосед не совершит рейд {turns} хода. Отношение +{relation}.",
+    "truce_cost": "{cost} золота",
+    "truce_active": "Перемирие уже действует: {turns} х.",
+    "truce_min_relation": "Сначала улучшите отношение до нейтралитета.",
+    "truce_result": "С державой «{nation}» заключено перемирие на {turns} хода.",
+    "tribute_title": "Потребовать контрибуцию",
+    "tribute_detail": "Казна +{amount}, отношение {relation}, стабильность соседа {stability}.",
+    "tribute_cost": "сила армии",
+    "tribute_empty": "Казна соседа слишком пуста для контрибуции.",
+    "tribute_power": "Нужна армия не меньше {required} (у вас {power}).",
+    "tribute_result": "{nation} платит контрибуцию: +{amount} золота, отношение {relation} (теперь {total}).",
+    "tribute_no_money": "Казна соседа пуста.",
+    "not_enough_gold": "Не хватает золота: нужно {cost}.",
+    "last_gift": "принял подарок",
+    "last_trade": "заключил торговый пакт",
+    "last_truce": "подписал перемирие",
+    "last_tribute": "заплатил дань",
+    "last_truce_expired": "перемирие истекло",
+    "pact_trade": "торговый пакт",
+    "pact_truce": "перемирие {turns} х.",
+    "pact_none": "договоров нет",
+    "tick_trade": "Торговый пакт с державой «{nation}»: +{income} золота.",
+    "tick_truce": "Перемирие с державой «{nation}»: осталось {turns} х.",
+    "tick_expired": "Перемирие с державой «{nation}» истекло."
+  }
+}

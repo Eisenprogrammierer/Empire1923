@@ -1,0 +1,138 @@
+# Subsystem: realm
+
+## game/screens/realm/__init__.py
+- Layer: presentation
+- Language: py
+
+## game/screens/realm/army.py
+- Doc: recruit_quantity: Текущее количество найма в пределах правил JSON.
+- Layer: presentation
+- Language: py
+- Symbols:
+  - `ArmyScreen` (class, line 48) `class ArmyScreen(Screen)`
+  - `__init__` (method, line 53) `def __init__(self, app)`
+  - `_button_rect` (method, line 163) `def _button_rect(row, kind)`
+  - `_row_rect` (method, line 181) `def _row_rect(self, index)`
+  - `_content_height` (method, line 191) `def _content_height(self)`
+  - `_max_scroll` (method, line 196) `def _max_scroll(self)`
+  - `_layout_rows` (method, line 199) `def _layout_rows(self)`
+  - `_visible_keys` (method, line 208) `def _visible_keys(self)`
+  - `_visible_buttons` (method, line 215) `def _visible_buttons(self)`
+  - `_description_rect` (method, line 222) `def _description_rect(self, row)`
+  - `_cost_rect` (method, line 232) `def _cost_rect(self, row)`
+  - `_reason_rect` (method, line 242) `def _reason_rect(self, row)`
+  - `_cost_text` (method, line 252) `def _cost_text(self, key, count)`
+  - `_recruit_reason` (method, line 284) `def _recruit_reason(self, key)`
+  - `_quantity_buttons` (method, line 293) `def _quantity_buttons(self)`
+  - `recruit_quantity` (method, line 296) `def recruit_quantity(self)`
+  - `set_recruit_quantity` (method, line 308) `def set_recruit_quantity(self, count)`
+  - `_normalize_quantity_field` (method, line 318) `def _normalize_quantity_field(self)`
+  - `_on_quantity_change` (method, line 325) `def _on_quantity_change(self)`
+  - `_on_quantity_submit` (method, line 328) `def _on_quantity_submit(self)`
+  - `_blur_quantity_field` (method, line 333) `def _blur_quantity_field(self)`
+  - `_step_quantity` (method, line 340) `def _step_quantity(self, delta)`
+  - `_sync_controls` (method, line 345) `def _sync_controls(self)`
+  - `captures_text` (method, line 366) `def captures_text(self)`
+  - `handle_escape` (method, line 371) `def handle_escape(self)`
+  - `_recruit` (method, line 381) `def _recruit(self, key)`
+  - `_disband` (method, line 388) `def _disband(self, key)`
+  - `handle_event` (method, line 395) `def handle_event(self, event)`
+  - `on_enter` (method, line 426) `def on_enter(self)`
+  - `on_new_game` (method, line 431) `def on_new_game(self)`
+  - `update` (method, line 439) `def update(self, dt)`
+  - `_draw_rows` (method, line 446) `def _draw_rows(self, surface)`
+  - `_draw_quantity_bar` (method, line 575) `def _draw_quantity_bar(self, surface)`
+  - `_camp_layout` (method, line 628) `def _camp_layout(self, strip)`
+  - `_draw_camp` (method, line 681) `def _draw_camp(self, surface, camp)`
+  - `_draw_summary` (method, line 778) `def _draw_summary(self, surface)`
+  - `_draw_manpower` (method, line 825) `def _draw_manpower(self, surface)`
+  - `draw` (method, line 998) `def draw(self, surface)`
+- Depends on: `game/campaign/state/__init__.py`, `game/config.py`, `game/core/content.py`, `game/presentation/__init__.py`, `game/screens/core/base.py`, `game/world/__init__.py`, `game/world/nations.py`
+- Imported by: `game/presentation/app.py`, `tests/test_army_screen.py`
+
+## game/screens/realm/court.py
+- Doc: Панель Верховного Суда: статусы актов и решения суда.  Вынесена из...
+- Layer: presentation
+- Language: py
+- Symbols:
+  - `CourtPanelMixin` (class, line 31) `class CourtPanelMixin`
+  - `_court_rows` (method, line 34) `def _court_rows(self)`
+  - `_court_detail` (method, line 66) `def _court_detail(section, act, definition, turn)`
+  - `_court_layout` (method, line 95) `def _court_layout(self, items, y, view)`
+  - `_draw_court_panel` (method, line 128) `def _draw_court_panel(self, surface, item, view)`
+  - `_latest_court_decision` (method, line 246) `def _latest_court_decision(self)`
+  - `_sync_court_notice` (method, line 276) `def _sync_court_notice(self)`
+- Depends on: `game/config.py`, `game/core/content.py`, `game/politics/__init__.py`, `game/presentation/__init__.py`
+- Imported by: `game/screens/realm/institutions.py`
+
+## game/screens/realm/economy.py
+- Layer: presentation
+- Language: py
+- Symbols:
+  - `EconomyScreen` (class, line 13) `class EconomyScreen(Screen)`
+  - `__init__` (method, line 18) `def __init__(self, app)`
+  - `_rows_view` (method, line 46) `def _rows_view(self)`
+  - `_visible_range` (method, line 59) `def _visible_range(self)`
+  - `_max_scroll` (method, line 66) `def _max_scroll(self)`
+  - `_ensure_rows` (method, line 72) `def _ensure_rows(self)`
+  - `_develop` (method, line 98) `def _develop(self, key)`
+  - `_lower_tax` (method, line 104) `def _lower_tax(self)`
+  - `_raise_tax` (method, line 108) `def _raise_tax(self)`
+  - `on_enter` (method, line 114) `def on_enter(self)`
+  - `on_new_game` (method, line 117) `def on_new_game(self)`
+  - `handle_event` (method, line 124) `def handle_event(self, event)`
+  - `update` (method, line 136) `def update(self, dt)`
+  - `_draw_left` (method, line 162) `def _draw_left(self, surface)`
+  - `_draw_construction` (method, line 306) `def _draw_construction(self, surface, x, top, width, bottom)`
+  - `_draw_right` (method, line 383) `def _draw_right(self, surface)`
+  - `draw` (method, line 509) `def draw(self, surface)`
+- Depends on: `game/config.py`, `game/presentation/__init__.py`, `game/screens/core/base.py`, `game/world/__init__.py`
+- Imported by: `game/presentation/app.py`
+
+## game/screens/realm/institutions.py
+- Doc: handle_escape: Снимает фокус с поля шага; иначе ESC открывает паузу.
+- Layer: presentation
+- Language: py
+- Symbols:
+  - `InstitutionsScreen` (class, line 37) `class InstitutionsScreen(CourtPanelMixin, Screen)`
+  - `__init__` (method, line 42) `def __init__(self, app)`
+  - `_build_tabs` (method, line 116) `def _build_tabs(self, content)`
+  - `_context` (method, line 166) `def _context(self)`
+  - `_sync_tabs` (method, line 173) `def _sync_tabs(self)`
+  - `captures_text` (method, line 178) `def captures_text(self)`
+  - `handle_escape` (method, line 183) `def handle_escape(self)`
+  - `select_tab` (method, line 193) `def select_tab(self, key)`
+  - `funding_step` (method, line 204) `def funding_step(self)`
+  - `set_funding_step` (method, line 214) `def set_funding_step(self, step)`
+  - `_on_funding_step_change` (method, line 223) `def _on_funding_step_change(self)`
+  - `_on_funding_step_submit` (method, line 229) `def _on_funding_step_submit(self)`
+  - `_current_funding_signature` (method, line 234) `def _current_funding_signature(self)`
+  - `_sync_funding_buttons` (method, line 246) `def _sync_funding_buttons(self)`
+  - `_refresh_funding` (method, line 255) `def _refresh_funding(self)`
+  - `_change_funding` (method, line 270) `def _change_funding(self, card_key, action)`
+  - `_open_action` (method, line 289) `def _open_action(self, target)`
+  - `_card_height` (method, line 297) `def _card_height(card)`
+  - `_card_rows` (method, line 307) `def _card_rows(card, rendered)`
+  - `_action_button_rect` (method, line 328) `def _action_button_rect(self, rect)`
+  - `_hit_action_button` (method, line 338) `def _hit_action_button(self, pos)`
+  - `_funding_button_rects` (method, line 357) `def _funding_button_rects(self, rect)`
+  - `_hit_funding_button` (method, line 376) `def _hit_funding_button(self, pos)`
+  - `on_enter` (method, line 400) `def on_enter(self)`
+  - `on_new_game` (method, line 409) `def on_new_game(self)`
+  - `_scroll_track` (method, line 422) `def _scroll_track(self)`
+  - `_scroll_track_hit` (method, line 430) `def _scroll_track_hit(self)`
+  - `_layout` (method, line 433) `def _layout(self)`
+  - `_max_scroll` (method, line 498) `def _max_scroll(self)`
+  - `_scroll_to_pos` (method, line 502) `def _scroll_to_pos(self, y)`
+  - `handle_event` (method, line 514) `def handle_event(self, event)`
+  - `update` (method, line 562) `def update(self, dt)`
+  - `_draw_header` (method, line 575) `def _draw_header(self, surface, context)`
+  - `_draw_summary` (method, line 606) `def _draw_summary(self, surface, tab, context)`
+  - `_draw_group` (method, line 660) `def _draw_group(self, surface, item, view)`
+  - `_draw_funding_controls` (method, line 694) `def _draw_funding_controls(self, surface, card, rect)`
+  - `_draw_card` (method, line 759) `def _draw_card(self, surface, card, rendered, rect)`
+  - `_draw_scrollbar` (method, line 896) `def _draw_scrollbar(self, surface, total)`
+  - `_draw_notice` (method, line 919) `def _draw_notice(self, surface)`
+  - `draw` (method, line 943) `def draw(self, surface)`
+- Depends on: `game/config.py`, `game/core/content.py`, `game/politics/decisions.py`, `game/politics/institutions.py`, `game/presentation/__init__.py`, `game/screens/core/base.py`, `game/screens/realm/court.py`
+- Imported by: `game/presentation/app.py`

@@ -1,0 +1,874 @@
+{
+  "screen": {
+    "header": "Имперская политика",
+    "subtitle": "Указы и законы, поддержка сословий и институтов, Верховный Суд",
+    "summary_title": "Обзор политики",
+    "state_hint": "Ход {turn} · {date} · {nation} · действующих актов: {active_actions} · недовольных фракций: {discontent_factions}",
+    "scroll_hint": "Колесо мыши — прокрутка · указ или закон выбирается кнопкой на карточке действия",
+    "empty": "В этом разделе пока нет сведений.",
+    "no_game": "Нет активной партии.",
+    "support_title": "Поддержка",
+    "factions_title": "Фракции и недовольство",
+    "actions_title": "Указы и законы",
+    "court_title": "Верховный Суд",
+    "coup_title": "Угроза переворота",
+    "support_hint": "Народные категории и институты: 0 — враждебность, 100 — полная поддержка",
+    "actions_hint": "Закон проводится только законом; указ доступен, если разрешён, и может быть отменён судом",
+    "factions_hint": "Низкая поддержка фракции увеличивает недовольство и включает дебаффы",
+    "court_hint": "Указы с риском проверяются Верховным Судом через указанное число ходов",
+    "coup_hint": "Крайнее недовольство может вызвать переворот; его сдерживают финансирование МВД и поддержка других слоёв",
+    "support_value_format": "{value} / {max}",
+    "support_delta_format": "{sign}{delta}",
+    "action_risk_format": "Риск отмены: {percent}% · проверка через {turns} х.",
+    "action_decree_label": "Указ",
+    "action_law_label": "Закон",
+    "mode_labels": {
+      "decree": "Указ",
+      "law": "Закон"
+    },
+    "actions_count_format": "Действующих актов: {count}",
+    "faction_discontent_format": "Недовольство: {value} / {max}",
+    "coup_chance_format": "Вероятность переворота: {percent}%",
+    "faction_level_labels": {
+      "calm": "Спокойствие",
+      "unrest": "Волнение",
+      "discontent": "Недовольство",
+      "extreme": "Крайнее недовольство"
+    },
+    "faction_no_debuff": "Дебафф не активен",
+    "coup_risk_none": "Крайнего недовольства нет — переворот не грозит.",
+    "coup_funding_format": "Финансирование МВД: {level} / {max}",
+    "coup_last_title": "Последняя попытка переворота",
+    "coup_last_none": "Попыток переворота ещё не было.",
+    "coup_attempt_format": "Ход {turn} · шанс {chance}% · бросок {roll}%"
+  },
+  "support": {
+    "min": 0,
+    "max": 100,
+    "value_format": "{value} / {max}",
+    "delta_format": "{sign}{delta}",
+    "people_order": [
+      "workers",
+      "peasants",
+      "intelligentsia",
+      "military",
+      "clergy",
+      "officials"
+    ],
+    "people": {
+      "workers": {
+        "label": "Рабочие",
+        "icon": "lorc/gears",
+        "initial": 55
+      },
+      "peasants": {
+        "label": "Крестьяне",
+        "icon": "delapouite/barn",
+        "initial": 60
+      },
+      "intelligentsia": {
+        "label": "Интеллигенция",
+        "icon": "lorc/light-bulb",
+        "initial": 52
+      },
+      "military": {
+        "label": "Военные",
+        "icon": "skoll/stahlhelm",
+        "initial": 64
+      },
+      "clergy": {
+        "label": "Духовенство",
+        "icon": "delapouite/crucifix",
+        "initial": 58
+      },
+      "officials": {
+        "label": "Чиновничество",
+        "icon": "delapouite/id-card",
+        "initial": 50
+      }
+    },
+    "institution_order": [
+      "supreme_council",
+      "government",
+      "army",
+      "synod",
+      "court"
+    ],
+    "institutions": {
+      "supreme_council": {
+        "label": "Верховный Совет",
+        "icon": "delapouite/ancient-columns",
+        "initial": 55,
+        "elected": true,
+        "weights": {
+          "workers": 0.25,
+          "peasants": 0.2,
+          "intelligentsia": 0.15,
+          "military": 0.1,
+          "clergy": 0.1,
+          "officials": 0.2
+        }
+      },
+      "government": {
+        "label": "Правительство",
+        "icon": "delapouite/louvre-pyramid",
+        "initial": 50,
+        "elected": true,
+        "weights": {
+          "workers": 0.15,
+          "peasants": 0.15,
+          "intelligentsia": 0.2,
+          "military": 0.1,
+          "clergy": 0.1,
+          "officials": 0.3
+        }
+      },
+      "army": {
+        "label": "Армия",
+        "icon": "delapouite/military-fort",
+        "initial": 62,
+        "elected": false,
+        "weights": {
+          "workers": 0.05,
+          "peasants": 0.15,
+          "intelligentsia": 0.05,
+          "military": 0.6,
+          "clergy": 0.05,
+          "officials": 0.1
+        }
+      },
+      "synod": {
+        "label": "Синод",
+        "icon": "delapouite/saint-basil-cathedral",
+        "initial": 58,
+        "elected": false,
+        "weights": {
+          "workers": 0.05,
+          "peasants": 0.2,
+          "intelligentsia": 0.05,
+          "military": 0.05,
+          "clergy": 0.6,
+          "officials": 0.05
+        }
+      },
+      "court": {
+        "label": "Верховный Суд",
+        "icon": "delapouite/banging-gavel",
+        "initial": 56,
+        "elected": true,
+        "weights": {
+          "workers": 0.1,
+          "peasants": 0.1,
+          "intelligentsia": 0.25,
+          "military": 0.05,
+          "clergy": 0.05,
+          "officials": 0.45
+        }
+      }
+    },
+    "recalculation": {
+      "period_turns": 48,
+      "period_years": 4,
+      "equal_votes": true,
+      "support_threshold": 50,
+      "max_shift": 6,
+      "shift_divisor": 10,
+      "institutions": [
+        "supreme_council",
+        "government",
+        "court"
+      ],
+      "action_only_institutions": [
+        "army",
+        "synod"
+      ]
+    }
+  },
+  "factions": {
+    "discontent_min": 0,
+    "discontent_max": 100,
+    "discontent_source": 100,
+    "order": [
+      "workers",
+      "peasants",
+      "intelligentsia",
+      "military",
+      "clergy",
+      "officials"
+    ],
+    "thresholds": {
+      "unrest": 35,
+      "discontent": 55,
+      "extreme": 75
+    },
+    "items": {
+      "workers": {
+        "label": "Рабочие",
+        "support_key": "workers",
+        "thresholds": {
+          "unrest": 35,
+          "discontent": 55,
+          "extreme": 75
+        },
+        "debuffs": [
+          {
+            "key": "workers_unrest",
+            "min_discontent": 35,
+            "label": "Рабочее брожение",
+            "description": "Забастовки на заводах снижают сбор налогов.",
+            "effects": {
+              "income_multiplier": 0.97
+            }
+          },
+          {
+            "key": "workers_strike",
+            "min_discontent": 55,
+            "label": "Всеобщая стачка",
+            "description": "Остановка производства бьёт по казне и снабжению армии.",
+            "effects": {
+              "income_multiplier": 0.93,
+              "army_power_multiplier": 0.98
+            }
+          }
+        ]
+      },
+      "peasants": {
+        "label": "Крестьяне",
+        "support_key": "peasants",
+        "thresholds": {
+          "unrest": 35,
+          "discontent": 55,
+          "extreme": 75
+        },
+        "debuffs": [
+          {
+            "key": "peasant_unrest",
+            "min_discontent": 35,
+            "label": "Крестьянское недовольство",
+            "description": "Хлебные бунты сокращают поступления в казну.",
+            "effects": {
+              "income_multiplier": 0.98
+            }
+          },
+          {
+            "key": "grain_shortage",
+            "min_discontent": 55,
+            "label": "Продовольственный кризис",
+            "description": "Нехватка хлеба ослабляет экономику и армию.",
+            "effects": {
+              "income_multiplier": 0.94,
+              "army_power_multiplier": 0.97
+            }
+          }
+        ]
+      },
+      "intelligentsia": {
+        "label": "Интеллигенция",
+        "support_key": "intelligentsia",
+        "thresholds": {
+          "unrest": 35,
+          "discontent": 55,
+          "extreme": 75
+        },
+        "debuffs": [
+          {
+            "key": "intelligentsia_discontent",
+            "min_discontent": 35,
+            "label": "Критика властей",
+            "description": "Публичные протесты учёных и литераторов ослабляют магический резерв.",
+            "effects": {
+              "mana_regen_bonus": -1
+            }
+          },
+          {
+            "key": "academic_exodus",
+            "min_discontent": 55,
+            "label": "Исход учёных",
+            "description": "Эмиграция интеллигенции бьёт по мане и доходам.",
+            "effects": {
+              "mana_regen_bonus": -2,
+              "income_multiplier": 0.97
+            }
+          }
+        ]
+      },
+      "military": {
+        "label": "Военные",
+        "support_key": "military",
+        "thresholds": {
+          "unrest": 35,
+          "discontent": 55,
+          "extreme": 75
+        },
+        "debuffs": [
+          {
+            "key": "officer_discontent",
+            "min_discontent": 35,
+            "label": "Ропот офицеров",
+            "description": "Неуверенность командного состава снижает боевую мощь.",
+            "effects": {
+              "army_power_multiplier": 0.97
+            }
+          },
+          {
+            "key": "mutiny_threat",
+            "min_discontent": 55,
+            "label": "Угроза мятежа",
+            "description": "В войсках зреет мятеж: армия слабеет, порядок шатается.",
+            "effects": {
+              "army_power_multiplier": 0.93,
+              "stability_per_turn": -1
+            }
+          }
+        ]
+      },
+      "clergy": {
+        "label": "Духовенство",
+        "support_key": "clergy",
+        "thresholds": {
+          "unrest": 35,
+          "discontent": 55,
+          "extreme": 75
+        },
+        "debuffs": [
+          {
+            "key": "clergy_discontent",
+            "min_discontent": 35,
+            "label": "Церковное недовольство",
+            "description": "Проповеди против власти сокращают восстановление маны.",
+            "effects": {
+              "mana_regen_bonus": -1
+            }
+          },
+          {
+            "key": "schism",
+            "min_discontent": 55,
+            "label": "Раскол",
+            "description": "Церковный раскол лишает державу части маны и доходов.",
+            "effects": {
+              "mana_regen_bonus": -2,
+              "income_multiplier": 0.97
+            }
+          }
+        ]
+      },
+      "officials": {
+        "label": "Чиновничество",
+        "support_key": "officials",
+        "thresholds": {
+          "unrest": 35,
+          "discontent": 55,
+          "extreme": 75
+        },
+        "debuffs": [
+          {
+            "key": "bureaucratic_sabotage",
+            "min_discontent": 35,
+            "label": "Сарафанное сопротивление",
+            "description": "Чиновники затягивают сбор налогов и исполнение решений.",
+            "effects": {
+              "income_multiplier": 0.96
+            }
+          },
+          {
+            "key": "administrative_collapse",
+            "min_discontent": 55,
+            "label": "Развал аппарата",
+            "description": "Управление парализовано: казна и мана недополучают средства.",
+            "effects": {
+              "income_multiplier": 0.9,
+              "mana_regen_bonus": -1
+            }
+          }
+        ]
+      }
+    },
+    "texts": {
+      "report_line": "Дебаффы недовольных фракций: {debuffs}.",
+      "report_item": "{faction} — {debuff}",
+      "report_none": "Дебаффов фракций нет.",
+      "discontent_report_line": "Недовольство фракций: {discontent}.",
+      "discontent_report_item": "{faction} — {value} / {max}",
+      "coup_risk_report_line": "Угроза переворота: {faction} — {percent}% ({level} МВД).",
+      "coup_risk_report_none": "Угроза переворота: крайнего недовольства нет.",
+      "coup_attempt_report_none": "Попыток переворота ещё не было.",
+      "coup_attempt_report_line": "Последняя попытка переворота (ход {turn}): {outcome} Шанс {percent}%, бросок {roll}%."
+    }
+  },
+  "actions": {
+    "order": [
+      "land_reform",
+      "constitution_charter",
+      "martial_law",
+      "press_censorship",
+      "labor_charter",
+      "education_reform",
+      "emergency_tax",
+      "church_policy",
+      "internal_security",
+      "industrial_plan"
+    ],
+    "items": [
+      {
+        "key": "land_reform",
+        "name": "Земельная реформа",
+        "description": "Передел помещичьих земель в пользу крестьянских общин: рост поддержки деревни, но нагрузка на казну.",
+        "icon": "delapouite/wheelbarrow",
+        "money_cost": 140,
+        "mana_cost": 0,
+        "modes": [
+          "law"
+        ],
+        "decree_allowed": false,
+        "law_required": true,
+        "unconstitutional_risk": 0.0,
+        "review_turns": 0,
+        "effects": {
+          "support": {
+            "people": {
+              "peasants": 10,
+              "workers": 4,
+              "intelligentsia": 2,
+              "officials": -2
+            },
+            "institutions": {
+              "supreme_council": 2,
+              "government": 1,
+              "court": 1
+            }
+          },
+          "rules": {
+            "birth_rate_bonus": 0.002
+          }
+        }
+      },
+      {
+        "key": "constitution_charter",
+        "name": "Конституционная хартия",
+        "description": "Расширяет права парламента и выборных институтов; требует долгой законодательной процедуры.",
+        "icon": "lorc/law-star",
+        "money_cost": 0,
+        "mana_cost": 45,
+        "modes": [
+          "law"
+        ],
+        "decree_allowed": false,
+        "law_required": true,
+        "unconstitutional_risk": 0.0,
+        "review_turns": 0,
+        "effects": {
+          "support": {
+            "people": {
+              "intelligentsia": 8,
+              "officials": 5,
+              "peasants": 2
+            },
+            "institutions": {
+              "supreme_council": 5,
+              "government": -2,
+              "court": 4
+            }
+          },
+          "rules": {
+            "income_percent": 0.02
+          }
+        }
+      },
+      {
+        "key": "martial_law",
+        "name": "Военное положение",
+        "description": "Чрезвычайные полномочия армии и военных судов; быстро наводит порядок, но отталкивает общество.",
+        "icon": "lorc/riot-shield",
+        "money_cost": 180,
+        "mana_cost": 20,
+        "modes": [
+          "decree"
+        ],
+        "decree_allowed": true,
+        "law_required": false,
+        "unconstitutional_risk": 0.0,
+        "review_turns": 0,
+        "effects": {
+          "support": {
+            "people": {
+              "military": 10,
+              "officials": 4,
+              "workers": -8,
+              "peasants": -4,
+              "intelligentsia": -6
+            },
+            "institutions": {
+              "supreme_council": -5,
+              "court": -3,
+              "army": 3
+            }
+          },
+          "rules": {
+            "army_power_percent": 0.05
+          }
+        }
+      },
+      {
+        "key": "press_censorship",
+        "name": "Цензура печати",
+        "description": "Ограничивает газеты и телеграф; регулируется законом о печати, поэтому указ может быть оспорен в суде.",
+        "icon": "delapouite/megaphone",
+        "money_cost": 90,
+        "mana_cost": 15,
+        "modes": [
+          "decree",
+          "law"
+        ],
+        "decree_allowed": true,
+        "law_required": false,
+        "unconstitutional_risk": 0.45,
+        "review_turns": 4,
+        "effects": {
+          "support": {
+            "people": {
+              "intelligentsia": -8,
+              "workers": -3,
+              "officials": 5
+            },
+            "institutions": {
+              "government": 2,
+              "supreme_council": -3,
+              "court": -2
+            }
+          },
+          "rules": {
+            "stability_per_turn": 1
+          }
+        }
+      },
+      {
+        "key": "labor_charter",
+        "name": "Рабочая хартия",
+        "description": "Вводит восьмичасовой день и фабричные инспекции; улучшает положение рабочих, но раздражает чиновников.",
+        "icon": "lorc/lever",
+        "money_cost": 120,
+        "mana_cost": 0,
+        "modes": [
+          "decree",
+          "law"
+        ],
+        "decree_allowed": true,
+        "law_required": false,
+        "unconstitutional_risk": 0.35,
+        "review_turns": 6,
+        "effects": {
+          "support": {
+            "people": {
+              "workers": 10,
+              "peasants": 3,
+              "officials": -3
+            },
+            "institutions": {
+              "supreme_council": 2,
+              "government": 2
+            }
+          },
+          "rules": {
+            "expense_reduction": 0.02,
+            "income_percent": 0.02
+          }
+        }
+      },
+      {
+        "key": "education_reform",
+        "name": "Школьная реформа",
+        "description": "Всеобщее начальное образование и учительские семинарии: долгий закон, укрепляющий интеллигенцию и институты.",
+        "icon": "lord-berandas/diagram",
+        "money_cost": 160,
+        "mana_cost": 0,
+        "modes": [
+          "law"
+        ],
+        "decree_allowed": false,
+        "law_required": true,
+        "unconstitutional_risk": 0.0,
+        "review_turns": 0,
+        "effects": {
+          "support": {
+            "people": {
+              "intelligentsia": 10,
+              "workers": 3,
+              "peasants": 2,
+              "clergy": 2,
+              "officials": 2
+            },
+            "institutions": {
+              "supreme_council": 3,
+              "government": 2,
+              "court": 1
+            }
+          },
+          "rules": {
+            "birth_rate_bonus": 0.001
+          }
+        }
+      },
+      {
+        "key": "emergency_tax",
+        "name": "Чрезвычайный сбор",
+        "description": "Разовый военный сбор с городов и деревень; пополняет казну, но вызывает широкое недовольство.",
+        "icon": "delapouite/gold-mine",
+        "money_cost": 60,
+        "mana_cost": 10,
+        "modes": [
+          "decree",
+          "law"
+        ],
+        "decree_allowed": true,
+        "law_required": false,
+        "unconstitutional_risk": 0.55,
+        "review_turns": 3,
+        "effects": {
+          "support": {
+            "people": {
+              "workers": -6,
+              "peasants": -8,
+              "intelligentsia": -5,
+              "officials": 2
+            },
+            "institutions": {
+              "supreme_council": -4,
+              "court": -2,
+              "government": 3
+            }
+          },
+          "rules": {
+            "income_percent": 0.08
+          }
+        }
+      },
+      {
+        "key": "church_policy",
+        "name": "Соглашение с Синодом",
+        "description": "Закрепляет права Синода и церковные школы; регулируется церковным законом, указ несёт судебный риск.",
+        "icon": "lorc/gothic-cross",
+        "money_cost": 110,
+        "mana_cost": 20,
+        "modes": [
+          "decree",
+          "law"
+        ],
+        "decree_allowed": true,
+        "law_required": false,
+        "unconstitutional_risk": 0.3,
+        "review_turns": 5,
+        "effects": {
+          "support": {
+            "people": {
+              "clergy": 10,
+              "peasants": 3,
+              "intelligentsia": -4
+            },
+            "institutions": {
+              "synod": 6,
+              "court": 1
+            }
+          },
+          "rules": {
+            "mana_regen": 1
+          }
+        }
+      },
+      {
+        "key": "internal_security",
+        "name": "Реорганизация охраны",
+        "description": "Усиливает полицию и внутреннюю стражу; укрепляет аппарат, но давит на рабочих и интеллигенцию.",
+        "icon": "delapouite/arrest",
+        "money_cost": 130,
+        "mana_cost": 10,
+        "modes": [
+          "decree"
+        ],
+        "decree_allowed": true,
+        "law_required": false,
+        "unconstitutional_risk": 0.0,
+        "review_turns": 0,
+        "effects": {
+          "support": {
+            "people": {
+              "officials": 6,
+              "military": 3,
+              "workers": -5,
+              "intelligentsia": -4
+            },
+            "institutions": {
+              "government": 2,
+              "supreme_council": -2
+            }
+          },
+          "rules": {
+            "expense_reduction": 0.02
+          }
+        }
+      },
+      {
+        "key": "industrial_plan",
+        "name": "Индустриальный план",
+        "description": "Государственные заказы заводам и строительство железных дорог; регулируется законом и может быть отменено судом.",
+        "icon": "delapouite/factory",
+        "money_cost": 150,
+        "mana_cost": 0,
+        "modes": [
+          "decree",
+          "law"
+        ],
+        "decree_allowed": true,
+        "law_required": false,
+        "unconstitutional_risk": 0.4,
+        "review_turns": 4,
+        "effects": {
+          "support": {
+            "people": {
+              "workers": 6,
+              "intelligentsia": 2,
+              "officials": 2,
+              "peasants": -2
+            },
+            "institutions": {
+              "government": 2,
+              "supreme_council": 1
+            }
+          },
+          "rules": {
+            "income_percent": 0.04
+          }
+        }
+      }
+    ]
+  },
+  "court": {
+    "review_turns_default": 5,
+    "review_turns_min": 1,
+    "review_turns_max": 12,
+    "decision_salt": "imperial-court",
+    "decision_precision": 1000000,
+    "risk_min": 0.0,
+    "risk_max": 1.0,
+    "overturn_money_penalty": 35,
+    "overturn_support": {
+      "people": {
+        "workers": -2,
+        "peasants": -2,
+        "intelligentsia": 2,
+        "officials": -1
+      },
+      "institutions": {
+        "supreme_council": -2,
+        "government": -2,
+        "court": 3
+      }
+    },
+    "status_labels": {
+      "active_decree": "Указ действует",
+      "active_law": "Закон действует",
+      "on_review": "На проверке в суде",
+      "overturned": "Отменён судом"
+    },
+    "decision_texts": {
+      "scheduled": "Указ «{name}» поступил в Верховный Суд; решение через {turns} х.",
+      "upheld": "Верховный Суд подтвердил соответствие указа «{name}» закону.",
+      "overturned": "Верховный Суд признал указ «{name}» незаконным и отменил его."
+    }
+  },
+  "coup": {
+    "extreme_discontent": 75,
+    "trigger_margin": 0,
+    "probability": {
+      "base": 0.18,
+      "discontent_weight": 0.32,
+      "funding_key": "internal_affairs",
+      "funding_min": 0,
+      "funding_max": 3,
+      "funding_weight": -0.18,
+      "other_support_weight": -0.25,
+      "min": 0.02,
+      "max": 0.9
+    },
+    "other_support_weights": {
+      "workers": 0.2,
+      "peasants": 0.25,
+      "intelligentsia": 0.15,
+      "military": 0.2,
+      "clergy": 0.1,
+      "officials": 0.1
+    },
+    "success": {
+      "message_key": "coup_success",
+      "support": {
+        "people": {
+          "workers": 5,
+          "peasants": -5,
+          "intelligentsia": -2,
+          "military": 3,
+          "clergy": -2,
+          "officials": -8
+        },
+        "institutions": {
+          "supreme_council": -10,
+          "government": -15,
+          "army": -5,
+          "synod": 0,
+          "court": -5
+        }
+      },
+      "rules": {
+        "income_percent": -0.05,
+        "expense_reduction": -0.03
+      }
+    },
+    "failure": {
+      "message_key": "coup_failed",
+      "support": {
+        "people": {
+          "workers": -6,
+          "peasants": 2,
+          "intelligentsia": 3,
+          "military": 2,
+          "clergy": 1,
+          "officials": 5
+        },
+        "institutions": {
+          "supreme_council": 4,
+          "government": 5,
+          "army": 2,
+          "synod": 1,
+          "court": 3
+        }
+      },
+      "rules": {
+        "income_percent": 0.02
+      }
+    }
+  },
+  "reasons": {
+    "no_game": "Нет активной партии.",
+    "unknown_action": "Неизвестное политическое действие.",
+    "not_enough_gold": "Не хватает золота: нужно {cost}.",
+    "not_enough_mana": "Не хватает маны: нужно {cost}.",
+    "law_only": "Это действие можно провести только законом.",
+    "decree_not_allowed": "Указ не может вводить это действие.",
+    "mode_not_allowed": "Этот режим принятия недопустим для действия.",
+    "already_active": "Это действие уже действует.",
+    "on_review": "Указ уже находится на проверке в Верховном Суде.",
+    "overturned": "Указ отменён Верховным Судом.",
+    "invalid_mode": "Неизвестный режим принятия акта."
+  },
+  "messages": {
+    "decree_enacted": "Указ «{name}» подписан и вступил в силу.",
+    "law_enacted": "Закон «{name}» принят и вступил в силу.",
+    "decree_review_scheduled": "Указ «{name}» передан в Верховный Суд; проверка через {turns} х.",
+    "court_upheld": "Верховный Суд подтвердил законность указа «{name}».",
+    "court_overturned": "Верховный Суд признал указ «{name}» незаконным и отменил его.",
+    "court_penalty": "Последствия отмены: казна −{money} золота.",
+    "support_changed": "{label}: {before} → {after} ({delta}).",
+    "four_year_review": "Плановый пересмотр поддержки институтов: {summary}.",
+    "coup_triggered": "Недовольство фракции «{faction}» достигло предела — попытка переворота.",
+    "coup_success": "Переворот удался: {faction} захватила власть.",
+    "coup_failed": "Переворот провалился: {faction} потерпела поражение."
+  }
+}

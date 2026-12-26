@@ -1,0 +1,203 @@
+# Architecture (page 2 of 2)
+Previous: [ARCHITECTURE.md](ARCHITECTURE.md)
+
+## Internal Dependencies (continued)
+- `tests/test_politics_court.py` -> `game/politics/__init__.py`
+- `tests/test_politics_court.py` -> `game/politics/actions.py`
+- `tests/test_politics_discontent.py` -> `game/army/units.py`
+- `tests/test_politics_discontent.py` -> `game/campaign/state/__init__.py`
+- `tests/test_politics_discontent.py` -> `game/politics/actions.py`
+- `tests/test_politics_discontent.py` -> `game/politics/factions/state.py`
+- `tests/test_politics_enactment.py` -> `game/campaign/spells.py`
+- `tests/test_politics_enactment.py` -> `game/campaign/state/__init__.py`
+- `tests/test_politics_enactment.py` -> `game/core/content.py`
+- `tests/test_politics_enactment.py` -> `game/politics/actions.py`
+- `tests/test_politics_enactment.py` -> `game/society/__init__.py`
+- `tests/test_politics_factions.py` -> `game/politics/__init__.py`
+- `tests/test_politics_factions.py` -> `game/politics/actions.py`
+- `tests/test_politics_factions.py` -> `game/politics/factions/__init__.py`
+- `tests/test_politics_factions.py` -> `game/politics/factions/catalog.py`
+- `tests/test_politics_overview_ui.py` -> `game/campaign/state/__init__.py`
+- `tests/test_politics_overview_ui.py` -> `game/campaign/story.py`
+- `tests/test_politics_overview_ui.py` -> `game/config.py`
+- `tests/test_politics_overview_ui.py` -> `game/core/content.py`
+- `tests/test_politics_overview_ui.py` -> `game/politics/__init__.py`
+- `tests/test_politics_overview_ui.py` -> `game/politics/actions.py`
+- `tests/test_politics_overview_ui.py` -> `game/presentation/__init__.py`
+- `tests/test_politics_overview_ui.py` -> `game/screens/politics/support/screen.py`
+- `tests/test_politics_support.py` -> `game/campaign/state/__init__.py`
+- `tests/test_politics_support.py` -> `game/core/content.py`
+- `tests/test_politics_support.py` -> `game/politics/__init__.py`
+- `tests/test_politics_support.py` -> `game/politics/actions.py`
+- `tests/test_politics_support_ui.py` -> `game/config.py`
+- `tests/test_politics_support_ui.py` -> `game/core/content.py`
+- `tests/test_politics_support_ui.py` -> `game/politics/actions.py`
+- `tests/test_politics_support_ui.py` -> `game/presentation/__init__.py`
+- `tests/test_politics_support_ui.py` -> `game/screens/politics/support/screen.py`
+- `tests/test_politics_ui.py` -> `game/config.py`
+- `tests/test_politics_ui.py` -> `game/core/content.py`
+- `tests/test_politics_ui.py` -> `game/politics/actions.py`
+- `tests/test_politics_ui.py` -> `game/presentation/__init__.py`
+- `tests/test_projects.py` -> `game/__init__.py`
+- `tests/test_projects.py` -> `game/army/units.py`
+- `tests/test_projects.py` -> `game/presentation/__init__.py`
+- `tests/test_projects_recruit_quantity.py` -> `game/__init__.py`
+- `tests/test_projects_recruit_quantity.py` -> `game/army/units.py`
+- `tests/test_projects_recruit_quantity.py` -> `game/politics/__init__.py`
+- `tests/test_projects_recruit_quantity.py` -> `game/politics/projects/__init__.py`
+- `tests/test_saves.py` -> `game/core/settings.py`
+- `tests/test_saves.py` -> `game/core/storage.py`
+- `tests/test_state.py` -> `game/__init__.py`
+- `tests/test_story.py` -> `game/__init__.py`
+- `tests/test_strategy.py` -> `game/agents/ai.py`
+- `tests/test_text_fit.py` -> `game/__init__.py`
+- `tests/test_text_fit.py` -> `game/campaign/spells.py`
+- `tests/test_ui_buttons.py` -> `game/__init__.py`
+- `tests/test_ui_buttons.py` -> `game/politics/laws/__init__.py`
+- `tests/test_ui_buttons.py` -> `game/screens/politics/laws/__init__.py`
+- `tests/test_validation.py` -> `game/core/validation.py`
+
+## External Imports
+
+- `game/__init__.py` -> __future__, collections.abc, importlib, importlib.abc, importlib.util, sys, types
+- `game/agents/ai.py` -> __future__, dataclasses, typing
+- `game/agents/diplomacy.py` -> __future__, dataclasses, typing
+- `game/agents/fsm.py` -> __future__, collections.abc, dataclasses, math, typing
+- `game/app.py` -> __future__
+- `game/army/military/__init__.py` -> __future__
+- `game/army/military/catalog.py` -> __future__, collections.abc, typing
+- `game/army/military/models.py` -> __future__, collections.abc, dataclasses, typing
+- `game/army/military/operations.py` -> __future__, collections.abc, typing
+- `game/army/military/runtime.py` -> __future__, collections, collections.abc, math, typing
+- `game/army/units.py` -> __future__, dataclasses, typing
+- `game/campaign/saves.py` -> __future__, dataclasses, datetime, json, math, pathlib, re
+- `game/campaign/spells.py` -> __future__, dataclasses, typing
+- `game/campaign/state/__init__.py` -> __future__, dataclasses
+- `game/campaign/state/actions.py` -> __future__, collections.abc
+- `game/campaign/state/base.py` -> __future__, dataclasses, math, typing
+- `game/campaign/state/models.py` -> __future__, dataclasses, math, typing
+- `game/campaign/state/serialization.py` -> __future__, typing
+- `game/campaign/story.py` -> __future__, dataclasses, typing
+- `game/config.py` -> __future__
+- `game/core/content.py` -> __future__, collections.abc, copy, json, logging, os, pathlib, typing
+- `game/core/settings.py` -> __future__, dataclasses, json, pathlib
+- `game/core/storage.py` -> __future__, json, os, pathlib, typing
+- `game/core/validation.py` -> __future__, collections.abc, math, typing
+- `game/map_audit.py` -> __future__
+- `game/mapping/audit.py` -> __future__, dataclasses, json, math, pygame
+- `game/mapping/map_labels.py` -> __future__, collections.abc, dataclasses, pygame
+- `game/mapping/mapview/__init__.py` -> __future__
+- `game/mapping/mapview/core.py` -> __future__, collections.abc, pygame
+- `game/mapping/mapview/geometry.py` -> __future__, functools, itertools, math, pygame
+- `game/mapping/mapview/scene.py` -> __future__, math, pygame
+- `game/politics/actions.py` -> __future__, collections.abc, dataclasses, hashlib, typing
+- `game/politics/decisions.py` -> __future__, dataclasses, typing
+- `game/politics/factions/catalog.py` -> __future__, collections.abc, dataclasses, typing
+- `game/politics/factions/coup.py` -> __future__, collections.abc, dataclasses, hashlib, typing
+- `game/politics/factions/state.py` -> __future__, collections.abc
+- `game/politics/institutions.py` -> __future__, collections.abc, dataclasses, typing
+- `game/politics/laws/__init__.py` -> __future__
+- `game/politics/laws/catalog.py` -> __future__, collections.abc, dataclasses, typing
+- `game/politics/laws/consequences.py` -> __future__, collections.abc, dataclasses, typing
+- `game/politics/laws/effects.py` -> __future__, collections.abc, typing
+- `game/politics/laws/state.py` -> __future__, collections.abc, typing
+- `game/politics/projects/__init__.py` -> __future__
+- `game/politics/projects/catalog.py` -> __future__, collections.abc, dataclasses, typing
+- `game/politics/projects/inflation.py` -> __future__, typing
+- `game/politics/projects/operations.py` -> __future__, collections.abc, typing
+- `game/politics/strategy.py` -> __future__, typing
+- `game/presentation/app.py` -> __future__, collections.abc, os, pygame
+- `game/presentation/asset_tables.py` -> __future__
+- `game/presentation/assets.py` -> __future__, pathlib, pygame
+- `game/presentation/ui/__init__.py` -> __future__, game.presentation.ui.data
+- `game/presentation/ui/drawing.py` -> __future__, game.presentation.ui.data, pygame
+- `game/presentation/ui/text.py` -> __future__, pygame, typing
+- `game/presentation/ui/widgets.py` -> __future__, pygame, typing
+- `game/screens/__init__.py` -> __future__
+- `game/screens/command/magic.py` -> __future__, pygame
+- `game/screens/command/military/__init__.py` -> __future__
+- `game/screens/command/military/base.py` -> __future__, pygame
+- `game/screens/command/military/draw.py` -> __future__, pygame
+- `game/screens/command/military/events.py` -> __future__, pygame
+- `game/screens/command/military/layout.py` -> __future__, pygame
+- `game/screens/command/strategy.py` -> __future__, pygame
+- `game/screens/command/world.py` -> __future__, pygame
+- `game/screens/core/base.py` -> __future__, pygame
+- `game/screens/core/main_menu.py` -> __future__, pygame
+- `game/screens/core/map_screen/__init__.py` -> __future__
+- `game/screens/core/map_screen/base.py` -> __future__, pygame
+- `game/screens/core/map_screen/map_view.py` -> __future__, pygame
+- `game/screens/core/map_screen/side.py` -> __future__, pygame
+- `game/screens/core/saves.py` -> __future__, pygame
+- `game/screens/narrative/demography.py` -> __future__, pygame
+- `game/screens/narrative/story.py` -> __future__, collections.abc, pygame
+- `game/screens/politics/council.py` -> __future__, pygame
+- `game/screens/politics/decisions.py` -> __future__, pygame
+- `game/screens/politics/diplomacy.py` -> __future__, pygame
+- `game/screens/politics/laws/__init__.py` -> __future__
+- `game/screens/politics/laws/base.py` -> __future__, pygame
+- `game/screens/politics/laws/draw.py` -> __future__, pygame
+- `game/screens/politics/laws/events.py` -> __future__, pygame
+- `game/screens/politics/nations.py` -> __future__, pygame
+- `game/screens/politics/support/__init__.py` -> __future__
+- `game/screens/politics/support/screen.py` -> __future__, math, pygame
+- `game/screens/realm/army.py` -> __future__, pygame
+- `game/screens/realm/court.py` -> __future__, pygame
+- `game/screens/realm/economy.py` -> __future__, pygame
+- `game/screens/realm/institutions.py` -> __future__, pygame
+- `game/screens/realm/projects/__init__.py` -> __future__
+- `game/screens/realm/projects/base.py` -> __future__, pygame
+- `game/screens/realm/projects/draw.py` -> __future__, pygame
+- `game/screens/realm/projects/events.py` -> __future__, pygame
+- `game/society/demography.py` -> __future__, collections.abc
+- `game/society/demography_catalog.py` -> __future__, collections.abc, dataclasses, typing
+- `game/society/demography_core.py` -> __future__, collections.abc, dataclasses, math, typing
+- `game/society/demography_profile.py` -> __future__, collections.abc, typing
+- `game/world/mapdata.py` -> __future__, typing
+- `game/world/nations.py` -> __future__, dataclasses, typing
+- `game/world/rules.py` -> __future__, dataclasses, typing
+- `game/world/settlements.py` -> __future__, dataclasses, typing
+- `main.py` -> __future__, pygame
+- `tests/conftest.py` -> __future__, os, pygame, pytest
+- `tests/test_ai.py` -> __future__, game.state
+- `tests/test_app_flow.py` -> __future__, dataclasses, game.saves, game.state, os, pygame, pytest
+- `tests/test_army_screen.py` -> __future__, copy, json, pathlib, pygame, pytest
+- `tests/test_assets.py` -> __future__, game.nations, pygame, pytest
+- `tests/test_config_integration.py` -> __future__, json, os, pathlib, subprocess, sys
+- `tests/test_content.py` -> __future__, json, pathlib, pytest
+- `tests/test_data_driven.py` -> __future__, ast, json, os, pathlib, shutil, subprocess, sys
+- `tests/test_decisions.py` -> __future__, dataclasses, game.decisions, game.state
+- `tests/test_demography.py` -> __future__, copy, game.demography, game.institutions, game.military, game.projects, game.state, pygame, pytest
+- `tests/test_diplomacy.py` -> __future__, game.diplomacy, game.state
+- `tests/test_fsm.py` -> __future__, copy, game.state, json
+- `tests/test_inflation.py` -> __future__, copy, game.projects, game.state, pytest
+- `tests/test_institutions.py` -> __future__, copy, game.institutions, game.nations, game.state, json, pathlib, pygame, tempfile
+- `tests/test_laws.py` -> __future__, copy, game.state, json, pathlib, pygame, pytest
+- `tests/test_magic.py` -> __future__, copy, game.state, pytest
+- `tests/test_map_audit.py` -> __future__, json, types
+- `tests/test_map_features.py` -> __future__, game.nations, game.state, json, pathlib, pygame, pytest
+- `tests/test_military.py` -> __future__, copy, game.military, game.saves, game.state, pygame, pytest
+- `tests/test_ministries.py` -> __future__, copy, dataclasses, game.decisions, game.institutions, game.state, pygame, pytest
+- `tests/test_nations.py` -> __future__, game.nations, game.state, pytest
+- `tests/test_package_layout.py` -> __future__, importlib, pathlib, subprocess, sys
+- `tests/test_paid_content.py` -> __future__, collections, game.decisions, game.projects, game.state, game.strategy, json, pathlib, pytest
+- `tests/test_politics.py` -> __future__, copy, json, pytest
+- `tests/test_politics_coup.py` -> __future__, dataclasses, pytest
+- `tests/test_politics_court.py` -> __future__, copy, pytest
+- `tests/test_politics_discontent.py` -> __future__, copy, pytest
+- `tests/test_politics_enactment.py` -> __future__, copy, dataclasses, pytest
+- `tests/test_politics_factions.py` -> __future__, copy, pytest
+- `tests/test_politics_overview_ui.py` -> __future__, copy, pygame, pytest
+- `tests/test_politics_support.py` -> __future__, copy, pytest
+- `tests/test_politics_support_ui.py` -> __future__, pygame
+- `tests/test_politics_ui.py` -> __future__
+- `tests/test_projects.py` -> __future__, copy, game.nations, game.projects, game.state, pygame, pytest
+- `tests/test_projects_recruit_quantity.py` -> __future__, pygame
+- `tests/test_saves.py` -> __future__, game.saves, game.state, json, pytest
+- `tests/test_state.py` -> __future__, game.state, pytest
+- `tests/test_story.py` -> __future__, dataclasses, game.nations, game.state, game.story, pathlib, pygame
+- `tests/test_strategy.py` -> __future__, game.state, game.strategy, pytest
+- `tests/test_text_fit.py` -> __future__, game.nations, game.projects, game.state, pygame
+- `tests/test_ui_buttons.py` -> __future__, game.nations, game.projects, game.story
+- `tests/test_validation.py` -> __future__, math, pytest
+

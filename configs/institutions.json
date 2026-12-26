@@ -1,0 +1,812 @@
+{
+  "screen": {
+    "title": "Ведомства",
+    "header": "Ведомства Империи",
+    "subtitle": "Ключевые органы власти и управления",
+    "summary_title": "Назначение",
+    "state_hint": "Ход {turn} · {date} · {nation} · содержание ведомств: −{ministry_upkeep} · экономия: +{saving}",
+    "scroll_hint": "Колесо мыши — прокрутка · финансирование — кнопками «−» и «+» на карточках",
+    "empty": "В этом ведомстве пока нет сведений.",
+    "no_game": "Нет активной партии."
+  },
+  "funding": {
+    "min_level": 0,
+    "max_level": 3,
+    "initial_level": 1,
+    "step_min": 1,
+    "step_max": 3,
+    "step_default": 1,
+    "max_expense_reduction": 0.5,
+    "mana_per_wellbeing": 0.25,
+    "mana_per_prestige": 0.25,
+    "effect_order": [
+      "army_power_bonus",
+      "wellbeing",
+      "prestige",
+      "expense_reduction"
+    ],
+    "effect_labels": {
+      "army_power_bonus": "Сила армии",
+      "wellbeing": "Благополучие",
+      "prestige": "Престиж",
+      "expense_reduction": "Экономия расходов"
+    },
+    "effect_formats": {
+      "army_power_bonus": "{label} +{percent}%",
+      "wellbeing": "{label} +{value}",
+      "prestige": "{label} +{value}",
+      "expense_reduction": "{label} +{percent}%"
+    },
+    "effects_separator": " · ",
+    "funding_label": "Финансирование",
+    "effect_label": "Эффект",
+    "level_format": "Уровень {level} из {max_level}",
+    "upkeep_format": "−{cost} зол./ход",
+    "funded_format": "{level}/{max_level} · −{cost} зол./ход",
+    "free_label": "не финансируется",
+    "no_effect_label": "нет эффекта",
+    "decrease_label": "− Уменьшить",
+    "increase_label": "+ Увеличить",
+    "step_cost_format": "Шаг: {cost}",
+    "step_label": "Шаг финансирования",
+    "step_placeholder": "1"
+  },
+  "initial_tab": "supreme_council",
+  "tabs": [
+    {
+      "key": "supreme_council",
+      "title": "Верховный Совет",
+      "subtitle": "Двухпалатный парламент: Рейхстаг и Рейхсрат",
+      "icon": "lorc/capitol",
+      "summary": "Верховный Совет — двухпалатный парламент Империи. Рейхстаг представляет народ, Рейхсрат — провинции; вместе они утверждают бюджет, налоги и законы.",
+      "groups": [
+        {
+          "title": "Палаты парламента",
+          "description": "Рейхстаг и Рейхсрат заседают раздельно; закон вступает в силу после согласования обеих палат.",
+          "columns": 2,
+          "cards": [
+            {
+              "key": "reichstag",
+              "name": "Рейхстаг",
+              "subtitle": "Нижняя палата · народное представительство",
+              "icon": "delapouite/congress",
+              "description": "Избирается всеобщим голосованием на четыре года. Утверждает бюджет и налоги, принимает имперские законы и контролирует правительство.",
+              "facts": [
+                {
+                  "label": "Состав",
+                  "value": "397 депутатов"
+                },
+                {
+                  "label": "Сессия",
+                  "value": "Ход {turn} · {date}"
+                },
+                {
+                  "label": "Ведение",
+                  "value": "Бюджет, налоги, законы"
+                }
+              ],
+              "funding": {
+                "upkeep": 4,
+                "effects": {
+                  "prestige": 1
+                }
+              }
+            },
+            {
+              "key": "reichsrat",
+              "name": "Рейхсрат",
+              "subtitle": "Верхняя палата · представительство провинций",
+              "icon": "delapouite/ancient-columns",
+              "description": "Представляет провинции и земли Империи. Рассматривает законы Рейхстага, защищает местные права и налагает отлагательное вето.",
+              "facts": [
+                {
+                  "label": "Состав",
+                  "value": "68 представителей"
+                },
+                {
+                  "label": "Сессия",
+                  "value": "Ход {turn} · {date}"
+                },
+                {
+                  "label": "Ведение",
+                  "value": "Провинции и вето"
+                }
+              ],
+              "funding": {
+                "upkeep": 3,
+                "effects": {
+                  "prestige": 1,
+                  "wellbeing": 1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "government",
+      "title": "Правительство",
+      "subtitle": "Республиканские и провинциальные министерства",
+      "icon": "delapouite/modern-city",
+      "summary": "Правительство Его Императорского Величества проводит законы и волю монарха в жизнь. Республиканские министерства ведают обороной, внешней политикой, инфраструктурой и промышленностью, провинциальные — повседневным управлением на местах.",
+      "groups": [
+        {
+          "title": "Республиканские министерства",
+          "description": "Общеимперские ведомства отвечают за армию, дипломатию, дороги и военную промышленность.",
+          "columns": 2,
+          "cards": [
+            {
+              "key": "defense",
+              "name": "Министерство обороны",
+              "subtitle": "Армия, гарнизоны и мобилизация",
+              "icon": "skoll/lee-enfield",
+              "description": "Ведает вооружёнными силами Империи, призывом, снабжением фронта и работой Генерального штаба. Готовит гарнизоны и резервы к новым кампаниям.",
+              "facts": [
+                {
+                  "label": "Армия",
+                  "value": "{army} силы"
+                },
+                {
+                  "label": "Содержание",
+                  "value": "−{upkeep} зол./ход"
+                },
+                {
+                  "label": "Резерв",
+                  "value": "{manpower} чел."
+                }
+              ],
+              "funding": {
+                "upkeep": 8,
+                "effects": {
+                  "army_power_bonus": 0.04,
+                  "prestige": 1
+                }
+              },
+              "action": "military",
+              "action_label": "Открыть конструктор"
+            },
+            {
+              "key": "foreign_affairs",
+              "name": "Министерство иностранных дел",
+              "subtitle": "Посольства, договоры и границы",
+              "icon": "delapouite/medieval-pavilion",
+              "description": "Ведёт сношения с державами Европы, заключает торговые пакты и перемирия, собирает сведения о замыслах соседей.",
+              "facts": [
+                {
+                  "label": "Державы",
+                  "value": "{foreign_count} в Европе"
+                },
+                {
+                  "label": "Договоры",
+                  "value": "{trade_pact_count} торговых"
+                },
+                {
+                  "label": "Курс",
+                  "value": "Цель: {diplomacy_target}"
+                }
+              ],
+              "funding": {
+                "upkeep": 6,
+                "effects": {
+                  "prestige": 2
+                }
+              }
+            },
+            {
+              "key": "infrastructure",
+              "name": "Министерство инфраструктуры",
+              "subtitle": "Дороги, железные дороги и связь",
+              "icon": "delapouite/road",
+              "description": "Строит и содержит дороги, мосты, порты и телеграф. От путей сообщения зависят доходы провинций и скорость переброски войск.",
+              "facts": [
+                {
+                  "label": "Провинции",
+                  "value": "{provinces}"
+                },
+                {
+                  "label": "Стройки",
+                  "value": "{construction_count} участков"
+                },
+                {
+                  "label": "Столица",
+                  "value": "{capital}"
+                }
+              ],
+              "funding": {
+                "upkeep": 5,
+                "effects": {
+                  "wellbeing": 1,
+                  "expense_reduction": 0.03
+                }
+              }
+            },
+            {
+              "key": "industry",
+              "name": "Министерство тяжёлой и оружейной промышленности",
+              "subtitle": "Тяжёлая индустрия и военные заводы",
+              "icon": "delapouite/factory",
+              "description": "Управляет рудниками, металлургией, оружейными и танковыми заводами. Обеспечивает армию техникой и боеприпасами.",
+              "facts": [
+                {
+                  "label": "Армия",
+                  "value": "{army} силы"
+                },
+                {
+                  "label": "Заказы штаба",
+                  "value": "{strategy_count}"
+                },
+                {
+                  "label": "Резерв",
+                  "value": "{manpower} чел."
+                }
+              ],
+              "funding": {
+                "upkeep": 6,
+                "effects": {
+                  "army_power_bonus": 0.04,
+                  "expense_reduction": 0.01
+                }
+              }
+            }
+          ]
+        },
+        {
+          "title": "Провинциальные министерства",
+          "description": "Ведомства повседневного управления действуют через провинциальные управы и земские учреждения.",
+          "columns": 2,
+          "cards": [
+            {
+              "key": "internal_affairs",
+              "name": "Министерство внутренних дел",
+              "subtitle": "Порядок, полиция и местное управление",
+              "icon": "delapouite/police-officer-head",
+              "description": "Отвечает за общественный порядок, полицию, паспортный режим и надзор за провинциальными управами. Гасит волнения и готовит резервы для армии.",
+              "facts": [
+                {
+                  "label": "Провинции",
+                  "value": "{provinces}"
+                },
+                {
+                  "label": "Резерв",
+                  "value": "{manpower} чел."
+                },
+                {
+                  "label": "Опора",
+                  "value": "Полиция и управы"
+                }
+              ],
+              "funding": {
+                "upkeep": 5,
+                "effects": {
+                  "wellbeing": 1,
+                  "prestige": 1
+                }
+              }
+            },
+            {
+              "key": "justice",
+              "name": "Министерство юстиции",
+              "subtitle": "Суды, тюрьмы и исполнение законов",
+              "icon": "delapouite/banging-gavel",
+              "description": "Организует суды и места заключения, готовит законопроекты и исполняет судебные решения. Связующее звено между правительством и Верховным Судом.",
+              "facts": [
+                {
+                  "label": "Ведение",
+                  "value": "Суды и тюрьмы"
+                },
+                {
+                  "label": "Надзор",
+                  "value": "Исполнение законов"
+                },
+                {
+                  "label": "Связь",
+                  "value": "Верховный Суд"
+                }
+              ],
+              "funding": {
+                "upkeep": 4,
+                "effects": {
+                  "prestige": 1,
+                  "expense_reduction": 0.01
+                }
+              }
+            },
+            {
+              "key": "finance",
+              "name": "Министерство финансов",
+              "subtitle": "Казна, налоги и бюджет",
+              "icon": "delapouite/bank",
+              "description": "Составляет роспись доходов и расходов, собирает налоги и размещает военные займы. Следит, чтобы содержание армии не истощило казну.",
+              "facts": [
+                {
+                  "label": "Казна",
+                  "value": "{money} зол."
+                },
+                {
+                  "label": "Доход",
+                  "value": "+{income} / ход"
+                },
+                {
+                  "label": "Налог",
+                  "value": "{tax_percent} %"
+                }
+              ],
+              "funding": {
+                "upkeep": 5,
+                "effects": {
+                  "prestige": 1,
+                  "expense_reduction": 0.03
+                }
+              }
+            },
+            {
+              "key": "healthcare",
+              "name": "Министерство здравоохранения",
+              "subtitle": "Госпитали, санитария и эпидемии",
+              "icon": "delapouite/hospital",
+              "description": "Содержит больницы, лазареты и санитарные отряды, борется с эпидемиями в городах и прифронтовой полосе. Заботится о раненых солдатах.",
+              "facts": [
+                {
+                  "label": "Сеть",
+                  "value": "Госпитали и лазареты"
+                },
+                {
+                  "label": "Задача",
+                  "value": "Санитария и эпидемии"
+                },
+                {
+                  "label": "Опора",
+                  "value": "Военная медицина"
+                }
+              ],
+              "funding": {
+                "upkeep": 5,
+                "effects": {
+                  "wellbeing": 2
+                }
+              },
+              "stats": [
+                {
+                  "label": "Рождаемость",
+                  "value": "{birth_rate}"
+                },
+                {
+                  "label": "Смертность",
+                  "value": "{death_rate}"
+                },
+                {
+                  "label": "Естественное движение",
+                  "value": "{natural_growth}"
+                },
+                {
+                  "label": "Сила и чемпионы",
+                  "value": "{strong_and_champions}"
+                },
+                {
+                  "label": "Спортсмены",
+                  "value": "{athletes}"
+                },
+                {
+                  "label": "Спорт",
+                  "value": "{sport_progress}"
+                }
+              ]
+            },
+            {
+              "key": "education",
+              "name": "Министерство образования",
+              "subtitle": "Школы, университеты и кадры",
+              "icon": "lorc/light-bulb",
+              "description": "Открывает школы, гимназии и университеты, готовит учителей и технических специалистов для заводов и штабов.",
+              "facts": [
+                {
+                  "label": "Сеть",
+                  "value": "Школы и университеты"
+                },
+                {
+                  "label": "Задача",
+                  "value": "Грамотность и кадры"
+                },
+                {
+                  "label": "Опора",
+                  "value": "Учительские семинарии"
+                }
+              ],
+              "funding": {
+                "upkeep": 5,
+                "effects": {
+                  "wellbeing": 1,
+                  "prestige": 1
+                }
+              },
+              "stats": [
+                {
+                  "label": "Грамотность",
+                  "value": "{literacy}"
+                },
+                {
+                  "label": "Учащиеся",
+                  "value": "{students}"
+                },
+                {
+                  "label": "Спортсмены",
+                  "value": "{athletes}"
+                },
+                {
+                  "label": "Учёба",
+                  "value": "{study_progress}"
+                },
+                {
+                  "label": "Умные и гении",
+                  "value": "{smart_and_genius}"
+                },
+                {
+                  "label": "Безграмотные",
+                  "value": "{literacy_illiterate}"
+                },
+                {
+                  "label": "Минимально грамотные",
+                  "value": "{literacy_minimal}"
+                },
+                {
+                  "label": "Общее образование",
+                  "value": "{literacy_general}"
+                },
+                {
+                  "label": "Среднее образование",
+                  "value": "{literacy_secondary}"
+                },
+                {
+                  "label": "Специальное образование",
+                  "value": "{literacy_special}"
+                },
+                {
+                  "label": "Высшее образование",
+                  "value": "{literacy_higher}"
+                },
+                {
+                  "label": "Учёная степень",
+                  "value": "{literacy_academic}"
+                }
+              ]
+            },
+            {
+              "key": "economy",
+              "name": "Министерство экономики",
+              "subtitle": "Торговля, цены и промышленность",
+              "icon": "delapouite/shop",
+              "description": "Развивает внутренний рынок, торговые договоры и частное предпринимательство. Согласует заказы с промышленностью и следит за балансом.",
+              "facts": [
+                {
+                  "label": "Баланс",
+                  "value": "{balance} зол./ход"
+                },
+                {
+                  "label": "Договоры",
+                  "value": "{trade_pact_count} торговых"
+                },
+                {
+                  "label": "Казна",
+                  "value": "{money} зол."
+                }
+              ],
+              "funding": {
+                "upkeep": 5,
+                "effects": {
+                  "wellbeing": 1,
+                  "expense_reduction": 0.03
+                }
+              }
+            },
+            {
+              "key": "social_welfare",
+              "name": "Министерство социального обеспечения",
+              "subtitle": "Пенсии, ветераны и помощь семьям",
+              "icon": "delapouite/family-house",
+              "description": "Платит пенсии и пособия, поддерживает вдов, сирот и раненых ветеранов. Заботится о семьях мобилизованных и трудовых резервах.",
+              "facts": [
+                {
+                  "label": "Резерв",
+                  "value": "{manpower} чел."
+                },
+                {
+                  "label": "Забота",
+                  "value": "Ветераны и вдовы"
+                },
+                {
+                  "label": "Фонд",
+                  "value": "Пенсии и пособия"
+                }
+              ],
+              "funding": {
+                "upkeep": 5,
+                "effects": {
+                  "wellbeing": 2,
+                  "prestige": 1
+                }
+              },
+              "stats": [
+                {
+                  "label": "Население",
+                  "value": "{population}"
+                },
+                {
+                  "label": "Мужчины",
+                  "value": "{sex_male}"
+                },
+                {
+                  "label": "Женщины",
+                  "value": "{sex_female}"
+                },
+                {
+                  "label": "Дети",
+                  "value": "{age_children}"
+                },
+                {
+                  "label": "Молодые",
+                  "value": "{age_young}"
+                },
+                {
+                  "label": "Рождаемость",
+                  "value": "{birth_rate}"
+                },
+                {
+                  "label": "Смертность",
+                  "value": "{death_rate}"
+                },
+                {
+                  "label": "Естественное движение",
+                  "value": "{natural_growth}"
+                }
+              ]
+            },
+            {
+              "key": "culture",
+              "name": "Министерство культуры",
+              "subtitle": "Театры, музеи, печать и наследие",
+              "icon": "delapouite/theater-curtains",
+              "description": "Охраняет памятники и музеи, поддерживает театры, библиотеки и печать. Укрепляет имперское единство и память о державе.",
+              "facts": [
+                {
+                  "label": "Столица",
+                  "value": "{capital}"
+                },
+                {
+                  "label": "Наследие",
+                  "value": "Музеи, театры, печать"
+                },
+                {
+                  "label": "Опора",
+                  "value": "Имперская академия"
+                }
+              ],
+              "funding": {
+                "upkeep": 3,
+                "effects": {
+                  "wellbeing": 1,
+                  "prestige": 2
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "supreme_court",
+      "title": "Верховный Суд",
+      "subtitle": "Высшая судебная инстанция Империи",
+      "icon": "lorc/law-star",
+      "summary": "Верховный Суд стоит во главе судебной системы: толкует законы, разбирает кассационные жалобы и обеспечивает единообразие правосудия в провинциях.",
+      "groups": [
+        {
+          "title": "Высшая судебная власть",
+          "description": "Решения Верховного Суда обязательны для всех судов Империи; судьи независимы и подчиняются только закону.",
+          "columns": 2,
+          "cards": [
+            {
+              "key": "plenum",
+              "name": "Пленум Верховного Суда",
+              "subtitle": "Высшая судебная коллегия",
+              "icon": "lorc/law-star",
+              "description": "Собирает высших судей Империи для толкования законов и разбора наиболее важных дел. Даёт обязательные разъяснения нижестоящим судам.",
+              "facts": [
+                {
+                  "label": "Председатель",
+                  "value": "Высший судья Империи"
+                },
+                {
+                  "label": "Состав",
+                  "value": "Пленум высших судей"
+                },
+                {
+                  "label": "Сессия",
+                  "value": "Ход {turn} · {date}"
+                }
+              ],
+              "funding": {
+                "upkeep": 4,
+                "effects": {
+                  "prestige": 1,
+                  "expense_reduction": 0.01
+                }
+              }
+            },
+            {
+              "key": "cassation",
+              "name": "Кассационные коллегии",
+              "subtitle": "Проверка приговоров и решений",
+              "icon": "lorc/magnifying-glass",
+              "description": "Пересматривают жалобы на приговоры и решения провинциальных судов, исправляют судебные ошибки и следят за единой практикой.",
+              "facts": [
+                {
+                  "label": "Рассмотрение",
+                  "value": "Кассационные жалобы"
+                },
+                {
+                  "label": "Надзор",
+                  "value": "Единая практика"
+                },
+                {
+                  "label": "Связь",
+                  "value": "Прокуратура и Синод"
+                }
+              ],
+              "funding": {
+                "upkeep": 3,
+                "effects": {
+                  "prestige": 1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "prosecutor",
+      "title": "Генеральная прокуратура",
+      "subtitle": "Надзор за законностью и уголовное преследование",
+      "icon": "delapouite/sherlock-holmes",
+      "summary": "Генеральная прокуратура надзирает за исполнением законов, ведёт уголовное преследование и поддерживает обвинение в суде от имени Империи.",
+      "groups": [
+        {
+          "title": "Надзор и следствие",
+          "description": "Прокуратура действует самостоятельно, но подотчётна Императору и Верховному Совету.",
+          "columns": 2,
+          "cards": [
+            {
+              "key": "prosecutor_general",
+              "name": "Генеральный прокурор",
+              "subtitle": "Глава надзорного ведомства",
+              "icon": "delapouite/arrest",
+              "description": "Назначается Императором и возглавляет всю прокурорскую систему. Вносит протесты на незаконные акты и представляет обвинение в Верховном Суде.",
+              "facts": [
+                {
+                  "label": "Назначение",
+                  "value": "Императором"
+                },
+                {
+                  "label": "Подотчётность",
+                  "value": "Императору и закону"
+                },
+                {
+                  "label": "Задача",
+                  "value": "Уголовное преследование"
+                }
+              ],
+              "funding": {
+                "upkeep": 3,
+                "effects": {
+                  "prestige": 1,
+                  "expense_reduction": 0.01
+                }
+              }
+            },
+            {
+              "key": "supervision",
+              "name": "Прокурорский надзор",
+              "subtitle": "Провинции, армия и учреждения",
+              "icon": "delapouite/id-card",
+              "description": "Проверяет соблюдение законов в провинциях, армии и ведомствах, расследует должностные преступления и защищает права подданных.",
+              "facts": [
+                {
+                  "label": "Сфера",
+                  "value": "Провинции и армия"
+                },
+                {
+                  "label": "Права",
+                  "value": "Протесты и представления"
+                },
+                {
+                  "label": "Связь",
+                  "value": "Верховный Суд"
+                }
+              ],
+              "funding": {
+                "upkeep": 4,
+                "effects": {
+                  "expense_reduction": 0.02,
+                  "prestige": 1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "synod",
+      "title": "Святейший Синод",
+      "subtitle": "Высшее церковное управление Империи",
+      "icon": "delapouite/church",
+      "summary": "Святейший Синод управляет церковной жизнью Империи, окормляет приходы и духовенство; его молитвы и обряды питают магический резерв державы.",
+      "groups": [
+        {
+          "title": "Церковное управление",
+          "description": "Синод ведает верой, приходами, духовными школами и обрядами; его благословение сопровождает армию и державу.",
+          "columns": 2,
+          "cards": [
+            {
+              "key": "holy_synod",
+              "name": "Священный Синод",
+              "subtitle": "Собор архиереев и обер-прокурор",
+              "icon": "delapouite/saint-basil-cathedral",
+              "description": "Принимает решения о вере, приходах и церковном имуществе. Благословляет молитвы и обряды, поддерживающие дух армии и подданных.",
+              "facts": [
+                {
+                  "label": "Глава",
+                  "value": "Император-покровитель"
+                },
+                {
+                  "label": "Состав",
+                  "value": "Архиереи и обер-прокурор"
+                },
+                {
+                  "label": "Мана",
+                  "value": "{mana} (+{mana_regen}/ход)"
+                }
+              ],
+              "funding": {
+                "upkeep": 4,
+                "effects": {
+                  "wellbeing": 2,
+                  "prestige": 1
+                }
+              }
+            },
+            {
+              "key": "clergy",
+              "name": "Епархии и духовенство",
+              "subtitle": "Приходы, монастыри и духовные школы",
+              "icon": "delapouite/crucifix",
+              "description": "Объединяет епархии, монастыри и приходское духовенство. Служит опорой образования, благотворительности и боевой магии.",
+              "facts": [
+                {
+                  "label": "Духовенство",
+                  "value": "{clergy} чел."
+                },
+                {
+                  "label": "Мана",
+                  "value": "{mana} (+{mana_regen}/ход)"
+                },
+                {
+                  "label": "Задача",
+                  "value": "Молитвы и обряды"
+                }
+              ],
+              "funding": {
+                "upkeep": 4,
+                "effects": {
+                  "wellbeing": 2,
+                  "prestige": 1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

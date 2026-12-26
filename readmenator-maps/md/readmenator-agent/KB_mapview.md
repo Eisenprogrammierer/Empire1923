@@ -1,0 +1,93 @@
+# Subsystem: mapview
+
+## game/mapping/mapview/__init__.py
+- Doc: Общая отрисовка пергаментной карты мира в духе Европы.  Публичный фасад пакета: камера и LOD — в...
+- Layer: utility
+- Language: py
+- Depends on: `game/mapping/mapview/core.py`, `game/mapping/mapview/geometry.py`, `game/mapping/mapview/scene.py`
+- Imported by: `game/mapping/map_labels.py`
+
+## game/mapping/mapview/core.py
+- Doc: Камера и навигация карты: масштаб, сдвиг и уровни детализации.  Выделено из...
+- Layer: utility
+- Language: py
+- Symbols:
+  - `lod_level_for_zoom` (function, line 36) `def lod_level_for_zoom(zoom)`
+  - `visible_tiers` (function, line 46) `def visible_tiers(zoom)`
+  - `settlement_visible` (function, line 52) `def settlement_visible(province_or_tier, zoom)`
+  - `visible_provinces` (function, line 67) `def visible_provinces(provinces, zoom)`
+  - `visible_settlements` (function, line 77) `def visible_settlements(settlements, zoom)`
+  - `MapCamera` (class, line 92) `class MapCamera`
+  - `MapViewport` (class, line 196) `class MapViewport`
+  - `__init__` (method, line 95) `def __init__(self, zoom, center_x, center_y)`
+  - `reset` (method, line 113) `def reset(self)`
+  - `clamp` (method, line 120) `def clamp(self)`
+  - `chart_rect` (method, line 128) `def chart_rect(self, base_chart)`
+  - `world_to_screen` (method, line 139) `def world_to_screen(self, base_chart, nx, ny)`
+  - `screen_to_world` (method, line 146) `def screen_to_world(self, base_chart, pos)`
+  - `zoom_at` (method, line 157) `def zoom_at(self, factor, anchor, base_chart)`
+  - `zoom_by` (method, line 179) `def zoom_by(self, factor, base_chart)`
+  - `pan_by` (method, line 184) `def pan_by(self, dx, dy, base_chart)`
+  - `__init__` (method, line 204) `def __init__(self, camera)`
+  - `reset` (method, line 221) `def reset(self)`
+  - `zoom_at` (method, line 228) `def zoom_at(self, factor, anchor, base_chart)`
+  - `pan_by` (method, line 238) `def pan_by(self, dx, dy, base_chart)`
+  - `_event_position` (method, line 244) `def _event_position(event)`
+  - `handle_event` (method, line 250) `def handle_event(self, event)`
+  - `_handle_key` (method, line 311) `def _handle_key(self, key, base_chart)`
+- Depends on: `game/mapping/mapview/geometry.py`, `game/world/__init__.py`
+- Imported by: `game/mapping/mapview/__init__.py`, `game/mapping/mapview/scene.py`
+
+## game/mapping/mapview/geometry.py
+- Doc: Геометрия карты: проекция, сглаживание, контуры и пунктир.  Выделено из...
+- Layer: utility
+- Language: py
+- Symbols:
+  - `shade` (function, line 18) `def shade(color, factor)`
+  - `smooth` (function, line 24) `def smooth(points, iterations)`
+  - `fit_chart` (function, line 52) `def fit_chart(rect)`
+  - `point` (function, line 66) `def point(chart, nx, ny)`
+  - `polygon` (function, line 75) `def polygon(chart, points)`
+  - `point_in_polygon` (function, line 87) `def point_in_polygon(pos, shape)`
+  - `point_on_land` (function, line 105) `def point_on_land(chart, pos, land_shapes, land_holes)`
+  - `_noise` (function, line 127) `def _noise(seed, index)`
+  - `_seed_for_key` (function, line 135) `def _seed_for_key(key, points)`
+  - `_jagged_points` (function, line 146) `def _jagged_points(points, seed, spacing, amplitude)`
+  - `jagged_shape` (function, line 204) `def jagged_shape(points, key)`
+  - `jagged_polygon` (function, line 222) `def jagged_polygon(chart, points, key)`
+  - `dashed_line` (function, line 235) `def dashed_line(surface, color, start, end)`
+- Depends on: `game/world/mapdata.py`
+- Imported by: `game/mapping/mapview/__init__.py`, `game/mapping/mapview/core.py`, `game/mapping/mapview/scene.py`
+
+## game/mapping/mapview/scene.py
+- Doc: Отрисовка карты мира: море, подложка, суша, туман, рельеф и дороги.  Выделено из...
+- Layer: utility
+- Language: py
+- Symbols:
+  - `_sprite_rect` (function, line 43) `def _sprite_rect(chart, sprite, x, y, width)`
+  - `draw_sea` (function, line 63) `def draw_sea(surface, chart, fonts, sea_labels)`
+  - `draw_sea_labels` (function, line 149) `def draw_sea_labels(surface, chart, fonts, sea_labels)`
+  - `draw_neatline` (function, line 165) `def draw_neatline(surface, chart)`
+  - `_local_points` (function, line 174) `def _local_points(chart, shape)`
+  - `clear_map_cache` (function, line 198) `def clear_map_cache()`
+  - `_store_cache` (function, line 207) `def _store_cache(cache, key, value)`
+  - `_build_land_mask` (function, line 213) `def _build_land_mask(chart, land_shapes, land_holes)`
+  - `_world_mask` (function, line 244) `def _world_mask(land_shapes, land_holes)`
+  - `_tinted_copy` (function, line 248) `def _tinted_copy(source, color)`
+  - `_mix_color` (function, line 256) `def _mix_color(first, second, ratio)`
+  - `_solid_land_texture` (function, line 267) `def _solid_land_texture(mask)`
+  - `_region_tint_layer` (function, line 277) `def _region_tint_layer(region_shapes, tints, selected, order, mask)`
+  - `_world_slice_rect` (function, line 323) `def _world_slice_rect(chart, clip)`
+  - `_scaled_world_slice` (function, line 354) `def _scaled_world_slice(world_surface, src, dest)`
+  - `_draw_land_borders` (function, line 365) `def _draw_land_borders(surface, chart, dest, mask_piece, region_shapes, selected, order)`
+  - `_backdrop_world` (function, line 401) `def _backdrop_world()`
+  - `has_backdrop` (function, line 421) `def has_backdrop()`
+  - `draw_backdrop` (function, line 427) `def draw_backdrop(surface, chart)`
+  - `draw_land` (function, line 483) `def draw_land(surface, chart)`
+  - `draw_fog` (function, line 543) `def draw_fog(surface, chart, region_shapes, visibility)`
+  - `_fallback_sprite_rect` (function, line 620) `def _fallback_sprite_rect(chart, x, y, width)`
+  - `_draw_relief_sprite` (function, line 634) `def _draw_relief_sprite(surface, chart, fonts, sprite, x, y, width)`
+  - `draw_relief` (function, line 662) `def draw_relief(surface, chart, fonts)`
+  - `draw_roads` (function, line 680) `def draw_roads(surface, centers, roads)`
+- Depends on: `game/mapping/mapview/core.py`, `game/mapping/mapview/geometry.py`, `game/presentation/__init__.py`, `game/world/mapdata.py`
+- Imported by: `game/mapping/mapview/__init__.py`

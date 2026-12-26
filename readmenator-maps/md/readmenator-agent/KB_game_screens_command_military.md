@@ -1,0 +1,117 @@
+# Subsystem: game_screens_command_military
+
+## game/screens/command/military/__init__.py
+- Doc: ruff: noqa: F401
+- Layer: presentation
+- Language: py
+- Symbols:
+  - `MilitaryScreen` (class, line 64) `class MilitaryScreen(MilitaryScreenBase, MilitaryScreenLayout, MilitaryScreenEvents, MilitaryScreenDraw, Screen)`
+- Depends on: `game/screens/command/military/base.py`, `game/screens/command/military/draw.py`, `game/screens/command/military/events.py`, `game/screens/command/military/layout.py`, `game/screens/core/base.py`
+- Imported by: `game/presentation/app.py`
+
+## game/screens/command/military/base.py
+- Doc: handle_escape: Снимает фокус с поля шага; иначе ESC открывает паузу.
+- Layer: presentation
+- Language: py
+- Symbols:
+  - `MilitaryScreenBase` (class, line 59) `class MilitaryScreenBase`
+  - `__init__` (method, line 62) `def __init__(self, app)`
+  - `_build_tabs` (method, line 294) `def _build_tabs(self, content)`
+  - `_set_button_label` (method, line 339) `def _set_button_label(self, button, label)`
+  - `_context` (method, line 348) `def _context(self)`
+  - `_sync_tabs` (method, line 355) `def _sync_tabs(self)`
+  - `_district_keys` (method, line 359) `def _district_keys(self)`
+  - `_selected_district` (method, line 366) `def _selected_district(self)`
+  - `_targets` (method, line 373) `def _targets(self)`
+  - `_selected_target` (method, line 380) `def _selected_target(self)`
+  - `_type_definition` (method, line 393) `def _type_definition(self)`
+  - `_free_units` (method, line 398) `def _free_units(self)`
+  - `_child_formations` (method, line 424) `def _child_formations(self)`
+  - `_formations_in_district` (method, line 447) `def _formations_in_district(self)`
+  - `_player_formations` (method, line 463) `def _player_formations(self)`
+  - `_selected_assignment_formation` (method, line 477) `def _selected_assignment_formation(self)`
+  - `_shares_text` (method, line 492) `def _shares_text(self, kind, shares)`
+  - `_sync_composition_labels` (method, line 515) `def _sync_composition_labels(self)`
+  - `_layout_composition` (method, line 533) `def _layout_composition(self)`
+  - `shares_step` (method, line 611) `def shares_step(self)`
+  - `_on_shares_step_submit` (method, line 621) `def _on_shares_step_submit(self)`
+  - `adjust_share_by_step` (method, line 626) `def adjust_share_by_step(self, kind, category, direction)`
+  - `captures_text` (method, line 635) `def captures_text(self)`
+  - `handle_escape` (method, line 640) `def handle_escape(self)`
+  - `set_composition` (method, line 648) `def set_composition(self, sex_shares, age_shares)`
+  - `cycle_sex_shares` (method, line 663) `def cycle_sex_shares(self)`
+  - `cycle_age_shares` (method, line 671) `def cycle_age_shares(self)`
+  - `_adjust_shares` (method, line 682) `def _adjust_shares(self, kind, key, delta)`
+  - `adjust_sex_share` (method, line 719) `def adjust_sex_share(self, key, delta)`
+  - `adjust_age_share` (method, line 724) `def adjust_age_share(self, key, delta)`
+  - `select_tab` (method, line 729) `def select_tab(self, key)`
+  - `select_type` (method, line 740) `def select_type(self, key)`
+  - `cycle_district` (method, line 751) `def cycle_district(self)`
+  - `cycle_target` (method, line 768) `def cycle_target(self)`
+  - `toggle_unit` (method, line 782) `def toggle_unit(self, instance_id)`
+  - `toggle_child` (method, line 790) `def toggle_child(self, formation_id)`
+  - `create_selected_type` (method, line 801) `def create_selected_type(self)`
+  - `attack_selected` (method, line 830) `def attack_selected(self)`
+  - `cycle_formation` (method, line 851) `def cycle_formation(self)`
+  - `assign_rank` (method, line 865) `def assign_rank(self, rank)`
+  - `open_academy` (method, line 877) `def open_academy(self, key)`
+- Depends on: `game/army/__init__.py`, `game/army/military/__init__.py`, `game/army/units.py`, `game/core/content.py`, `game/presentation/__init__.py`, `game/society/__init__.py`
+- Imported by: `game/screens/command/military/__init__.py`, `game/screens/command/military/draw.py`, `game/screens/command/military/events.py`, `game/screens/command/military/layout.py`
+
+## game/screens/command/military/draw.py
+- Layer: presentation
+- Language: py
+- Symbols:
+  - `MilitaryScreenDraw` (class, line 30) `class MilitaryScreenDraw`
+  - `_draw_header` (method, line 33) `def _draw_header(self, surface, context)`
+  - `_draw_selectors` (method, line 68) `def _draw_selectors(self, surface)`
+  - `_draw_hint` (method, line 75) `def _draw_hint(self, surface)`
+  - `_draw_types_panel` (method, line 122) `def _draw_types_panel(self, surface)`
+  - `_draw_details` (method, line 137) `def _draw_details(self, surface)`
+  - `_draw_constructor_list` (method, line 305) `def _draw_constructor_list(self, surface)`
+  - `_draw_formation_row` (method, line 371) `def _draw_formation_row(self, surface, rect, formation)`
+  - `_draw_unit_row` (method, line 412) `def _draw_unit_row(self, surface, rect, instance)`
+  - `_draw_child_row` (method, line 458) `def _draw_child_row(self, surface, rect, formation)`
+  - `_draw_actions` (method, line 500) `def _draw_actions(self, surface)`
+  - `_draw_scrollbar` (method, line 533) `def _draw_scrollbar(self, surface, view, total, scroll)`
+  - `_draw_constructor` (method, line 561) `def _draw_constructor(self, surface)`
+  - `_draw_academies` (method, line 571) `def _draw_academies(self, surface)`
+  - `_draw_academy_card` (method, line 641) `def _draw_academy_card(self, surface, rect, definition)`
+  - `_draw_notice` (method, line 758) `def _draw_notice(self, surface)`
+  - `draw` (method, line 782) `def draw(self, surface)`
+- Depends on: `game/army/__init__.py`, `game/army/military/__init__.py`, `game/army/units.py`, `game/config.py`, `game/core/content.py`, `game/politics/projects/__init__.py`, `game/presentation/__init__.py`, `game/screens/command/military/base.py`, `game/society/__init__.py`
+- Imported by: `game/screens/command/military/__init__.py`
+
+## game/screens/command/military/events.py
+- Layer: presentation
+- Language: py
+- Symbols:
+  - `MilitaryScreenEvents` (class, line 17) `class MilitaryScreenEvents`
+  - `on_enter` (method, line 20) `def on_enter(self)`
+  - `on_new_game` (method, line 29) `def on_new_game(self)`
+  - `update` (method, line 51) `def update(self, dt)`
+  - `handle_event` (method, line 252) `def handle_event(self, event)`
+  - `_handle_constructor_event` (method, line 279) `def _handle_constructor_event(self, event)`
+  - `_handle_academies_event` (method, line 328) `def _handle_academies_event(self, event)`
+- Depends on: `game/army/__init__.py`, `game/army/military/__init__.py`, `game/core/content.py`, `game/screens/command/military/base.py`, `game/society/__init__.py`
+- Imported by: `game/screens/command/military/__init__.py`
+
+## game/screens/command/military/layout.py
+- Layer: presentation
+- Language: py
+- Symbols:
+  - `MilitaryScreenLayout` (class, line 27) `class MilitaryScreenLayout`
+  - `_layout_static_buttons` (method, line 30) `def _layout_static_buttons(self)`
+  - `_sync_dynamic_buttons` (method, line 43) `def _sync_dynamic_buttons(self)`
+  - `_disband` (method, line 108) `def _disband(self, formation_id)`
+  - `_move_formation` (method, line 118) `def _move_formation(self, formation_id)`
+  - `_constructor_items` (method, line 146) `def _constructor_items(self)`
+  - `_layout_constructor` (method, line 241) `def _layout_constructor(self)`
+  - `_layout_academies` (method, line 302) `def _layout_academies(self)`
+  - `_max_scroll` (method, line 325) `def _max_scroll(self)`
+  - `_scroll_track_hit` (method, line 338) `def _scroll_track_hit(self)`
+  - `_scroll_to_pos` (method, line 349) `def _scroll_to_pos(self, y)`
+  - `_visible_constructor_buttons` (method, line 371) `def _visible_constructor_buttons(self)`
+  - `_visible_academy_buttons` (method, line 396) `def _visible_academy_buttons(self)`
+- Depends on: `game/army/__init__.py`, `game/army/military/__init__.py`, `game/presentation/__init__.py`, `game/screens/command/military/base.py`
+- Imported by: `game/screens/command/military/__init__.py`

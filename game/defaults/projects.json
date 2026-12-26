@@ -1,0 +1,2707 @@
+{
+  "screen": {
+    "title": "Проекты",
+    "header": "Имперские проекты",
+    "subtitle": "Строения, действия и наём боевых единиц",
+    "summary_title": "Назначение",
+    "state_hint": "Ход {turn} · {date} · {nation} · построено проектов: {built_projects} из {total_projects}",
+    "scroll_hint": "Колесо мыши — прокрутка · выберите провинцию и цель, затем нажмите «Построить»",
+    "empty": "В этом разделе пока нет проектов.",
+    "no_game": "Нет активной партии."
+  },
+  "rules": {
+    "build_turns_max": 6,
+    "max_income_percent": 1.0,
+    "max_army_power_percent": 1.0,
+    "max_expense_reduction": 0.75,
+    "max_birth_rate_bonus": 0.004,
+    "max_death_rate_reduction": 0.004,
+    "max_literacy_bonus": 0.2,
+    "max_raid_reduction": 0.75,
+    "max_enemy_income_reduction": 0.75,
+    "max_enemy_army_reduction": 0.75,
+    "max_enemy_stability_per_turn": 12,
+    "effect_order": [
+      "income_percent",
+      "mana_regen",
+      "birth_rate_bonus",
+      "death_rate_reduction",
+      "literacy_bonus",
+      "army_power_percent",
+      "expense_reduction",
+      "raid_reduction",
+      "manpower_per_turn",
+      "enemy_income_reduction",
+      "enemy_army_reduction",
+      "enemy_stability_per_turn"
+    ],
+    "effect_labels": {
+      "income_percent": "Доход",
+      "mana_regen": "Мана",
+      "birth_rate_bonus": "Рождаемость",
+      "death_rate_reduction": "Смертность",
+      "literacy_bonus": "Грамотность",
+      "army_power_percent": "Сила армии",
+      "expense_reduction": "Экономия расходов",
+      "raid_reduction": "Защита от рейдов",
+      "manpower_per_turn": "Люди",
+      "enemy_income_reduction": "Доход врага",
+      "enemy_army_reduction": "Армия врага",
+      "enemy_stability_per_turn": "Стабильность врага"
+    },
+    "effect_formats": {
+      "income_percent": "{label} +{percent}%",
+      "mana_regen": "{label} +{value}/ход",
+      "birth_rate_bonus": "{label} +{per1000} на 1000",
+      "death_rate_reduction": "{label} −{per1000} на 1000",
+      "literacy_bonus": "{label} +{percent}%",
+      "army_power_percent": "{label} +{percent}%",
+      "expense_reduction": "{label} +{percent}%",
+      "raid_reduction": "{label} +{percent}%",
+      "manpower_per_turn": "{label}: +{value}/ход",
+      "enemy_income_reduction": "{label} −{percent}%",
+      "enemy_army_reduction": "{label} −{percent}%",
+      "enemy_stability_per_turn": "{label} −{value}/ход"
+    },
+    "effects_separator": " · ",
+    "cost_money_format": "{money} золота",
+    "cost_mana_format": "{mana} маны",
+    "cost_both_format": "{money} золота + {mana} маны",
+    "turns_format": "Срок: {turns} х.",
+    "price_label": "Цена",
+    "terms_label": "Срок",
+    "effect_label": "Эффект",
+    "status_label": "Состояние",
+    "target_label": "Цель",
+    "target_fact_format": "{nation}",
+    "province_selector_format": "Провинция: {province}",
+    "target_selector_format": "Цель: {nation}",
+    "build_label": "Построить",
+    "building_label": "Строится",
+    "built_label": "Построено",
+    "building_note_format": "Строится: {turns} х. · {province}",
+    "built_note_format": "Построено: {province}",
+    "ready_note_label": "Готово к закладке",
+    "recruit_label": "Нанять",
+    "recruit_price_label": "Цена",
+    "recruit_people_label": "Люди",
+    "recruit_power_label": "Сила",
+    "recruit_upkeep_label": "Содержание",
+    "recruit_count_label": "В строю",
+    "recruit_people_format": "{people}",
+    "recruit_power_format": "{power} силы",
+    "recruit_upkeep_format": "{upkeep} зол./ход",
+    "recruit_count_format": "В строю: {count}",
+    "recruit_ready_label": "Готов к найму",
+    "unit_subtitle": "Боевая единица имперской армии",
+    "people_separator": ", ",
+    "no_provinces": "Нет провинций",
+    "no_target": "Нет цели"
+  },
+  "inflation": {
+    "free_gold": 5000.0,
+    "free_manpower": 134000000,
+    "gold_step": 1000.0,
+    "gold_step_rate": 0.02,
+    "project_rate": 0.01,
+    "manpower_step": 8700000,
+    "manpower_step_rate": 0.01,
+    "max_inflation": 1.0
+  },
+  "messages": {
+    "build_started": "Заложен проект «{name}» в провинции {province}: {cost}, срок {turns} х.",
+    "build_started_target": "Заложен проект «{name}» в провинции {province} против {target}: {cost}, срок {turns} х.",
+    "build_done": "Проект «{name}» завершён в провинции {province}.",
+    "build_done_target": "Проект «{name}» завершён в провинции {province}; цель — {target}.",
+    "enemy_stability_tick": "Проект «{name}» подрывает стабильность {nation}: −{loss}.",
+    "project_growth": "Проекты дали прирост людских ресурсов: +{gain} чел."
+  },
+  "reasons": {
+    "unknown_building": "Неизвестный проект.",
+    "province_not_found": "Провинция не найдена.",
+    "not_yours": "Строить можно только в своих провинциях.",
+    "already_building": "Проект «{name}» уже строится в провинции {province}.",
+    "already_built": "Проект «{name}» уже построен в провинции {province}.",
+    "not_enough_gold": "Не хватает золота: нужно {cost}.",
+    "not_enough_mana": "Не хватает маны: нужно {cost}.",
+    "no_target": "Не выбрана держава-цель для враждебного проекта.",
+    "invalid_target": "Неизвестная держава-цель."
+  },
+  "initial_tab": "buildings",
+  "tabs": [
+    {
+      "key": "buildings",
+      "title": "Строения",
+      "subtitle": "Здания и сооружения в провинциях Империи",
+      "icon": "delapouite/i-beam",
+      "summary": "Возводите здания в своих провинциях: они приносят доход, ману, силу армии, людские ресурсы и защиту от рейдов.",
+      "hint": "Колесо мыши — прокрутка · выберите провинцию и нажмите «Построить»",
+      "kind": "buildings"
+    },
+    {
+      "key": "actions",
+      "title": "Действия",
+      "subtitle": "Имперские начинания и операции против соседей",
+      "icon": "skoll/iron-cross",
+      "summary": "Общественные работы, разведка, раскопки и обучение дружин усиливают державу, а тайные операции подрывают экономику, армию и стабильность выбранного соседа.",
+      "hint": "Колесо мыши — прокрутка · выберите провинцию и цель, затем нажмите «Построить»",
+      "kind": "actions"
+    },
+    {
+      "key": "recruitment",
+      "title": "Наём",
+      "subtitle": "Новые боевые единицы за золото и ману",
+      "icon": "delapouite/medieval-pavilion",
+      "summary": "Наёмные боевые единицы пополняют имперскую армию. Каждый юнит требует золото и/или ману, людские ресурсы и ежеходное содержание; сила юнита суммируется в боевую мощь армии.",
+      "hint": "Колесо мыши — прокрутка · выберите боевую единицу и нажмите «Нанять»",
+      "kind": "recruitment"
+    }
+  ],
+  "groups": [
+    {
+      "title": "Хозяйство и казна",
+      "description": "Мирные стройки пополняют казну, растят людские ресурсы и снижают расходы державы.",
+      "tab": "buildings",
+      "columns": 2,
+      "buildings": [
+        "windmills",
+        "grain_greenhouses",
+        "artesian_wells",
+        "water_towers",
+        "gold_mines",
+        "oil_fields",
+        "oil_refinery",
+        "mountain_mines",
+        "brick_factories",
+        "wind_power",
+        "harbor_docks",
+        "offshore_platforms",
+        "imperial_post",
+        "windpumps",
+        "water_reservoirs",
+        "city_fountains",
+        "rail_crossings",
+        "power_pylons",
+        "wooden_manors",
+        "oil_pumps",
+        "fuel_stations",
+        "hydro_turbines",
+        "pipelines",
+        "street_lighting",
+        "city_transport",
+        "town_hall",
+        "workers_housing",
+        "apiaries",
+        "poultry_farms",
+        "fishing_artels",
+        "tile_kilns",
+        "amusement_parks",
+        "amphitheater",
+        "village_huts"
+      ]
+    },
+    {
+      "title": "Армия и оборона",
+      "description": "Военные городки, мастерские и укрепления усиливают армию и защищают провинции от рейдов.",
+      "tab": "buildings",
+      "columns": 2,
+      "buildings": [
+        "power_station",
+        "rail_hub",
+        "cavalry_depots",
+        "military_towns",
+        "mechanic_garages",
+        "watchtowers",
+        "stone_walls",
+        "hill_forts",
+        "concrete_bunkers",
+        "radio_station",
+        "barricades",
+        "road_barriers",
+        "stone_towers",
+        "guarded_towers",
+        "border_outposts",
+        "fortress_gates",
+        "defensive_walls",
+        "citadel",
+        "field_camps",
+        "rifle_ranges",
+        "assault_ranges",
+        "assault_schools",
+        "white_tower",
+        "heart_tower",
+        "old_castle",
+        "stone_castle",
+        "sea_citadel",
+        "portcullis",
+        "palisades",
+        "tank_traps",
+        "sandbags",
+        "caltrops",
+        "command_bunker",
+        "military_base",
+        "electric_fences",
+        "armored_points",
+        "gunnery_school",
+        "target_ranges",
+        "repair_arsenals",
+        "naval_wharves",
+        "admiralty",
+        "lifeboat_stations",
+        "rescue_service"
+      ]
+    },
+    {
+      "title": "Вера, наука и магия",
+      "description": "Храмы, обсерватории и святыни увеличивают прирост маны и число духовенства.",
+      "tab": "buildings",
+      "columns": 2,
+      "buildings": [
+        "astronomical_observatory",
+        "ancient_temples",
+        "relic_vault",
+        "muses_temple",
+        "northern_churches",
+        "holy_springs",
+        "imperial_museum",
+        "imperial_monuments",
+        "research_institute",
+        "optical_workshop",
+        "computing_bureau",
+        "precision_mechanics",
+        "automatic_lines",
+        "radio_laboratory",
+        "radar_station",
+        "atomic_laboratory",
+        "circuit_workshop",
+        "mechanical_workshop",
+        "substations",
+        "eastern_mosques",
+        "eastern_shrines",
+        "ancient_pyramids",
+        "martyrs_memorial"
+      ]
+    },
+    {
+      "title": "Имперские начинания",
+      "description": "Общественные работы, разведка, раскопки и обучение дружин усиливают державу действиями, а не постройками.",
+      "tab": "actions",
+      "columns": 2,
+      "buildings": [
+        "public_works",
+        "signal_corps",
+        "veterans_banner",
+        "geoprospecting",
+        "archaeological_digs"
+      ]
+    },
+    {
+      "title": "Тайный фронт",
+      "description": "Враждебные проекты бьют по выбранной державе-цели: снижают её доходы и армию, а также подтачивают стабильность каждый ход.",
+      "tab": "actions",
+      "columns": 2,
+      "buildings": [
+        "propaganda_bureau",
+        "agent_network",
+        "sabotage_school",
+        "secret_police",
+        "interrogation_bureau",
+        "arrest_department",
+        "broadcast_tower",
+        "siege_park",
+        "siege_batteries",
+        "blockade_squadron",
+        "submarine_raiders",
+        "torpedo_flotilla",
+        "privateer_flotilla",
+        "expeditionary_corps",
+        "partisan_cells",
+        "smear_campaign",
+        "filtration_camps",
+        "economic_blockade",
+        "annexation_plans",
+        "occupation_admin",
+        "subversive_leaflets",
+        "officials_terror",
+        "safe_crackers",
+        "safe_houses",
+        "religious_unrest",
+        "sabotage_charges",
+        "demolition_balls",
+        "fortress_siege_plots",
+        "spy_labyrinth",
+        "secret_arrests",
+        "pow_camps",
+        "prisoner_transports",
+        "closed_borders",
+        "foreign_intrigues",
+        "shipping_raids",
+        "harbor_raids",
+        "front_attrition",
+        "railway_sabotage",
+        "border_provocations",
+        "arms_smuggling",
+        "ammo_depot_raids"
+      ]
+    }
+  ],
+  "buildings": {
+    "windmills": {
+      "key": "windmills",
+      "name": "Ветряные мельницы",
+      "subtitle": "Хозяйственный проект",
+      "icon": "delapouite/windmill",
+      "description": "Мельницы перемалывают зерно день и ночь, пополняя казну и удерживая крестьян в деревнях.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 120,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "income_percent": 0.05,
+        "manpower_per_turn": {
+          "peasants": 60
+        }
+      }
+    },
+    "grain_greenhouses": {
+      "key": "grain_greenhouses",
+      "name": "Оранжерейные хозяйства",
+      "subtitle": "Хозяйственный проект",
+      "icon": "delapouite/greenhouse",
+      "description": "Тёплые оранжереи дают ранние урожаи и овощи для городов даже в холодные месяцы.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 140,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "income_percent": 0.04,
+        "manpower_per_turn": {
+          "peasants": 80
+        }
+      }
+    },
+    "artesian_wells": {
+      "key": "artesian_wells",
+      "name": "Артезианские колодцы",
+      "subtitle": "Хозяйственный проект",
+      "icon": "delapouite/well",
+      "description": "Глубокие колодцы обеспечивают водой поля и селения, привлекая работников в провинцию.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 90,
+      "mana_cost": 0,
+      "build_turns": 1,
+      "effects": {
+        "manpower_per_turn": {
+          "peasants": 120
+        },
+        "death_rate_reduction": 0.0004
+      }
+    },
+    "water_towers": {
+      "key": "water_towers",
+      "name": "Водонапорные башни",
+      "subtitle": "Хозяйственный проект",
+      "icon": "delapouite/water-tower",
+      "description": "Башни с насосами снабжают водой города и железные дороги, ускоряя торговлю и ремёсла.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 100,
+      "mana_cost": 0,
+      "build_turns": 1,
+      "effects": {
+        "income_percent": 0.03,
+        "manpower_per_turn": {
+          "peasants": 70
+        },
+        "birth_rate_bonus": 0.0004,
+        "death_rate_reduction": 0.0004
+      }
+    },
+    "gold_mines": {
+      "key": "gold_mines",
+      "name": "Золотые прииски",
+      "subtitle": "Горный проект",
+      "icon": "delapouite/gold-mine",
+      "description": "Новые штольни и промывочные лотки дают казне устойчивый поток золота.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 220,
+      "mana_cost": 0,
+      "build_turns": 3,
+      "effects": {
+        "income_percent": 0.1
+      }
+    },
+    "oil_fields": {
+      "key": "oil_fields",
+      "name": "Нефтяные промыслы",
+      "subtitle": "Промышленный проект",
+      "icon": "delapouite/oil-rig",
+      "description": "Вышки и насосы качают нефть, топливо для армии и заводов.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 240,
+      "mana_cost": 0,
+      "build_turns": 3,
+      "effects": {
+        "income_percent": 0.09
+      }
+    },
+    "oil_refinery": {
+      "key": "oil_refinery",
+      "name": "Нефтеперегонный завод",
+      "subtitle": "Промышленный проект",
+      "icon": "delapouite/refinery",
+      "description": "Завод превращает сырую нефть в керосин и смазочные масла, снижая расходы державы.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 240,
+      "mana_cost": 0,
+      "build_turns": 3,
+      "effects": {
+        "income_percent": 0.08,
+        "expense_reduction": 0.02
+      }
+    },
+    "mountain_mines": {
+      "key": "mountain_mines",
+      "name": "Горные рудники",
+      "subtitle": "Горный проект",
+      "icon": "delapouite/sverd-i-fjell",
+      "description": "Рудники в скалах дают железо и уголь для заводов и железных дорог.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 170,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "income_percent": 0.06
+      }
+    },
+    "brick_factories": {
+      "key": "brick_factories",
+      "name": "Кирпичные заводы",
+      "subtitle": "Промышленный проект",
+      "icon": "delapouite/brick-pile",
+      "description": "Собственные кирпичные печи удешевляют строительство и приносят доход.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 160,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "income_percent": 0.02,
+        "expense_reduction": 0.04
+      }
+    },
+    "wind_power": {
+      "key": "wind_power",
+      "name": "Ветроэлектростанция",
+      "subtitle": "Промышленный проект",
+      "icon": "delapouite/wind-turbine",
+      "description": "Ветряные генераторы дают дешёвый ток заводам и экономят уголь.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 190,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "income_percent": 0.05,
+        "expense_reduction": 0.02
+      }
+    },
+    "harbor_docks": {
+      "key": "harbor_docks",
+      "name": "Портовые доки",
+      "subtitle": "Торговый проект",
+      "icon": "delapouite/harbor-dock",
+      "description": "Доки и причалы открывают провинции выход к морской торговле.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 180,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "income_percent": 0.07
+      }
+    },
+    "offshore_platforms": {
+      "key": "offshore_platforms",
+      "name": "Морские промыслы",
+      "subtitle": "Торговый проект",
+      "icon": "delapouite/offshore-platform",
+      "description": "Плавучие платформы и рыбные промыслы у берегов пополняют казну.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 230,
+      "mana_cost": 0,
+      "build_turns": 3,
+      "effects": {
+        "income_percent": 0.08
+      }
+    },
+    "imperial_post": {
+      "key": "imperial_post",
+      "name": "Имперская почта",
+      "subtitle": "Торговый проект",
+      "icon": "delapouite/post-office",
+      "description": "Почтовые тракты и телеграф ускоряют приказы и торговые сделки.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 110,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "income_percent": 0.04,
+        "raid_reduction": 0.03
+      }
+    },
+    "power_station": {
+      "key": "power_station",
+      "name": "Электростанция",
+      "subtitle": "Военно-промышленный проект",
+      "icon": "delapouite/habitat-dome",
+      "description": "Мощная электростанция питает военные заводы и мастерские.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 260,
+      "mana_cost": 10,
+      "build_turns": 3,
+      "effects": {
+        "income_percent": 0.07,
+        "army_power_percent": 0.02
+      }
+    },
+    "rail_hub": {
+      "key": "rail_hub",
+      "name": "Железнодорожный узел",
+      "subtitle": "Военно-промышленный проект",
+      "icon": "delapouite/control-tower",
+      "description": "Сортировочная станция ускоряет переброску полков и снабжение фронта.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 200,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "income_percent": 0.05,
+        "army_power_percent": 0.03,
+        "expense_reduction": 0.01
+      }
+    },
+    "cavalry_depots": {
+      "key": "cavalry_depots",
+      "name": "Конные заводы",
+      "subtitle": "Военный проект",
+      "icon": "delapouite/stable",
+      "description": "Конные заводы выращивают лошадей для кавалерии и обозов.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 190,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "army_power_percent": 0.05,
+        "manpower_per_turn": {
+          "nobles": 6
+        }
+      }
+    },
+    "military_towns": {
+      "key": "military_towns",
+      "name": "Военные городки",
+      "subtitle": "Военный проект",
+      "icon": "delapouite/medieval-barracks",
+      "description": "Казармы, плацы и склады делают полки регулярными и дисциплинированными.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 210,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "army_power_percent": 0.06
+      }
+    },
+    "mechanic_garages": {
+      "key": "mechanic_garages",
+      "name": "Автомастерские",
+      "subtitle": "Военный проект",
+      "icon": "delapouite/mechanic-garage",
+      "description": "Мастерские ремонтируют технику и броневики прямо в провинции.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 200,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "army_power_percent": 0.04,
+        "expense_reduction": 0.02
+      }
+    },
+    "watchtowers": {
+      "key": "watchtowers",
+      "name": "Наблюдательные вышки",
+      "subtitle": "Оборонительный проект",
+      "icon": "delapouite/watchtower",
+      "description": "Вышки с телеграфом замечают чужие отряды задолго до границы.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 130,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "raid_reduction": 0.12
+      }
+    },
+    "stone_walls": {
+      "key": "stone_walls",
+      "name": "Каменные укрепления",
+      "subtitle": "Оборонительный проект",
+      "icon": "delapouite/stone-wall",
+      "description": "Старые стены подновлены и приспособлены для пулемётных точек.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 150,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "raid_reduction": 0.1
+      }
+    },
+    "hill_forts": {
+      "key": "hill_forts",
+      "name": "Горные форты",
+      "subtitle": "Оборонительный проект",
+      "icon": "delapouite/hill-fort",
+      "description": "Форты на перевалах перекрывают дороги и защищают провинции от набегов.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 220,
+      "mana_cost": 0,
+      "build_turns": 3,
+      "effects": {
+        "raid_reduction": 0.18
+      }
+    },
+    "concrete_bunkers": {
+      "key": "concrete_bunkers",
+      "name": "Бетонные ДОТы",
+      "subtitle": "Оборонительный проект",
+      "icon": "quoting/bunker",
+      "description": "Долговременные огневые точки с бетонными стенами и тяжёлыми пулемётами.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 260,
+      "mana_cost": 0,
+      "build_turns": 3,
+      "effects": {
+        "raid_reduction": 0.22,
+        "army_power_percent": 0.02
+      }
+    },
+    "radio_station": {
+      "key": "radio_station",
+      "name": "Радиостанция",
+      "subtitle": "Военный проект",
+      "icon": "delapouite/radio-tower",
+      "description": "Радиомачта связывает штабы, гарнизоны и разведку в единую сеть.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 180,
+      "mana_cost": 10,
+      "build_turns": 2,
+      "effects": {
+        "army_power_percent": 0.04,
+        "raid_reduction": 0.06
+      }
+    },
+    "astronomical_observatory": {
+      "key": "astronomical_observatory",
+      "name": "Астрономическая обсерватория",
+      "subtitle": "Научный проект",
+      "icon": "delapouite/observatory",
+      "description": "Обсерватория изучает небесные знамения и накапливает имперскую ману.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 160,
+      "mana_cost": 12,
+      "build_turns": 2,
+      "effects": {
+        "mana_regen": 7
+      }
+    },
+    "ancient_temples": {
+      "key": "ancient_temples",
+      "name": "Древние храмы",
+      "subtitle": "Духовный проект",
+      "icon": "delapouite/byzantin-temple",
+      "description": "Восстановленные храмы привлекают паломников и пожертвования.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 150,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "mana_regen": 5,
+        "income_percent": 0.02
+      }
+    },
+    "relic_vault": {
+      "key": "relic_vault",
+      "name": "Хранилище реликвий",
+      "subtitle": "Духовный проект",
+      "icon": "delapouite/crypt-entrance",
+      "description": "Подземные крипты берегут святыни, усиливающие молитвы Империи.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 180,
+      "mana_cost": 15,
+      "build_turns": 2,
+      "effects": {
+        "mana_regen": 8
+      }
+    },
+    "muses_temple": {
+      "key": "muses_temple",
+      "name": "Храм муз",
+      "subtitle": "Культурный проект",
+      "icon": "delapouite/greek-temple",
+      "description": "Храм муз собирает учёных и клириков под сводами имперской академии.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 150,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "mana_regen": 4,
+        "manpower_per_turn": {
+          "clergy": 8
+        },
+        "literacy_bonus": 0.02
+      }
+    },
+    "northern_churches": {
+      "key": "northern_churches",
+      "name": "Северные кирхи",
+      "subtitle": "Духовный проект",
+      "icon": "delapouite/viking-church",
+      "description": "Кирхи на северных землях укрепляют веру и готовят новых пастырей.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 130,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "mana_regen": 4,
+        "manpower_per_turn": {
+          "clergy": 6
+        }
+      }
+    },
+    "holy_springs": {
+      "key": "holy_springs",
+      "name": "Святые источники",
+      "subtitle": "Духовный проект",
+      "icon": "lorc/fountain",
+      "description": "Освящённые источники дают ману и привлекают паломников со всей державы.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 120,
+      "mana_cost": 8,
+      "build_turns": 2,
+      "effects": {
+        "mana_regen": 5,
+        "manpower_per_turn": {
+          "clergy": 4
+        }
+      }
+    },
+    "propaganda_bureau": {
+      "key": "propaganda_bureau",
+      "name": "Бюро пропаганды",
+      "subtitle": "Тайный проект",
+      "icon": "delapouite/megaphone",
+      "description": "Газеты и листовки сеют сомнение в чужом правительстве и подрывают его казну.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 150,
+      "mana_cost": 8,
+      "build_turns": 2,
+      "effects": {
+        "enemy_stability_per_turn": 2,
+        "enemy_income_reduction": 0.03
+      }
+    },
+    "agent_network": {
+      "key": "agent_network",
+      "name": "Агентурная сеть",
+      "subtitle": "Тайный проект",
+      "icon": "delapouite/finger-print",
+      "description": "Тайные осведомители добывают планы врага и портят его снабжение.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 180,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "enemy_stability_per_turn": 1,
+        "enemy_army_reduction": 0.03
+      }
+    },
+    "sabotage_school": {
+      "key": "sabotage_school",
+      "name": "Диверсионная школа",
+      "subtitle": "Тайный проект",
+      "icon": "delapouite/robber-mask",
+      "description": "Школа готовит диверсантов для подрыва заводов и железных дорог соседа.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 200,
+      "mana_cost": 0,
+      "build_turns": 3,
+      "effects": {
+        "enemy_income_reduction": 0.06
+      }
+    },
+    "secret_police": {
+      "key": "secret_police",
+      "name": "Тайная полиция",
+      "subtitle": "Тайный проект",
+      "icon": "delapouite/whistle",
+      "description": "Сеть сыщиков и провокаторов расшатывает порядок во враждебной державе.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 190,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "enemy_stability_per_turn": 3
+      }
+    },
+    "interrogation_bureau": {
+      "key": "interrogation_bureau",
+      "name": "Следственное бюро",
+      "subtitle": "Тайный проект",
+      "icon": "delapouite/mug-shot",
+      "description": "Дела и допросы дают компромат на чужих чиновников и купцов.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 160,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "enemy_stability_per_turn": 1,
+        "enemy_income_reduction": 0.02
+      }
+    },
+    "arrest_department": {
+      "key": "arrest_department",
+      "name": "Отдел арестов",
+      "subtitle": "Тайный проект",
+      "icon": "delapouite/handcuffed",
+      "description": "Агенты похищают и арестовывают ключевых лиц на чужой территории.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 140,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "enemy_stability_per_turn": 2
+      }
+    },
+    "broadcast_tower": {
+      "key": "broadcast_tower",
+      "name": "Башня радиовещания",
+      "subtitle": "Тайный проект",
+      "icon": "delapouite/tv-tower",
+      "description": "Мощный передатчик ведёт пропаганду на соседние земли.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 180,
+      "mana_cost": 10,
+      "build_turns": 2,
+      "effects": {
+        "enemy_stability_per_turn": 1,
+        "enemy_income_reduction": 0.03
+      }
+    },
+    "siege_park": {
+      "key": "siege_park",
+      "name": "Осадный парк",
+      "subtitle": "Военный проект",
+      "icon": "delapouite/siege-tower",
+      "description": "Осадные орудия и запасы для них держат соседа в постоянном напряжении.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 230,
+      "mana_cost": 0,
+      "build_turns": 3,
+      "effects": {
+        "enemy_army_reduction": 0.06
+      }
+    },
+    "siege_batteries": {
+      "key": "siege_batteries",
+      "name": "Осадные батареи",
+      "subtitle": "Военный проект",
+      "icon": "skoll/siege-ram",
+      "description": "Тяжёлые батареи на границе сковывают вражеские корпуса.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 210,
+      "mana_cost": 0,
+      "build_turns": 3,
+      "effects": {
+        "enemy_army_reduction": 0.04,
+        "enemy_stability_per_turn": 1
+      }
+    },
+    "blockade_squadron": {
+      "key": "blockade_squadron",
+      "name": "Блокадная эскадра",
+      "subtitle": "Морской проект",
+      "icon": "delapouite/sinking-ship",
+      "description": "Эскадра перекрывает морские пути соседа и душит его торговлю.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 280,
+      "mana_cost": 10,
+      "build_turns": 3,
+      "effects": {
+        "enemy_income_reduction": 0.08
+      }
+    },
+    "submarine_raiders": {
+      "key": "submarine_raiders",
+      "name": "Подводные рейдеры",
+      "subtitle": "Морской проект",
+      "icon": "delapouite/submarine",
+      "description": "Подлодки топят чужие транспорты и срывают поставки сырья.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 240,
+      "mana_cost": 0,
+      "build_turns": 3,
+      "effects": {
+        "enemy_income_reduction": 0.07
+      }
+    },
+    "torpedo_flotilla": {
+      "key": "torpedo_flotilla",
+      "name": "Торпедные флотилии",
+      "subtitle": "Морской проект",
+      "icon": "delapouite/torpedo",
+      "description": "Торпедные катера тревожат чужое побережье и сковывают гарнизоны.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 220,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "enemy_income_reduction": 0.04,
+        "enemy_army_reduction": 0.02
+      }
+    },
+    "privateer_flotilla": {
+      "key": "privateer_flotilla",
+      "name": "Каперские отряды",
+      "subtitle": "Морской проект",
+      "icon": "delapouite/paddles",
+      "description": "Каперы под имперским флагом грабят вражеские торговые суда.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 170,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "enemy_income_reduction": 0.05
+      }
+    },
+    "expeditionary_corps": {
+      "key": "expeditionary_corps",
+      "name": "Экспедиционный корпус",
+      "subtitle": "Военный проект",
+      "icon": "lorc/black-flag",
+      "description": "Отборный корпус сковывает силы соседа на его же границах.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 230,
+      "mana_cost": 0,
+      "build_turns": 3,
+      "effects": {
+        "enemy_army_reduction": 0.04,
+        "enemy_stability_per_turn": 1
+      }
+    },
+    "partisan_cells": {
+      "key": "partisan_cells",
+      "name": "Партизанские ячейки",
+      "subtitle": "Тайный проект",
+      "icon": "delapouite/goblin-camp",
+      "description": "Тайные отряды устраивают диверсии и нарушают снабжение врага.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 190,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "enemy_army_reduction": 0.03,
+        "enemy_income_reduction": 0.02
+      }
+    },
+    "smear_campaign": {
+      "key": "smear_campaign",
+      "name": "Клеветническая кампания",
+      "subtitle": "Тайный проект",
+      "icon": "delapouite/crime-scene-tape",
+      "description": "Слухи и подметные письма подрывают доверие к власти соседа.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 140,
+      "mana_cost": 8,
+      "build_turns": 2,
+      "effects": {
+        "enemy_stability_per_turn": 2,
+        "enemy_income_reduction": 0.01
+      }
+    },
+    "filtration_camps": {
+      "key": "filtration_camps",
+      "name": "Фильтрационные лагеря",
+      "subtitle": "Тайный проект",
+      "icon": "delapouite/cage",
+      "description": "Лагеря для задержанных чужаков изолируют недовольных и пугают соседей.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 200,
+      "mana_cost": 0,
+      "build_turns": 3,
+      "effects": {
+        "enemy_stability_per_turn": 2,
+        "enemy_army_reduction": 0.02
+      }
+    },
+    "economic_blockade": {
+      "key": "economic_blockade",
+      "name": "Экономическая блокада",
+      "subtitle": "Торговый проект",
+      "icon": "lorc/manacles",
+      "description": "Запрет торговли и конфискация грузов бьют по чужой казне.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 220,
+      "mana_cost": 10,
+      "build_turns": 3,
+      "effects": {
+        "enemy_income_reduction": 0.07
+      }
+    },
+    "windpumps": {
+      "key": "windpumps",
+      "name": "Ветряные насосы",
+      "subtitle": "Хозяйственный проект",
+      "icon": "delapouite/windpump",
+      "description": "Насосы поднимают воду из колодцев и орошают поля даже в засуху.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 100,
+      "mana_cost": 0,
+      "build_turns": 1,
+      "effects": {
+        "income_percent": 0.03,
+        "manpower_per_turn": {
+          "peasants": 50
+        }
+      }
+    },
+    "water_reservoirs": {
+      "key": "water_reservoirs",
+      "name": "Водохранилища",
+      "subtitle": "Хозяйственный проект",
+      "icon": "delapouite/water-tank",
+      "description": "Запасы воды в резервуарах обеспечивают города и производства в любое время года.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 130,
+      "mana_cost": 0,
+      "build_turns": 1,
+      "effects": {
+        "income_percent": 0.02,
+        "manpower_per_turn": {
+          "peasants": 80
+        },
+        "death_rate_reduction": 0.0004
+      }
+    },
+    "city_fountains": {
+      "key": "city_fountains",
+      "name": "Городские фонтаны",
+      "subtitle": "Хозяйственный проект",
+      "icon": "delapouite/water-fountain",
+      "description": "Фонтаны и водопроводы украшают города, привлекая ремесленников и торговцев.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 90,
+      "mana_cost": 0,
+      "build_turns": 1,
+      "effects": {
+        "income_percent": 0.02,
+        "manpower_per_turn": {
+          "burghers": 35
+        },
+        "birth_rate_bonus": 0.0003,
+        "death_rate_reduction": 0.0002
+      }
+    },
+    "rail_crossings": {
+      "key": "rail_crossings",
+      "name": "Железнодорожные переезды",
+      "subtitle": "Торговый проект",
+      "icon": "delapouite/level-crossing",
+      "description": "Оборудованные переезды и станции ускоряют перевозку товаров и войск.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 150,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "income_percent": 0.03,
+        "army_power_percent": 0.02
+      }
+    },
+    "power_pylons": {
+      "key": "power_pylons",
+      "name": "Электрические столбы",
+      "subtitle": "Промышленный проект",
+      "icon": "delapouite/pylon",
+      "description": "Линии электропередачи тянут ток к заводам и мастерским, снижая издержки.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 170,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "income_percent": 0.03,
+        "expense_reduction": 0.02
+      }
+    },
+    "wooden_manors": {
+      "key": "wooden_manors",
+      "name": "Городские усадьбы",
+      "subtitle": "Хозяйственный проект",
+      "icon": "delapouite/wood-cabin",
+      "description": "Уютные усадьбы и доходные дома привлекают в провинцию состоятельных горожан.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 120,
+      "mana_cost": 0,
+      "build_turns": 1,
+      "effects": {
+        "income_percent": 0.03,
+        "manpower_per_turn": {
+          "burghers": 25
+        }
+      }
+    },
+    "barricades": {
+      "key": "barricades",
+      "name": "Баррикады",
+      "subtitle": "Оборонительный проект",
+      "icon": "delapouite/barricade",
+      "description": "Улицы и перекрёстки перекрыты баррикадами, готовыми остановить любого пришельца.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 90,
+      "mana_cost": 0,
+      "build_turns": 1,
+      "effects": {
+        "raid_reduction": 0.06
+      }
+    },
+    "road_barriers": {
+      "key": "road_barriers",
+      "name": "Заграждения на дорогах",
+      "subtitle": "Оборонительный проект",
+      "icon": "delapouite/barrier",
+      "description": "Рогатки и заставы на дорогах замедляют движение враждебных отрядов.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 110,
+      "mana_cost": 0,
+      "build_turns": 1,
+      "effects": {
+        "raid_reduction": 0.05,
+        "income_percent": 0.01
+      }
+    },
+    "stone_towers": {
+      "key": "stone_towers",
+      "name": "Каменные башни",
+      "subtitle": "Оборонительный проект",
+      "icon": "lorc/stone-tower",
+      "description": "Старые каменные башни превращены в наблюдательные и пулемётные посты.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 160,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "raid_reduction": 0.1
+      }
+    },
+    "guarded_towers": {
+      "key": "guarded_towers",
+      "name": "Сторожевые бастионы",
+      "subtitle": "Оборонительный проект",
+      "icon": "lorc/guarded-tower",
+      "description": "Бастионы с гарнизоном контролируют подступы к провинции.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 190,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "raid_reduction": 0.12
+      }
+    },
+    "border_outposts": {
+      "key": "border_outposts",
+      "name": "Пограничные заставы",
+      "subtitle": "Оборонительный проект",
+      "icon": "delapouite/block-house",
+      "description": "Бетонные заставы на границе первыми встречают чужие рейды.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 170,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "raid_reduction": 0.09,
+        "army_power_percent": 0.01
+      }
+    },
+    "fortress_gates": {
+      "key": "fortress_gates",
+      "name": "Крепостные ворота",
+      "subtitle": "Оборонительный проект",
+      "icon": "delapouite/medieval-gate",
+      "description": "Ворота с подъёмными мостами и караульными укрепляют старые крепости.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 160,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "raid_reduction": 0.08
+      }
+    },
+    "defensive_walls": {
+      "key": "defensive_walls",
+      "name": "Опорные стены",
+      "subtitle": "Оборонительный проект",
+      "icon": "heavenly-dog/defensive-wall",
+      "description": "Длинные оборонительные стены прикрывают провинцию от набегов с суши.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 210,
+      "mana_cost": 0,
+      "build_turns": 3,
+      "effects": {
+        "raid_reduction": 0.14
+      }
+    },
+    "citadel": {
+      "key": "citadel",
+      "name": "Цитадель",
+      "subtitle": "Оборонительный проект",
+      "icon": "lorc/locked-fortress",
+      "description": "Мощная цитадель с гарнизоном — последний довод провинции в любой войне.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 300,
+      "mana_cost": 10,
+      "build_turns": 4,
+      "effects": {
+        "raid_reduction": 0.25,
+        "army_power_percent": 0.03
+      }
+    },
+    "field_camps": {
+      "key": "field_camps",
+      "name": "Военные лагеря",
+      "subtitle": "Военный проект",
+      "icon": "delapouite/camping-tent",
+      "description": "Палаточные городки и учебные плацы позволяют быстро разворачивать полки.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 140,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "army_power_percent": 0.04,
+        "manpower_per_turn": {
+          "peasants": 40
+        }
+      }
+    },
+    "oil_pumps": {
+      "key": "oil_pumps",
+      "name": "Нефтяные качалки",
+      "subtitle": "Промышленный проект",
+      "icon": "delapouite/oil-pump",
+      "description": "Качалки продолжают добычу нефти даже на истощённых участках, пополняя казну.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 170,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "income_percent": 0.05,
+        "expense_reduction": 0.01
+      }
+    },
+    "fuel_stations": {
+      "key": "fuel_stations",
+      "name": "Топливные заправки",
+      "subtitle": "Транспортный проект",
+      "icon": "delapouite/round-silo",
+      "description": "Сеть заправок обеспечивает армию и города горючим и приносит пошлины.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 120,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "income_percent": 0.03,
+        "army_power_percent": 0.01
+      }
+    },
+    "hydro_turbines": {
+      "key": "hydro_turbines",
+      "name": "Гидротурбины",
+      "subtitle": "Энергетический проект",
+      "icon": "caro-asercion/water-mill",
+      "description": "Плотинные турбины дают дешёвый ток заводам и снижают издержки провинции.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 210,
+      "mana_cost": 10,
+      "build_turns": 3,
+      "effects": {
+        "income_percent": 0.06,
+        "expense_reduction": 0.02
+      }
+    },
+    "pipelines": {
+      "key": "pipelines",
+      "name": "Магистральные трубопроводы",
+      "subtitle": "Промышленный проект",
+      "icon": "delapouite/tee-pipe",
+      "description": "Трубопроводы связывают промыслы с заводами и ускоряют товарооборот.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 150,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "income_percent": 0.04
+      }
+    },
+    "street_lighting": {
+      "key": "street_lighting",
+      "name": "Уличное освещение",
+      "subtitle": "Городской проект",
+      "icon": "delapouite/double-street-lights",
+      "description": "Электрические фонари делают улицы безопаснее и привлекают горожан.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 120,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "income_percent": 0.03,
+        "manpower_per_turn": {
+          "burghers": 30
+        },
+        "birth_rate_bonus": 0.0002
+      }
+    },
+    "public_works": {
+      "key": "public_works",
+      "name": "Общественные работы",
+      "subtitle": "Хозяйственный проект",
+      "icon": "delapouite/wheelbarrow",
+      "description": "Оплачиваемые общественные работы кормят крестьян и обустраивают провинцию.",
+      "target": "self",
+      "kind": "action",
+      "money_cost": 110,
+      "mana_cost": 0,
+      "build_turns": 1,
+      "effects": {
+        "income_percent": 0.02,
+        "manpower_per_turn": {
+          "peasants": 35
+        },
+        "literacy_bonus": 0.01
+      }
+    },
+    "city_transport": {
+      "key": "city_transport",
+      "name": "Городской транспорт",
+      "subtitle": "Транспортный проект",
+      "icon": "caro-asercion/bus-stop",
+      "description": "Автобусные и трамвайные линии связывают рабочие окраины с заводами.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 130,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "income_percent": 0.03,
+        "manpower_per_turn": {
+          "burghers": 30
+        }
+      }
+    },
+    "town_hall": {
+      "key": "town_hall",
+      "name": "Городская ратуша",
+      "subtitle": "Административный проект",
+      "icon": "caro-asercion/clock-tower",
+      "description": "Ратуша с башней часов собирает управление городом в одних руках.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 160,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "income_percent": 0.04,
+        "manpower_per_turn": {
+          "burghers": 20
+        }
+      }
+    },
+    "workers_housing": {
+      "key": "workers_housing",
+      "name": "Рабочие посёлки",
+      "subtitle": "Хозяйственный проект",
+      "icon": "delapouite/house",
+      "description": "Добротные дома для рабочих удерживают семьи у заводов и растят население.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 120,
+      "mana_cost": 0,
+      "build_turns": 1,
+      "effects": {
+        "income_percent": 0.02,
+        "manpower_per_turn": {
+          "peasants": 80
+        },
+        "birth_rate_bonus": 0.0006,
+        "death_rate_reduction": 0.0004
+      }
+    },
+    "apiaries": {
+      "key": "apiaries",
+      "name": "Пасеки",
+      "subtitle": "Хозяйственный проект",
+      "icon": "delapouite/beehive",
+      "description": "Пасеки при колониях дают мёд, воск и стабильный доход сёл.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 90,
+      "mana_cost": 0,
+      "build_turns": 1,
+      "effects": {
+        "income_percent": 0.02,
+        "manpower_per_turn": {
+          "peasants": 35
+        }
+      }
+    },
+    "poultry_farms": {
+      "key": "poultry_farms",
+      "name": "Птицеводческие хозяйства",
+      "subtitle": "Хозяйственный проект",
+      "icon": "delapouite/bird-house",
+      "description": "Птичники и фермы обеспечивают города провизией круглый год.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 85,
+      "mana_cost": 0,
+      "build_turns": 1,
+      "effects": {
+        "income_percent": 0.02,
+        "manpower_per_turn": {
+          "peasants": 30
+        }
+      }
+    },
+    "fishing_artels": {
+      "key": "fishing_artels",
+      "name": "Рыболовные артели",
+      "subtitle": "Хозяйственный проект",
+      "icon": "delapouite/fishing",
+      "description": "Артели рыбаков снабжают провинцию рыбой и дают работу прибрежным семьям.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 100,
+      "mana_cost": 0,
+      "build_turns": 1,
+      "effects": {
+        "income_percent": 0.03,
+        "manpower_per_turn": {
+          "peasants": 40
+        }
+      }
+    },
+    "tile_kilns": {
+      "key": "tile_kilns",
+      "name": "Черепичные печи",
+      "subtitle": "Промышленный проект",
+      "icon": "delapouite/brick-wall",
+      "description": "Обжиговые печи производят кирпич и черепицу для растущих городов.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 150,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "income_percent": 0.03,
+        "expense_reduction": 0.02
+      }
+    },
+    "amusement_parks": {
+      "key": "amusement_parks",
+      "name": "Парки развлечений",
+      "subtitle": "Городской проект",
+      "icon": "delapouite/carousel",
+      "description": "Карусели и ярмарочные площади привлекают горожан и торговцев.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 140,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "income_percent": 0.03,
+        "manpower_per_turn": {
+          "burghers": 25
+        },
+        "birth_rate_bonus": 0.0003
+      }
+    },
+    "amphitheater": {
+      "key": "amphitheater",
+      "name": "Амфитеатр",
+      "subtitle": "Культурный проект",
+      "icon": "delapouite/coliseum",
+      "description": "Открытая арена собирает на представления жителей окрестных городов.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 170,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "income_percent": 0.03,
+        "manpower_per_turn": {
+          "burghers": 30
+        }
+      }
+    },
+    "village_huts": {
+      "key": "village_huts",
+      "name": "Сельские хижины",
+      "subtitle": "Хозяйственный проект",
+      "icon": "delapouite/huts-village",
+      "description": "Новые дворы и хижины расширяют поселения и увеличивают приток крестьян.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 85,
+      "mana_cost": 0,
+      "build_turns": 1,
+      "effects": {
+        "income_percent": 0.02,
+        "manpower_per_turn": {
+          "peasants": 70
+        }
+      }
+    },
+    "rifle_ranges": {
+      "key": "rifle_ranges",
+      "name": "Стрелковые полигоны",
+      "subtitle": "Военный проект",
+      "icon": "delapouite/police-target",
+      "description": "Стрельбища и мишенные поля поднимают меткость линейных рот.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 130,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "army_power_percent": 0.04
+      }
+    },
+    "assault_ranges": {
+      "key": "assault_ranges",
+      "name": "Штурмовые городки",
+      "subtitle": "Военный проект",
+      "icon": "quoting/trench-assault",
+      "description": "Учебные окопы и полосы препятствий готовят солдат к штурму позиций.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 170,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "army_power_percent": 0.05,
+        "manpower_per_turn": {
+          "peasants": 25
+        }
+      }
+    },
+    "assault_schools": {
+      "key": "assault_schools",
+      "name": "Школы штурма укреплений",
+      "subtitle": "Военный проект",
+      "icon": "quoting/bunker-assault",
+      "description": "Офицеры учатся брать ДОТы и укрепрайоны малыми штурмовыми группами.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 200,
+      "mana_cost": 0,
+      "build_turns": 3,
+      "effects": {
+        "army_power_percent": 0.06
+      }
+    },
+    "signal_corps": {
+      "key": "signal_corps",
+      "name": "Полковые знамёна",
+      "subtitle": "Военный проект",
+      "icon": "delapouite/walkie-talkie",
+      "description": "Знамёна и сигнальные команды укрепляют связь между полками в бою.",
+      "target": "self",
+      "kind": "action",
+      "money_cost": 140,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "army_power_percent": 0.03,
+        "raid_reduction": 0.03
+      }
+    },
+    "veterans_banner": {
+      "key": "veterans_banner",
+      "name": "Ветеранские дружины",
+      "subtitle": "Военный проект",
+      "icon": "lorc/tattered-banner",
+      "description": "Отставные офицеры и ветераны обучают новобранцев и поддерживают дух.",
+      "target": "self",
+      "kind": "action",
+      "money_cost": 160,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "army_power_percent": 0.04,
+        "manpower_per_turn": {
+          "nobles": 4
+        }
+      }
+    },
+    "white_tower": {
+      "key": "white_tower",
+      "name": "Белая башня",
+      "subtitle": "Оборонительный проект",
+      "icon": "lorc/white-tower",
+      "description": "Высокая белая башня с сигнальным постом заранее замечает вражеские отряды.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 180,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "raid_reduction": 0.12
+      }
+    },
+    "heart_tower": {
+      "key": "heart_tower",
+      "name": "Дозорная башня",
+      "subtitle": "Оборонительный проект",
+      "icon": "lorc/heart-tower",
+      "description": "Башня с гарнизоном прикрывает дорогу и ближние селения.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 160,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "raid_reduction": 0.1,
+        "army_power_percent": 0.01
+      }
+    },
+    "old_castle": {
+      "key": "old_castle",
+      "name": "Старинный замок",
+      "subtitle": "Оборонительный проект",
+      "icon": "lorc/castle",
+      "description": "Отремонтированный замок становится опорным пунктом провинциальной обороны.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 230,
+      "mana_cost": 0,
+      "build_turns": 3,
+      "effects": {
+        "raid_reduction": 0.16
+      }
+    },
+    "stone_castle": {
+      "key": "stone_castle",
+      "name": "Каменная твердыня",
+      "subtitle": "Оборонительный проект",
+      "icon": "delapouite/castle",
+      "description": "Толстые стены и башни превращают старую крепость в неприступный оплот.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 200,
+      "mana_cost": 0,
+      "build_turns": 3,
+      "effects": {
+        "raid_reduction": 0.14
+      }
+    },
+    "sea_citadel": {
+      "key": "sea_citadel",
+      "name": "Приморская цитадель",
+      "subtitle": "Оборонительный проект",
+      "icon": "delapouite/qaitbay-citadel",
+      "description": "Цитадель на берегу защищает порт и собирает пошлины с проходящих судов.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 220,
+      "mana_cost": 0,
+      "build_turns": 3,
+      "effects": {
+        "raid_reduction": 0.13,
+        "income_percent": 0.02
+      }
+    },
+    "portcullis": {
+      "key": "portcullis",
+      "name": "Крепостная решётка",
+      "subtitle": "Оборонительный проект",
+      "icon": "lorc/portculis",
+      "description": "Опускные решётки и подъёмные мосты перекрывают подступы к воротам.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 150,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "raid_reduction": 0.08
+      }
+    },
+    "palisades": {
+      "key": "palisades",
+      "name": "Деревянные палисады",
+      "subtitle": "Оборонительный проект",
+      "icon": "delapouite/palisade",
+      "description": "Заострённые брёвна и частоколы прикрывают окраины от внезапных набегов.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 90,
+      "mana_cost": 0,
+      "build_turns": 1,
+      "effects": {
+        "raid_reduction": 0.05
+      }
+    },
+    "tank_traps": {
+      "key": "tank_traps",
+      "name": "Противотанковые надолбы",
+      "subtitle": "Оборонительный проект",
+      "icon": "delapouite/stakes-fence",
+      "description": "Бетонные и стальные надолбы останавливают бронеавтомобили на подступах.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 130,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "raid_reduction": 0.09
+      }
+    },
+    "sandbags": {
+      "key": "sandbags",
+      "name": "Мешки с песком",
+      "subtitle": "Оборонительный проект",
+      "icon": "delapouite/concrete-bag",
+      "description": "Пулемётные гнёзда и окопы в мешках с песком надёжно укрывают гарнизон.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 100,
+      "mana_cost": 0,
+      "build_turns": 1,
+      "effects": {
+        "raid_reduction": 0.07
+      }
+    },
+    "caltrops": {
+      "key": "caltrops",
+      "name": "Противоконные рогатки",
+      "subtitle": "Оборонительный проект",
+      "icon": "delapouite/traffic-cone",
+      "description": "Металлические рогатки на дорогах замедляют конницу и обозы противника.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 90,
+      "mana_cost": 0,
+      "build_turns": 1,
+      "effects": {
+        "raid_reduction": 0.06
+      }
+    },
+    "command_bunker": {
+      "key": "command_bunker",
+      "name": "Командный бункер",
+      "subtitle": "Оборонительный проект",
+      "icon": "delapouite/base-dome",
+      "description": "Защищённый узел связи удерживает управление войсками под обстрелом.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 240,
+      "mana_cost": 10,
+      "build_turns": 3,
+      "effects": {
+        "army_power_percent": 0.04,
+        "raid_reduction": 0.08
+      }
+    },
+    "military_base": {
+      "key": "military_base",
+      "name": "Военная база",
+      "subtitle": "Военный проект",
+      "icon": "delapouite/player-base",
+      "description": "Большой военный городок с арсеналами и плацами для новых полков.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 260,
+      "mana_cost": 0,
+      "build_turns": 3,
+      "effects": {
+        "army_power_percent": 0.06,
+        "raid_reduction": 0.04
+      }
+    },
+    "electric_fences": {
+      "key": "electric_fences",
+      "name": "Электрические заграждения",
+      "subtitle": "Оборонительный проект",
+      "icon": "lorc/tesla-turret",
+      "description": "Проволочные заграждения под током трудно преодолеть без потерь.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 220,
+      "mana_cost": 15,
+      "build_turns": 3,
+      "effects": {
+        "raid_reduction": 0.1,
+        "army_power_percent": 0.02
+      }
+    },
+    "armored_points": {
+      "key": "armored_points",
+      "name": "Бронированные огневые точки",
+      "subtitle": "Оборонительный проект",
+      "icon": "delapouite/machine-gun-magazine",
+      "description": "Подвижные бронированные щиты с пулемётами прикрывают пехоту в обороне.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 190,
+      "mana_cost": 10,
+      "build_turns": 2,
+      "effects": {
+        "army_power_percent": 0.03,
+        "raid_reduction": 0.06
+      }
+    },
+    "gunnery_school": {
+      "key": "gunnery_school",
+      "name": "Артиллерийское училище",
+      "subtitle": "Военный проект",
+      "icon": "lorc/reticule",
+      "description": "Офицеры-артиллеристы осваивают точную наводку и корректировку огня.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 160,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "army_power_percent": 0.04
+      }
+    },
+    "target_ranges": {
+      "key": "target_ranges",
+      "name": "Учебные стрельбища",
+      "subtitle": "Военный проект",
+      "icon": "delapouite/convergence-target",
+      "description": "Постоянные стрельбища позволяют тренировать резервистов без отрыва от хозяйства.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 120,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "army_power_percent": 0.03
+      }
+    },
+    "repair_arsenals": {
+      "key": "repair_arsenals",
+      "name": "Ремонтные арсеналы",
+      "subtitle": "Военный проект",
+      "icon": "lorc/tinker",
+      "description": "Мастерские восстанавливают орудия и технику, экономя на закупках.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 170,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "army_power_percent": 0.03,
+        "expense_reduction": 0.02
+      }
+    },
+    "naval_wharves": {
+      "key": "naval_wharves",
+      "name": "Военные причалы",
+      "subtitle": "Морской проект",
+      "icon": "delapouite/mooring-bollard",
+      "description": "Причалы с кранами и складами ускоряют постройку и снаряжение кораблей.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 170,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "income_percent": 0.04,
+        "army_power_percent": 0.02
+      }
+    },
+    "admiralty": {
+      "key": "admiralty",
+      "name": "Адмиралтейство",
+      "subtitle": "Морской проект",
+      "icon": "delapouite/ship-wheel",
+      "description": "Морское ведомство готовит экипажи и координирует действия эскадр.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 220,
+      "mana_cost": 0,
+      "build_turns": 3,
+      "effects": {
+        "army_power_percent": 0.05,
+        "income_percent": 0.02
+      }
+    },
+    "lifeboat_stations": {
+      "key": "lifeboat_stations",
+      "name": "Спасательные станции",
+      "subtitle": "Морской проект",
+      "icon": "delapouite/life-buoy",
+      "description": "Станции с лодками спасают моряков и охраняют побережье от контрабанды.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 110,
+      "mana_cost": 0,
+      "build_turns": 1,
+      "effects": {
+        "raid_reduction": 0.04,
+        "income_percent": 0.01
+      }
+    },
+    "rescue_service": {
+      "key": "rescue_service",
+      "name": "Береговая охрана",
+      "subtitle": "Морской проект",
+      "icon": "delapouite/life-jacket",
+      "description": "Дозорные посты и спасатели прикрывают побережье и порты провинции.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 90,
+      "mana_cost": 0,
+      "build_turns": 1,
+      "effects": {
+        "raid_reduction": 0.05
+      }
+    },
+    "imperial_museum": {
+      "key": "imperial_museum",
+      "name": "Имперский музей",
+      "subtitle": "Культурный проект",
+      "icon": "delapouite/ionic-column",
+      "description": "Музей собирает древности и произведения искусства, питая имперский дух.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 160,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "income_percent": 0.02,
+        "mana_regen": 3,
+        "literacy_bonus": 0.03
+      }
+    },
+    "imperial_monuments": {
+      "key": "imperial_monuments",
+      "name": "Имперские монументы",
+      "subtitle": "Культурный проект",
+      "icon": "delapouite/obelisk",
+      "description": "Обелиски и памятники напоминают подданным о величии Империи.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 130,
+      "mana_cost": 5,
+      "build_turns": 2,
+      "effects": {
+        "income_percent": 0.01,
+        "mana_regen": 4
+      }
+    },
+    "research_institute": {
+      "key": "research_institute",
+      "name": "Исследовательский институт",
+      "subtitle": "Научный проект",
+      "icon": "lord-berandas/microscope",
+      "description": "Учёные института изучают природу маны и готовят новые открытия.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 190,
+      "mana_cost": 10,
+      "build_turns": 3,
+      "effects": {
+        "mana_regen": 7,
+        "literacy_bonus": 0.04
+      }
+    },
+    "optical_workshop": {
+      "key": "optical_workshop",
+      "name": "Оптическая мастерская",
+      "subtitle": "Научный проект",
+      "icon": "lorc/microscope-lens",
+      "description": "Точная оптика делает приборы наблюдения и усиливает магические опыты.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 150,
+      "mana_cost": 5,
+      "build_turns": 2,
+      "effects": {
+        "mana_regen": 5,
+        "income_percent": 0.01,
+        "literacy_bonus": 0.02
+      }
+    },
+    "computing_bureau": {
+      "key": "computing_bureau",
+      "name": "Вычислительное бюро",
+      "subtitle": "Научный проект",
+      "icon": "lord-berandas/computing",
+      "description": "Счётные машины ускоряют учёт налогов, складов и армейских припасов.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 180,
+      "mana_cost": 8,
+      "build_turns": 2,
+      "effects": {
+        "income_percent": 0.03,
+        "expense_reduction": 0.02,
+        "literacy_bonus": 0.03
+      }
+    },
+    "precision_mechanics": {
+      "key": "precision_mechanics",
+      "name": "Завод точной механики",
+      "subtitle": "Промышленный проект",
+      "icon": "darkzaitzev/big-gear",
+      "description": "Шестерни, прицелы и приборы собственного производства повышают мощь армии.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 170,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "army_power_percent": 0.03,
+        "expense_reduction": 0.01
+      }
+    },
+    "automatic_lines": {
+      "key": "automatic_lines",
+      "name": "Автоматические линии",
+      "subtitle": "Промышленный проект",
+      "icon": "lorc/mechanical-arm",
+      "description": "Механические руки и конвейеры ускоряют производство и снижают расходы.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 200,
+      "mana_cost": 5,
+      "build_turns": 2,
+      "effects": {
+        "income_percent": 0.03,
+        "expense_reduction": 0.03
+      }
+    },
+    "radio_laboratory": {
+      "key": "radio_laboratory",
+      "name": "Радиолаборатория",
+      "subtitle": "Научный проект",
+      "icon": "lorc/spoutnik",
+      "description": "Опыты с радиоволнами открывают новые средства связи для армии и магов.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 200,
+      "mana_cost": 12,
+      "build_turns": 2,
+      "effects": {
+        "mana_regen": 5,
+        "army_power_percent": 0.02
+      }
+    },
+    "radar_station": {
+      "key": "radar_station",
+      "name": "Радиолокационная станция",
+      "subtitle": "Научный проект",
+      "icon": "lorc/radar-dish",
+      "description": "Опытная радиолокация засекает самолёты и корабли задолго до подхода.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 240,
+      "mana_cost": 15,
+      "build_turns": 3,
+      "effects": {
+        "army_power_percent": 0.04,
+        "raid_reduction": 0.06
+      }
+    },
+    "atomic_laboratory": {
+      "key": "atomic_laboratory",
+      "name": "Атомная лаборатория",
+      "subtitle": "Научный проект",
+      "icon": "delapouite/nuclear-plant",
+      "description": "Секретная лаборатория исследует тайны атома и магической энергии.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 300,
+      "mana_cost": 25,
+      "build_turns": 4,
+      "effects": {
+        "mana_regen": 10,
+        "army_power_percent": 0.02
+      }
+    },
+    "circuit_workshop": {
+      "key": "circuit_workshop",
+      "name": "Мастерская контуров",
+      "subtitle": "Научный проект",
+      "icon": "lorc/circuitry",
+      "description": "Сложные электрические контуры усиливают приборы и снижают потери энергии.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 190,
+      "mana_cost": 10,
+      "build_turns": 2,
+      "effects": {
+        "mana_regen": 4,
+        "expense_reduction": 0.02
+      }
+    },
+    "mechanical_workshop": {
+      "key": "mechanical_workshop",
+      "name": "Механическая мастерская",
+      "subtitle": "Промышленный проект",
+      "icon": "lorc/cog-lock",
+      "description": "Замки, насосы и станки местной сборки дешевле привозных и надёжнее.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 160,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "expense_reduction": 0.02,
+        "income_percent": 0.02,
+        "literacy_bonus": 0.01
+      }
+    },
+    "geoprospecting": {
+      "key": "geoprospecting",
+      "name": "Геологоразведка",
+      "subtitle": "Научный проект",
+      "icon": "delapouite/sextant",
+      "description": "Топографы и геологи находят новые рудные жилы и удобные пути для торговли.",
+      "target": "self",
+      "kind": "action",
+      "money_cost": 150,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "income_percent": 0.03
+      }
+    },
+    "substations": {
+      "key": "substations",
+      "name": "Электрические подстанции",
+      "subtitle": "Энергетический проект",
+      "icon": "sbed/unplugged",
+      "description": "Подстанции доводят ток до фабрик и мастерских без перебоев.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 140,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "income_percent": 0.02,
+        "expense_reduction": 0.01
+      }
+    },
+    "eastern_mosques": {
+      "key": "eastern_mosques",
+      "name": "Восточные мечети",
+      "subtitle": "Духовный проект",
+      "icon": "delapouite/samara-mosque",
+      "description": "Мечети восточных провинций воспитывают духовенство и укрепляют веру.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 140,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "mana_regen": 4,
+        "manpower_per_turn": {
+          "clergy": 5
+        }
+      }
+    },
+    "eastern_shrines": {
+      "key": "eastern_shrines",
+      "name": "Дальневосточные кумирни",
+      "subtitle": "Духовный проект",
+      "icon": "delapouite/shinto-shrine",
+      "description": "Кумирни и священные рощи собирают паломников и хранителей обрядов.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 130,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "mana_regen": 3,
+        "manpower_per_turn": {
+          "clergy": 4
+        }
+      }
+    },
+    "ancient_pyramids": {
+      "key": "ancient_pyramids",
+      "name": "Древние пирамиды",
+      "subtitle": "Духовный проект",
+      "icon": "delapouite/mayan-pyramid",
+      "description": "Тайные обряды в древних пирамидах усиливают поток маны.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 170,
+      "mana_cost": 10,
+      "build_turns": 3,
+      "effects": {
+        "mana_regen": 7
+      }
+    },
+    "archaeological_digs": {
+      "key": "archaeological_digs",
+      "name": "Археологические раскопки",
+      "subtitle": "Научный проект",
+      "icon": "delapouite/ancient-ruins",
+      "description": "Раскопки руин дают реликвии и знания, полезные магам и историкам.",
+      "target": "self",
+      "kind": "action",
+      "money_cost": 140,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "mana_regen": 3,
+        "income_percent": 0.02
+      }
+    },
+    "martyrs_memorial": {
+      "key": "martyrs_memorial",
+      "name": "Мемориал мучеников",
+      "subtitle": "Духовный проект",
+      "icon": "delapouite/martyr-memorial",
+      "description": "Память о павших сплачивает народ и освящает имперскую власть.",
+      "target": "self",
+      "kind": "building",
+      "money_cost": 120,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "mana_regen": 3,
+        "income_percent": 0.01
+      }
+    },
+    "annexation_plans": {
+      "key": "annexation_plans",
+      "name": "Планы аннексии",
+      "subtitle": "Тайный проект",
+      "icon": "cathelineau/annexation",
+      "description": "Штабные картографы готовят планы присоединения чужих земель, сея тревогу.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 160,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "enemy_income_reduction": 0.03,
+        "enemy_stability_per_turn": 1
+      }
+    },
+    "occupation_admin": {
+      "key": "occupation_admin",
+      "name": "Оккупационная администрация",
+      "subtitle": "Тайный проект",
+      "icon": "cathelineau/occupy",
+      "description": "Готовые кадры для будущей оккупации подрывают управление соседа.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 190,
+      "mana_cost": 0,
+      "build_turns": 3,
+      "effects": {
+        "enemy_army_reduction": 0.03,
+        "enemy_stability_per_turn": 1
+      }
+    },
+    "subversive_leaflets": {
+      "key": "subversive_leaflets",
+      "name": "Подрывные листовки",
+      "subtitle": "Тайный проект",
+      "icon": "lorc/flying-flag",
+      "description": "Листовки и прокламации распространяют в чужих городах слухи о слабости власти.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 120,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "enemy_stability_per_turn": 2
+      }
+    },
+    "officials_terror": {
+      "key": "officials_terror",
+      "name": "Террор против чиновников",
+      "subtitle": "Тайный проект",
+      "icon": "delapouite/crosshair",
+      "description": "Угрозы и покушения на чиновников парализуют вражеское управление.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 170,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "enemy_stability_per_turn": 2,
+        "enemy_income_reduction": 0.02
+      }
+    },
+    "safe_crackers": {
+      "key": "safe_crackers",
+      "name": "Взломщики сейфов",
+      "subtitle": "Тайный проект",
+      "icon": "delapouite/lock-picking",
+      "description": "Специалисты по замкам выносят казну и документы из чужих учреждений.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 180,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "enemy_income_reduction": 0.04
+      }
+    },
+    "safe_houses": {
+      "key": "safe_houses",
+      "name": "Конспиративные квартиры",
+      "subtitle": "Тайный проект",
+      "icon": "delapouite/secret-door",
+      "description": "Тайные квартиры и ходы укрывают агентуру от чужой контрразведки.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 140,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "enemy_stability_per_turn": 1,
+        "enemy_army_reduction": 0.01
+      }
+    },
+    "religious_unrest": {
+      "key": "religious_unrest",
+      "name": "Религиозная смута",
+      "subtitle": "Тайный проект",
+      "icon": "lorc/gothic-cross",
+      "description": "Агитаторы стравливают конфессии соседа и раскалывают его общество.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 160,
+      "mana_cost": 8,
+      "build_turns": 2,
+      "effects": {
+        "enemy_stability_per_turn": 2
+      }
+    },
+    "sabotage_charges": {
+      "key": "sabotage_charges",
+      "name": "Диверсионные заряды",
+      "subtitle": "Тайный проект",
+      "icon": "lorc/demolish",
+      "description": "Заряды подрывают мосты, склады и железные дороги противника.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 210,
+      "mana_cost": 0,
+      "build_turns": 3,
+      "effects": {
+        "enemy_income_reduction": 0.05,
+        "enemy_army_reduction": 0.02
+      }
+    },
+    "demolition_balls": {
+      "key": "demolition_balls",
+      "name": "Разрушение укреплений",
+      "subtitle": "Тайный проект",
+      "icon": "lorc/wrecking-ball",
+      "description": "Агенты и инженеры готовят обрушение вражеских бастионов и казарм.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 230,
+      "mana_cost": 0,
+      "build_turns": 3,
+      "effects": {
+        "enemy_army_reduction": 0.04,
+        "enemy_income_reduction": 0.02
+      }
+    },
+    "fortress_siege_plots": {
+      "key": "fortress_siege_plots",
+      "name": "Осада вражеских твердынь",
+      "subtitle": "Тайный проект",
+      "icon": "lorc/tower-fall",
+      "description": "Планы осады и подкупа комендантов обрекают крепости соседа на падение.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 220,
+      "mana_cost": 0,
+      "build_turns": 3,
+      "effects": {
+        "enemy_army_reduction": 0.05
+      }
+    },
+    "spy_labyrinth": {
+      "key": "spy_labyrinth",
+      "name": "Шпионский лабиринт",
+      "subtitle": "Тайный проект",
+      "icon": "lorc/maze",
+      "description": "Многоходовые комбинации запутывают чужую разведку и выманивают её агентов.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 150,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "enemy_stability_per_turn": 1,
+        "enemy_income_reduction": 0.02
+      }
+    },
+    "secret_arrests": {
+      "key": "secret_arrests",
+      "name": "Тайные аресты",
+      "subtitle": "Тайный проект",
+      "icon": "lorc/handcuffs",
+      "description": "Похищения и тайные аресты лишают соседа опытных офицеров и чиновников.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 160,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "enemy_stability_per_turn": 2
+      }
+    },
+    "pow_camps": {
+      "key": "pow_camps",
+      "name": "Лагеря военнопленных",
+      "subtitle": "Тайный проект",
+      "icon": "delapouite/convict",
+      "description": "Сведения о лагерях и перебежчиках подрывают боевой дух чужой армии.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 170,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "enemy_army_reduction": 0.03
+      }
+    },
+    "prisoner_transports": {
+      "key": "prisoner_transports",
+      "name": "Этапы пленных",
+      "subtitle": "Тайный проект",
+      "icon": "delapouite/prisoner",
+      "description": "Перехват этапов и вербовка охраны ослабляют вражеские гарнизоны.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 150,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "enemy_army_reduction": 0.02,
+        "enemy_stability_per_turn": 1
+      }
+    },
+    "closed_borders": {
+      "key": "closed_borders",
+      "name": "Закрытые границы",
+      "subtitle": "Тайный проект",
+      "icon": "delapouite/closed-doors",
+      "description": "Эмбарго и таможенные кордоны перекрывают соседу торговые пути.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 150,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "enemy_income_reduction": 0.04
+      }
+    },
+    "foreign_intrigues": {
+      "key": "foreign_intrigues",
+      "name": "Межгосударственные интриги",
+      "subtitle": "Тайный проект",
+      "icon": "delapouite/spy",
+      "description": "Дипломаты и агенты ссорят соседа с его союзниками и партнёрами.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 160,
+      "mana_cost": 5,
+      "build_turns": 2,
+      "effects": {
+        "enemy_stability_per_turn": 1,
+        "enemy_income_reduction": 0.02
+      }
+    },
+    "shipping_raids": {
+      "key": "shipping_raids",
+      "name": "Потопление транспортов",
+      "subtitle": "Тайный проект",
+      "icon": "delapouite/ship-wreck",
+      "description": "Рейдеры топят торговые суда соседа и срывают его морскую торговлю.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 220,
+      "mana_cost": 0,
+      "build_turns": 3,
+      "effects": {
+        "enemy_income_reduction": 0.05
+      }
+    },
+    "harbor_raids": {
+      "key": "harbor_raids",
+      "name": "Набеги на гавани",
+      "subtitle": "Тайный проект",
+      "icon": "delapouite/ship-bow",
+      "description": "Внезапные нападения на порты жгут склады и уничтожают каботажный флот.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 180,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "enemy_income_reduction": 0.03,
+        "enemy_army_reduction": 0.02
+      }
+    },
+    "front_attrition": {
+      "key": "front_attrition",
+      "name": "Изнурение на фронте",
+      "subtitle": "Тайный проект",
+      "icon": "quoting/damaged-house",
+      "description": "Провокации и стычки на границе заставляют соседа держать войска в напряжении.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 190,
+      "mana_cost": 0,
+      "build_turns": 3,
+      "effects": {
+        "enemy_income_reduction": 0.03,
+        "enemy_stability_per_turn": 1
+      }
+    },
+    "railway_sabotage": {
+      "key": "railway_sabotage",
+      "name": "Подрыв железных дорог",
+      "subtitle": "Тайный проект",
+      "icon": "delapouite/tire-tracks",
+      "description": "Диверсанты разрушают пути и мосты, перекрывая переброску войск.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 170,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "enemy_army_reduction": 0.02,
+        "enemy_income_reduction": 0.02
+      }
+    },
+    "border_provocations": {
+      "key": "border_provocations",
+      "name": "Пограничные провокации",
+      "subtitle": "Тайный проект",
+      "icon": "delapouite/evasion",
+      "description": "Вооружённые стычки на границе подрывают доверие к власти соседа.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 140,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "enemy_stability_per_turn": 1
+      }
+    },
+    "arms_smuggling": {
+      "key": "arms_smuggling",
+      "name": "Контрабанда оружия",
+      "subtitle": "Тайный проект",
+      "icon": "delapouite/shotgun-rounds",
+      "description": "Тайные поставки оружия мятежникам ослабляют регулярную армию соседа.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 180,
+      "mana_cost": 0,
+      "build_turns": 2,
+      "effects": {
+        "enemy_army_reduction": 0.03
+      }
+    },
+    "ammo_depot_raids": {
+      "key": "ammo_depot_raids",
+      "name": "Рейды на склады боеприпасов",
+      "subtitle": "Тайный проект",
+      "icon": "lorc/bullets",
+      "description": "Диверсанты взрывают арсеналы и лишают вражеские полки снарядов.",
+      "target": "enemy",
+      "kind": "action",
+      "money_cost": 190,
+      "mana_cost": 0,
+      "build_turns": 3,
+      "effects": {
+        "enemy_army_reduction": 0.04
+      }
+    }
+  }
+}

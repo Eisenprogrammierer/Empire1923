@@ -1,0 +1,106 @@
+# Subsystem: presentation
+
+## game/presentation/__init__.py
+- Layer: presentation
+- Language: py
+- Imported by: `game/app.py`, `game/mapping/mapview/scene.py`, `game/presentation/app.py`, `game/presentation/ui/drawing.py`, `game/presentation/ui/widgets.py`, `game/screens/command/magic.py`, `game/screens/command/military/base.py`, `game/screens/command/military/draw.py`, `game/screens/command/military/layout.py`, `game/screens/command/strategy.py`, `game/screens/command/world.py`, `game/screens/core/main_menu.py`, `game/screens/core/map_screen/base.py`, `game/screens/core/map_screen/map_view.py`, `game/screens/core/map_screen/side.py`, `game/screens/core/saves.py`, `game/screens/narrative/demography.py`, `game/screens/narrative/story.py`, `game/screens/politics/council.py`, `game/screens/politics/decisions.py`, `game/screens/politics/diplomacy.py`, `game/screens/politics/laws/base.py`, `game/screens/politics/laws/draw.py`, `game/screens/politics/nations.py`, `game/screens/politics/support/screen.py`, `game/screens/realm/army.py`, `game/screens/realm/court.py`, `game/screens/realm/economy.py`, `game/screens/realm/institutions.py`, `game/screens/realm/projects/base.py`, `game/screens/realm/projects/draw.py`, `tests/test_politics_overview_ui.py`, `tests/test_politics_support_ui.py`, `tests/test_politics_ui.py`, `tests/test_projects.py`
+
+## game/presentation/app.py
+- Doc: show_story: Показывает слайды и вызывает ``on_complete`` после последнего.
+- Layer: presentation
+- Language: py
+- Symbols:
+  - `App` (class, line 45) `class App`
+  - `__init__` (method, line 48) `def __init__(self)`
+  - `content_rect` (method, line 109) `def content_rect(self)`
+  - `_create_display` (method, line 120) `def _create_display(self)`
+  - `set_fullscreen` (method, line 132) `def set_fullscreen(self, value)`
+  - `toggle_fullscreen` (method, line 146) `def toggle_fullscreen(self)`
+  - `_build_pause_buttons` (method, line 151) `def _build_pause_buttons(self)`
+  - `go` (method, line 186) `def go(self, name)`
+  - `new_game` (method, line 197) `def new_game(self)`
+  - `show_story` (method, line 212) `def show_story(self, slides, on_complete)`
+  - `_after_intro` (method, line 224) `def _after_intro(self)`
+  - `show_turn_reports` (method, line 227) `def show_turn_reports(self)`
+  - `_after_reports` (method, line 238) `def _after_reports(self)`
+  - `end_turn` (method, line 242) `def end_turn(self)`
+  - `_save_phase` (method, line 253) `def _save_phase(self)`
+  - `_try_autosave` (method, line 256) `def _try_autosave(self)`
+  - `save_slot` (method, line 264) `def save_slot(self, slot)`
+  - `load_slot` (method, line 277) `def load_slot(self, slot)`
+  - `continue_game` (method, line 292) `def continue_game(self)`
+  - `has_saves` (method, line 303) `def has_saves(self)`
+  - `_resume` (method, line 310) `def _resume(self)`
+  - `_to_saves` (method, line 313) `def _to_saves(self)`
+  - `_to_menu` (method, line 317) `def _to_menu(self)`
+  - `_quit` (method, line 322) `def _quit(self)`
+  - `_handle_events` (method, line 328) `def _handle_events(self)`
+  - `_nav_key` (method, line 383) `def _nav_key(key)`
+  - `_open_laws` (method, line 388) `def _open_laws(self)`
+  - `_topbar_laws_rect` (method, line 394) `def _topbar_laws_rect(self)`
+  - `_sync_topbar_laws_button` (method, line 419) `def _sync_topbar_laws_button(self)`
+  - `_handle_global_click` (method, line 428) `def _handle_global_click(self, pos)`
+  - `_update` (method, line 460) `def _update(self, dt)`
+  - `_metric_chips` (method, line 465) `def _metric_chips(self)`
+  - `_nav_item_rects` (method, line 492) `def _nav_item_rects(self)`
+  - `_draw_topbar` (method, line 510) `def _draw_topbar(self, surface)`
+  - `_draw_nav` (method, line 572) `def _draw_nav(self, surface)`
+  - `_draw_pause` (method, line 656) `def _draw_pause(self, surface)`
+  - `_draw` (method, line 695) `def _draw(self)`
+  - `run` (method, line 716) `def run(self)`
+- Depends on: `game/campaign/saves.py`, `game/campaign/state/__init__.py`, `game/campaign/story.py`, `game/config.py`, `game/core/settings.py`, `game/presentation/__init__.py`, `game/screens/command/magic.py`, `game/screens/command/military/__init__.py`, `game/screens/command/strategy.py`, `game/screens/command/world.py`, `game/screens/core/main_menu.py`, `game/screens/core/map_screen/__init__.py`, `game/screens/core/saves.py`, `game/screens/narrative/demography.py`, `game/screens/narrative/story.py`, `game/screens/politics/council.py`, `game/screens/politics/decisions.py`, `game/screens/politics/diplomacy.py`, `game/screens/politics/laws/__init__.py`, `game/screens/politics/nations.py`, `game/screens/politics/support/__init__.py`, `game/screens/realm/army.py`, `game/screens/realm/economy.py`, `game/screens/realm/institutions.py`, `game/screens/realm/projects/__init__.py`
+
+## game/presentation/asset_tables.py
+- Doc: Таблицы ассетов: координаты спрайтов, пути гербов и значки.  Выделено из...
+- Layer: presentation
+- Language: py
+- Imported by: `game/presentation/assets.py`
+
+## game/presentation/assets.py
+- Doc: Графические ассеты игры: загрузка, кэш, спрайты и отрисовка.  Ассеты лежат в ``assets/`` в корне...
+- Layer: presentation
+- Language: py
+- Symbols:
+  - `asset_path` (function, line 65) `def asset_path(name)`
+  - `clear_cache` (function, line 71) `def clear_cache()`
+  - `raw` (function, line 89) `def raw(name)`
+  - `exists` (function, line 119) `def exists(name)`
+  - `coat_file` (function, line 125) `def coat_file(name, filename)`
+  - `coat` (function, line 145) `def coat(name, filename)`
+  - `nation_icon` (function, line 159) `def nation_icon(name, icon)`
+  - `nation_sprite` (function, line 165) `def nation_sprite(name, sprite)`
+  - `unit_icon` (function, line 171) `def unit_icon(key, icon)`
+  - `spell_icon` (function, line 177) `def spell_icon(key, icon)`
+  - `strategy_icon` (function, line 183) `def strategy_icon(key, icon)`
+  - `diplomacy_icon` (function, line 189) `def diplomacy_icon(key, icon)`
+  - `decision_icon` (function, line 195) `def decision_icon(category, icon)`
+  - `_crop` (function, line 201) `def _crop(name, rect)`
+  - `tile` (function, line 216) `def tile(name)`
+  - `gui` (function, line 225) `def gui(name)`
+  - `_icon_candidates` (function, line 234) `def _icon_candidates(name)`
+  - `icon` (function, line 251) `def icon(name)`
+  - `_scaled_icon` (function, line 266) `def _scaled_icon(name, max_w, max_h, color)`
+  - `draw_icon` (function, line 295) `def draw_icon(surface, name, rect)`
+  - `_fit_size` (function, line 324) `def _fit_size(source, max_w, max_h)`
+  - `_source_sprite` (function, line 332) `def _source_sprite(kind, name)`
+  - `_scaled_sprite` (function, line 342) `def _scaled_sprite(kind, name, max_w, max_h)`
+  - `_scaled_coat` (function, line 359) `def _scaled_coat(name, max_w, max_h, filename)`
+  - `fit_sprite` (function, line 384) `def fit_sprite(kind, name, width, height)`
+  - `draw_sprite` (function, line 390) `def draw_sprite(surface, kind, name, rect)`
+  - `draw_tile` (function, line 415) `def draw_tile(surface, name, rect)`
+  - `draw_gui` (function, line 428) `def draw_gui(surface, name, rect)`
+  - `draw_coat` (function, line 441) `def draw_coat(surface, name, rect)`
+  - `draw_coat_card` (function, line 492) `def draw_coat_card(surface, name, rect)`
+  - `scaled` (function, line 541) `def scaled(name, size)`
+  - `cover` (function, line 559) `def cover(name, size)`
+  - `_rounded_mask` (function, line 591) `def _rounded_mask(size, radius)`
+  - `draw_cover` (function, line 606) `def draw_cover(surface, name, rect)`
+  - `draw_card` (function, line 626) `def draw_card(surface, name, rect)`
+  - `overlay` (function, line 665) `def overlay(surface, rect, color)`
+  - `_grain` (function, line 690) `def _grain(size, radius, alpha)`
+  - `draw_grain` (function, line 715) `def draw_grain(surface, rect)`
+  - `nine_slice` (function, line 734) `def nine_slice(name, src_rect, size, margins)`
+  - `button_margins` (function, line 795) `def button_margins(width)`
+  - `draw_button` (function, line 803) `def draw_button(surface, rect)`
+  - `draw_scroll` (function, line 834) `def draw_scroll(surface, name, rect)`
+- Depends on: `game/presentation/asset_tables.py`

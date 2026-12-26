@@ -1,0 +1,148 @@
+# Class Hierarchy
+
+Project types nested under the project types they derive from. External bases are listed in parentheses.
+
+[Back to index](index.md)
+
+- [`AcademyDef`](modules/game.army.military.models.py.md#academydef) class in `game.army.military.models`
+- [`ActiveEffect`](modules/game.campaign.state.models.py.md#activeeffect) class in `game.campaign.state.models`
+- [`ActiveLaw`](modules/game.politics.laws.catalog.py.md#activelaw) class in `game.politics.laws.catalog`
+- [`AgeGroupRules`](modules/game.society.demography_catalog.py.md#agegrouprules) class in `game.society.demography_catalog`
+- [`AiAction`](modules/game.agents.ai.py.md#aiaction) class in `game.agents.ai`
+- [`AiProfile`](modules/game.world.nations.py.md#aiprofile) class in `game.world.nations`
+- [`App`](modules/game.presentation.app.py.md#app) class in `game.presentation.app`
+- [`ArmyScreenRules`](modules/game.world.rules.py.md#armyscreenrules) class in `game.world.rules`
+- [`BattleRules`](modules/game.army.military.models.py.md#battlerules) class in `game.army.military.models`
+- [`Button`](modules/game.presentation.ui.widgets.py.md#button) class in `game.presentation.ui.widgets`
+- [`CompositionRules`](modules/game.society.demography_catalog.py.md#compositionrules) class in `game.society.demography_catalog`
+- [`ConfigLoader`](modules/game.core.content.py.md#configloader) class in `game.core.content`
+- [`CoupAttempt`](modules/game.politics.factions.coup.py.md#coupattempt) class in `game.politics.factions.coup`
+- [`CoupOutcome`](modules/game.politics.factions.catalog.py.md#coupoutcome) class in `game.politics.factions.catalog`
+- [`CoupProbabilityRules`](modules/game.politics.factions.catalog.py.md#coupprobabilityrules) class in `game.politics.factions.catalog`
+- [`CoupRules`](modules/game.politics.factions.catalog.py.md#couprules) class in `game.politics.factions.catalog`
+- [`CourtPanelMixin`](modules/game.screens.realm.court.py.md#courtpanelmixin) class in `game.screens.realm.court`
+  - [`InstitutionsScreen`](modules/game.screens.realm.institutions.py.md#institutionsscreen) class in `game.screens.realm.institutions`
+- [`CourtRules`](modules/game.politics.actions.py.md#courtrules) class in `game.politics.actions`
+- [`Decision`](modules/game.politics.decisions.py.md#decision) class in `game.politics.decisions`
+- [`DemographicRules`](modules/game.society.demography_catalog.py.md#demographicrules) class in `game.society.demography_catalog`
+- [`DemographyCatalog`](modules/game.society.demography_catalog.py.md#demographycatalog) class in `game.society.demography_catalog`
+- [`DemographyState`](modules/game.society.demography_core.py.md#demographystate) class in `game.society.demography_core`
+- [`DiplomacyAction`](modules/game.agents.diplomacy.py.md#diplomacyaction) class in `game.agents.diplomacy`
+- [`DistrictDef`](modules/game.army.military.models.py.md#districtdef) class in `game.army.military.models`
+- [`EducationRules`](modules/game.society.demography_catalog.py.md#educationrules) class in `game.society.demography_catalog`
+- [`EffectStrength`](modules/game.politics.laws.consequences.py.md#effectstrength) class in `game.politics.laws.consequences`
+- [`FactionDebuff`](modules/game.politics.factions.catalog.py.md#factiondebuff) class in `game.politics.factions.catalog`
+- [`FactionDefinition`](modules/game.politics.factions.catalog.py.md#factiondefinition) class in `game.politics.factions.catalog`
+- [`FactionRules`](modules/game.politics.factions.catalog.py.md#factionrules) class in `game.politics.factions.catalog`
+- [`FactionTexts`](modules/game.politics.factions.catalog.py.md#factiontexts) class in `game.politics.factions.catalog`
+- [`FactionThresholds`](modules/game.politics.factions.catalog.py.md#factionthresholds) class in `game.politics.factions.catalog`
+- [`FiniteStateMachine`](modules/game.agents.fsm.py.md#finitestatemachine) class in `game.agents.fsm`
+- [`FittedText`](modules/game.presentation.ui.text.py.md#fittedtext) class in `game.presentation.ui.text`
+- [`Fonts`](modules/game.presentation.ui.drawing.py.md#fonts) class in `game.presentation.ui.drawing`
+- [`ForeignNation`](modules/game.campaign.state.models.py.md#foreignnation) class in `game.campaign.state.models`
+- [`Formation`](modules/game.army.military.models.py.md#formation) class in `game.army.military.models`
+- [`FormationType`](modules/game.army.military.models.py.md#formationtype) class in `game.army.military.models`
+- [`FsmCatalog`](modules/game.agents.fsm.py.md#fsmcatalog) class in `game.agents.fsm`
+- [`FsmCondition`](modules/game.agents.fsm.py.md#fsmcondition) class in `game.agents.fsm`
+- [`FsmLine`](modules/game.agents.fsm.py.md#fsmline) class in `game.agents.fsm`
+- [`FsmScenario`](modules/game.agents.fsm.py.md#fsmscenario) class in `game.agents.fsm`
+- [`FsmState`](modules/game.agents.fsm.py.md#fsmstate) class in `game.agents.fsm`
+- [`FsmTransition`](modules/game.agents.fsm.py.md#fsmtransition) class in `game.agents.fsm`
+- [`FundingRules`](modules/game.politics.institutions.py.md#fundingrules) class in `game.politics.institutions`
+- [`GameStateActions`](modules/game.campaign.state.actions.py.md#gamestateactions) class in `game.campaign.state.actions`
+  - [`GameState`](modules/game.campaign.state.__init__.py.md#gamestate) class in `game.campaign.state`
+- [`GameStateBase`](modules/game.campaign.state.base.py.md#gamestatebase) class in `game.campaign.state.base`
+- [`GameStateFactionsMixin`](modules/game.politics.factions.state.py.md#gamestatefactionsmixin) class in `game.politics.factions.state`
+- [`GameStateSerialization`](modules/game.campaign.state.serialization.py.md#gamestateserialization) class in `game.campaign.state.serialization`
+- [`GaussianRules`](modules/game.society.demography_catalog.py.md#gaussianrules) class in `game.society.demography_catalog`
+- [`InflationRules`](modules/game.politics.projects.catalog.py.md#inflationrules) class in `game.politics.projects.catalog`
+- [`InputField`](modules/game.presentation.ui.widgets.py.md#inputfield) class in `game.presentation.ui.widgets`
+- [`InstitutionCard`](modules/game.politics.institutions.py.md#institutioncard) class in `game.politics.institutions`
+- [`InstitutionCatalog`](modules/game.politics.institutions.py.md#institutioncatalog) class in `game.politics.institutions`
+- [`InstitutionFact`](modules/game.politics.institutions.py.md#institutionfact) class in `game.politics.institutions`
+- [`InstitutionFunding`](modules/game.politics.institutions.py.md#institutionfunding) class in `game.politics.institutions`
+- [`InstitutionGroup`](modules/game.politics.institutions.py.md#institutiongroup) class in `game.politics.institutions`
+- [`InstitutionTab`](modules/game.politics.institutions.py.md#institutiontab) class in `game.politics.institutions`
+- [`LawBill`](modules/game.politics.laws.catalog.py.md#lawbill) class in `game.politics.laws.catalog`
+- [`LawDefinition`](modules/game.politics.laws.catalog.py.md#lawdefinition) class in `game.politics.laws.catalog`
+- [`LawsCatalog`](modules/game.politics.laws.catalog.py.md#lawscatalog) class in `game.politics.laws.catalog`
+- [`LawSection`](modules/game.politics.laws.catalog.py.md#lawsection) class in `game.politics.laws.catalog`
+- [`LawsScreenBase`](modules/game.screens.politics.laws.base.py.md#lawsscreenbase) class in `game.screens.politics.laws.base`
+  - [`LawsScreen`](modules/game.screens.politics.laws.__init__.py.md#lawsscreen) class in `game.screens.politics.laws`
+- [`LawsScreenDraw`](modules/game.screens.politics.laws.draw.py.md#lawsscreendraw) class in `game.screens.politics.laws.draw`
+- [`LawsScreenEvents`](modules/game.screens.politics.laws.events.py.md#lawsscreenevents) class in `game.screens.politics.laws.events`
+- [`LiteracyRules`](modules/game.society.demography_catalog.py.md#literacyrules) class in `game.society.demography_catalog`
+- [`LoadedGame`](modules/game.campaign.saves.py.md#loadedgame) class in `game.campaign.saves`
+- [`MapAudit`](modules/game.mapping.audit.py.md#mapaudit) class in `game.mapping.audit`
+- [`MapCamera`](modules/game.mapping.mapview.core.py.md#mapcamera) class in `game.mapping.mapview.core`
+- [`MapIssue`](modules/game.mapping.audit.py.md#mapissue) class in `game.mapping.audit`
+- [`MapScreenBase`](modules/game.screens.core.map_screen.base.py.md#mapscreenbase) class in `game.screens.core.map_screen.base`
+  - [`MapScreen`](modules/game.screens.core.map_screen.__init__.py.md#mapscreen) class in `game.screens.core.map_screen`
+- [`MapScreenMapMixin`](modules/game.screens.core.map_screen.map_view.py.md#mapscreenmapmixin) class in `game.screens.core.map_screen.map_view`
+- [`MapScreenSideMixin`](modules/game.screens.core.map_screen.side.py.md#mapscreensidemixin) class in `game.screens.core.map_screen.side`
+- [`MapViewport`](modules/game.mapping.mapview.core.py.md#mapviewport) class in `game.mapping.mapview.core`
+- [`Metrics`](modules/game.campaign.state.models.py.md#metrics) class in `game.campaign.state.models`
+- [`MilitaryCatalog`](modules/game.army.military.models.py.md#militarycatalog) class in `game.army.military.models`
+- [`MilitaryRules`](modules/game.army.military.models.py.md#militaryrules) class in `game.army.military.models`
+- [`MilitaryScreenBase`](modules/game.screens.command.military.base.py.md#militaryscreenbase) class in `game.screens.command.military.base`
+  - [`MilitaryScreen`](modules/game.screens.command.military.__init__.py.md#militaryscreen) class in `game.screens.command.military`
+- [`MilitaryScreenDraw`](modules/game.screens.command.military.draw.py.md#militaryscreendraw) class in `game.screens.command.military.draw`
+- [`MilitaryScreenEvents`](modules/game.screens.command.military.events.py.md#militaryscreenevents) class in `game.screens.command.military.events`
+- [`MilitaryScreenLayout`](modules/game.screens.command.military.layout.py.md#militaryscreenlayout) class in `game.screens.command.military.layout`
+- [`MilitaryTab`](modules/game.army.military.models.py.md#militarytab) class in `game.army.military.models`
+- [`ModifierRules`](modules/game.army.military.models.py.md#modifierrules) class in `game.army.military.models`
+- [`Nation`](modules/game.world.nations.py.md#nation) class in `game.world.nations`
+- [`OneTimeEffects`](modules/game.politics.laws.consequences.py.md#onetimeeffects) class in `game.politics.laws.consequences`
+- [`PlateStyle`](modules/game.mapping.map_labels.py.md#platestyle) class in `game.mapping.map_labels`
+- [`PoliticalAct`](modules/game.campaign.state.models.py.md#politicalact) class in `game.campaign.state.models`
+- [`PoliticalAction`](modules/game.politics.actions.py.md#politicalaction) class in `game.politics.actions`
+- [`PoliticsCatalog`](modules/game.politics.actions.py.md#politicscatalog) class in `game.politics.actions`
+- [`ProjectBuilding`](modules/game.politics.projects.catalog.py.md#projectbuilding) class in `game.politics.projects.catalog`
+- [`ProjectCatalog`](modules/game.politics.projects.catalog.py.md#projectcatalog) class in `game.politics.projects.catalog`
+- [`ProjectGroup`](modules/game.politics.projects.catalog.py.md#projectgroup) class in `game.politics.projects.catalog`
+- [`ProjectRules`](modules/game.politics.projects.catalog.py.md#projectrules) class in `game.politics.projects.catalog`
+- [`ProjectsScreenBase`](modules/game.screens.realm.projects.base.py.md#projectsscreenbase) class in `game.screens.realm.projects.base`
+  - [`ProjectsScreen`](modules/game.screens.realm.projects.__init__.py.md#projectsscreen) class in `game.screens.realm.projects`
+- [`ProjectsScreenDraw`](modules/game.screens.realm.projects.draw.py.md#projectsscreendraw) class in `game.screens.realm.projects.draw`
+- [`ProjectsScreenEvents`](modules/game.screens.realm.projects.events.py.md#projectsscreenevents) class in `game.screens.realm.projects.events`
+- [`ProjectTab`](modules/game.politics.projects.catalog.py.md#projecttab) class in `game.politics.projects.catalog`
+- [`Province`](modules/game.campaign.state.models.py.md#province) class in `game.campaign.state.models`
+- [`QualityRules`](modules/game.society.demography_catalog.py.md#qualityrules) class in `game.society.demography_catalog`
+- [`ReadinessRules`](modules/game.army.military.models.py.md#readinessrules) class in `game.army.military.models`
+- [`RecalculationRules`](modules/game.politics.actions.py.md#recalculationrules) class in `game.politics.actions`
+- [`RecruitQuantityRules`](modules/game.world.rules.py.md#recruitquantityrules) class in `game.world.rules`
+- [`Ruler`](modules/game.world.nations.py.md#ruler) class in `game.world.nations`
+- [`SaveError`](modules/game.campaign.saves.py.md#saveerror) exception in `game.campaign.saves`(Exception)
+- [`SaveInfo`](modules/game.campaign.saves.py.md#saveinfo) class in `game.campaign.saves`
+- [`SaveRepository`](modules/game.campaign.saves.py.md#saverepository) class in `game.campaign.saves`
+- [`Screen`](modules/game.screens.core.base.py.md#screen) class in `game.screens.core.base`
+  - [`MagicScreen`](modules/game.screens.command.magic.py.md#magicscreen) class in `game.screens.command.magic`
+  - [`StrategyScreen`](modules/game.screens.command.strategy.py.md#strategyscreen) class in `game.screens.command.strategy`
+  - [`WorldScreen`](modules/game.screens.command.world.py.md#worldscreen) class in `game.screens.command.world`
+  - [`MainMenuScreen`](modules/game.screens.core.main_menu.py.md#mainmenuscreen) class in `game.screens.core.main_menu`
+  - [`SavesScreen`](modules/game.screens.core.saves.py.md#savesscreen) class in `game.screens.core.saves`
+  - [`DemographyScreen`](modules/game.screens.narrative.demography.py.md#demographyscreen) class in `game.screens.narrative.demography`
+  - [`StoryScreen`](modules/game.screens.narrative.story.py.md#storyscreen) class in `game.screens.narrative.story`
+  - [`CouncilScreen`](modules/game.screens.politics.council.py.md#councilscreen) class in `game.screens.politics.council`
+  - [`DecisionsScreen`](modules/game.screens.politics.decisions.py.md#decisionsscreen) class in `game.screens.politics.decisions`
+  - [`DiplomacyScreen`](modules/game.screens.politics.diplomacy.py.md#diplomacyscreen) class in `game.screens.politics.diplomacy`
+  - [`NationsScreen`](modules/game.screens.politics.nations.py.md#nationsscreen) class in `game.screens.politics.nations`
+  - [`PoliticsScreen`](modules/game.screens.politics.support.screen.py.md#politicsscreen) class in `game.screens.politics.support.screen`
+  - [`ArmyScreen`](modules/game.screens.realm.army.py.md#armyscreen) class in `game.screens.realm.army`
+  - [`EconomyScreen`](modules/game.screens.realm.economy.py.md#economyscreen) class in `game.screens.realm.economy`
+- [`SectionTitle`](modules/game.presentation.ui.widgets.py.md#sectiontitle) class in `game.presentation.ui.widgets`
+- [`ServiceRules`](modules/game.society.demography_catalog.py.md#servicerules) class in `game.society.demography_catalog`
+- [`Settings`](modules/game.core.settings.py.md#settings) class in `game.core.settings`
+- [`SettingsStore`](modules/game.core.settings.py.md#settingsstore) class in `game.core.settings`
+- [`Settlement`](modules/game.world.settlements.py.md#settlement) class in `game.world.settlements`
+- [`SettlementPlateLayout`](modules/game.mapping.map_labels.py.md#settlementplatelayout) class in `game.mapping.map_labels`
+- [`SexRules`](modules/game.society.demography_catalog.py.md#sexrules) class in `game.society.demography_catalog`
+- [`Slide`](modules/game.campaign.story.py.md#slide) class in `game.campaign.story`
+- [`Spell`](modules/game.campaign.spells.py.md#spell) class in `game.campaign.spells`
+- [`SpellCatalog`](modules/game.campaign.spells.py.md#spellcatalog) class in `game.campaign.spells`
+- [`StatusDef`](modules/game.army.military.models.py.md#statusdef) class in `game.army.military.models`
+- [`SupportCategory`](modules/game.politics.actions.py.md#supportcategory) class in `game.politics.actions`
+- [`SupportInstitution`](modules/game.politics.actions.py.md#supportinstitution) class in `game.politics.actions`
+- [`SupportRules`](modules/game.politics.actions.py.md#supportrules) class in `game.politics.actions`
+- [`UnitInstance`](modules/game.army.military.models.py.md#unitinstance) class in `game.army.military.models`
+- [`UnitType`](modules/game.army.units.py.md#unittype) class in `game.army.units`

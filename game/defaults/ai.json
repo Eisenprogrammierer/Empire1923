@@ -1,0 +1,99 @@
+{
+  "action_order": [
+    "develop",
+    "recruit",
+    "tax",
+    "fortify",
+    "raid"
+  ],
+  "costs": {
+    "recruit": 160,
+    "fortify": 110,
+    "develop_base": 220
+  },
+  "limits": {
+    "max_development": 5
+  },
+  "develop": {
+    "income_bonus": 0.25,
+    "population_gain": 1500,
+    "score_income_weight": 2.6,
+    "score_base": 12.0,
+    "score_new_bonus": 18.0,
+    "score_old_bonus": 6.0,
+    "score_cost_weight": 0.04,
+    "new_development_max": 2
+  },
+  "recruit": {
+    "score_base": 24.0,
+    "threat_cap": 60.0,
+    "threat_weight": 18.0,
+    "aggression_base": 10.0,
+    "aggression_relation": 0.35,
+    "army_base": 6,
+    "army_aggression": 6
+  },
+  "tax": {
+    "score_base": 28.0,
+    "score_constant": 6.0,
+    "money_reserve": 120,
+    "income_reserve": 1.8,
+    "pressure_low": 1.0,
+    "pressure_high": 0.35,
+    "stability_limit": 72.0,
+    "stability_weight": 0.5,
+    "levy_rate": 0.45,
+    "levy_min": 12,
+    "stability_loss": 5.0
+  },
+  "fortify": {
+    "stability_cap": 99.0,
+    "stability_weight": 0.9,
+    "threat_weight": 20.0,
+    "hostile_bonus": 8.0,
+    "hostile_relation": -20,
+    "stability_gain": 9.0
+  },
+  "raid": {
+    "power_floor": 24,
+    "power_ratio": 0.75,
+    "relation_max": 20,
+    "score_base": 44.0,
+    "relation_weight": 0.6,
+    "advantage_weight": 30.0,
+    "population_base": 250,
+    "population_army": 6,
+    "money_ratio": 0.05,
+    "money_flat": 10,
+    "money_cap": 90,
+    "relation_loss": 8
+  },
+  "messages": {
+    "develop_title": "Развить {name}",
+    "develop_cost_reason": "Не хватает золота: нужно {cost}.",
+    "develop_lost": "{nation}: провинция для развития потеряна.",
+    "develop_prefix": "{nation}: ",
+    "develop": "{prefix}{name} — развитие до уровня {level} (−{cost} золота).",
+    "recruit_title": "Нанять войска",
+    "recruit_cost_reason": "Не хватает золота: нужно {cost}.",
+    "recruit": "{nation} нанимает войска: армия {before} → {after} (−{cost} золота).",
+    "tax_title": "Собрать пошлины",
+    "tax_empty_reason": "Нет провинций для сбора пошлин.",
+    "tax": "{nation} собирает пошлины: казна +{levy}, стабильность {stability_before} → {stability_after}.",
+    "fortify_title": "Укрепить границы",
+    "fortify_reason": "Нечего укреплять или не хватает золота.",
+    "fortify": "{nation} укрепляет границы: стабильность {stability_before} → {stability_after} (−{cost} золота).",
+    "raid_title": "Рейд",
+    "raid_target_title": "Рейд: {name}",
+    "raid_no_target": "Нет цели для рейда.",
+    "raid_truce": "Действует перемирие: {turns} х.",
+    "raid_relation": "Отношения слишком хороши для рейда.",
+    "raid_power": "Нужна армия не меньше {power}.",
+    "raid_missed": "{nation}: рейд сорвался, цель ускользнула.",
+    "raid": "{nation} совершает рейд на провинцию «{name}»: население −{loss}, трофей {stolen} золота.{shield}",
+    "raid_shield": " Оборона смягчила удар на {percent}%.",
+    "unknown": "{nation}: неизвестное действие.",
+    "waits": "{nation} выжидает.",
+    "waits_action": "Выжидает."
+  }
+}

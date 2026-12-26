@@ -1,0 +1,320 @@
+{
+  "tool": "readmenator",
+  "schema_version": 2,
+  "generated_at": "2026-12-25T08:33:36Z",
+  "project_root": ".",
+  "project_name": "new_strategy",
+  "git_commit": "",
+  "git_branch": "",
+  "source_fingerprint": "6df9cd4b056d8fc5610a2a0b25fbe66c7dfd3d83fd4404f5a4668194a1f7505c",
+  "freshness_check": "readmenator . fresh  # exit 0 = docs match sources, exit 1 = run: readmenator . --rebuild",
+  "files": 156,
+  "symbols": 2244,
+  "imports": 1045,
+  "calls": 18368,
+  "inherits": 41,
+  "resolved_imports": 568,
+  "security_findings": 0,
+  "languages": {
+    "py": 156
+  },
+  "subsystems": {
+    "agents": 4,
+    "army": 2,
+    "campaign": 4,
+    "command": 4,
+    "core": 5,
+    "factions": 4,
+    "game": 4,
+    "game_screens_command_military": 5,
+    "game_screens_core": 4,
+    "game_screens_politics": 5,
+    "game_screens_politics_laws": 4,
+    "game_screens_realm_projects": 4,
+    "laws": 5,
+    "map_screen": 4,
+    "mapping": 3,
+    "mapview": 4,
+    "military": 5,
+    "misc": 2,
+    "narrative": 3,
+    "politics": 5,
+    "presentation": 4,
+    "projects": 4,
+    "realm": 5,
+    "society": 5,
+    "state": 5,
+    "support": 2,
+    "tests": 42,
+    "ui": 4,
+    "world": 5
+  },
+  "entrypoints": [
+    "main.py",
+    "game/app.py",
+    "game/presentation/app.py"
+  ],
+  "start_here": "INDEX.md",
+  "read_order": [
+    "readmenator-agent/MEMORY.md  # rules, workflow, done criteria, session log",
+    "readmenator-wiki/index.md  # big picture, communities, god nodes",
+    "readmenator-agent/INDEX.md  # file -> purpose -> used-by count",
+    "readmenator-agent/GOTCHAS.md  # blast radius before editing",
+    "readmenator-agent/KB_<subsystem>.md  # only the subsystem you touch"
+  ],
+  "workflow": [
+    "ls *.md readmenator-*/  # orient: docs first, ignore build noise",
+    "grep -n '<keyword>' INDEX*.md SYMBOLS*.md",
+    "readmenator . ask '<question>'  # GraphRAG context (--global for overviews)",
+    "cat KB_<subsystem>.md",
+    "grep -n '<file>' ARCHITECTURE*.md API*.md"
+  ],
+  "documents": [
+    {
+      "path": "API.md",
+      "lines": 493,
+      "approx_tokens": 14039
+    },
+    {
+      "path": "API_p2.md",
+      "lines": 497,
+      "approx_tokens": 12480
+    },
+    {
+      "path": "API_p3.md",
+      "lines": 114,
+      "approx_tokens": 2774
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "lines": 500,
+      "approx_tokens": 8152
+    },
+    {
+      "path": "ARCHITECTURE_p2.md",
+      "lines": 203,
+      "approx_tokens": 3384
+    },
+    {
+      "path": "CONCEPTS.md",
+      "lines": 120,
+      "approx_tokens": 5514
+    },
+    {
+      "path": "GOTCHAS.md",
+      "lines": 72,
+      "approx_tokens": 1526
+    },
+    {
+      "path": "INDEX.md",
+      "lines": 160,
+      "approx_tokens": 4232
+    },
+    {
+      "path": "KB_agents.md",
+      "lines": 85,
+      "approx_tokens": 1294
+    },
+    {
+      "path": "KB_army.md",
+      "lines": 17,
+      "approx_tokens": 351
+    },
+    {
+      "path": "KB_campaign.md",
+      "lines": 100,
+      "approx_tokens": 1533
+    },
+    {
+      "path": "KB_command.md",
+      "lines": 100,
+      "approx_tokens": 1490
+    },
+    {
+      "path": "KB_core.md",
+      "lines": 79,
+      "approx_tokens": 1610
+    },
+    {
+      "path": "KB_factions.md",
+      "lines": 94,
+      "approx_tokens": 1704
+    },
+    {
+      "path": "KB_game.md",
+      "lines": 38,
+      "approx_tokens": 780
+    },
+    {
+      "path": "KB_game_screens_command_military.md",
+      "lines": 117,
+      "approx_tokens": 2007
+    },
+    {
+      "path": "KB_game_screens_core.md",
+      "lines": 68,
+      "approx_tokens": 993
+    },
+    {
+      "path": "KB_game_screens_politics.md",
+      "lines": 109,
+      "approx_tokens": 1539
+    },
+    {
+      "path": "KB_game_screens_politics_laws.md",
+      "lines": 70,
+      "approx_tokens": 1045
+    },
+    {
+      "path": "KB_game_screens_realm_projects.md",
+      "lines": 96,
+      "approx_tokens": 1633
+    },
+    {
+      "path": "KB_laws.md",
+      "lines": 118,
+      "approx_tokens": 1947
+    },
+    {
+      "path": "KB_map_screen.md",
+      "lines": 75,
+      "approx_tokens": 1247
+    },
+    {
+      "path": "KB_mapping.md",
+      "lines": 44,
+      "approx_tokens": 637
+    },
+    {
+      "path": "KB_mapview.md",
+      "lines": 93,
+      "approx_tokens": 1526
+    },
+    {
+      "path": "KB_military.md",
+      "lines": 152,
+      "approx_tokens": 2842
+    },
+    {
+      "path": "KB_misc.md",
+      "lines": 15,
+      "approx_tokens": 102
+    },
+    {
+      "path": "KB_narrative.md",
+      "lines": 58,
+      "approx_tokens": 848
+    },
+    {
+      "path": "KB_politics.md",
+      "lines": 136,
+      "approx_tokens": 2564
+    },
+    {
+      "path": "KB_presentation.md",
+      "lines": 106,
+      "approx_tokens": 2041
+    },
+    {
+      "path": "KB_projects.md",
+      "lines": 81,
+      "approx_tokens": 1392
+    },
+    {
+      "path": "KB_realm.md",
+      "lines": 138,
+      "approx_tokens": 2172
+    },
+    {
+      "path": "KB_society.md",
+      "lines": 110,
+      "approx_tokens": 1833
+    },
+    {
+      "path": "KB_state.md",
+      "lines": 197,
+      "approx_tokens": 3857
+    },
+    {
+      "path": "KB_support.md",
+      "lines": 45,
+      "approx_tokens": 681
+    },
+    {
+      "path": "KB_tests.md",
+      "lines": 500,
+      "approx_tokens": 12257
+    },
+    {
+      "path": "KB_tests_p2.md",
+      "lines": 381,
+      "approx_tokens": 9291
+    },
+    {
+      "path": "KB_ui.md",
+      "lines": 76,
+      "approx_tokens": 1171
+    },
+    {
+      "path": "KB_world.md",
+      "lines": 69,
+      "approx_tokens": 1271
+    },
+    {
+      "path": "SECURITY.md",
+      "lines": 3,
+      "approx_tokens": 10
+    },
+    {
+      "path": "SYMBOLS.md",
+      "lines": 500,
+      "approx_tokens": 12145
+    },
+    {
+      "path": "SYMBOLS_p2.md",
+      "lines": 500,
+      "approx_tokens": 13010
+    },
+    {
+      "path": "SYMBOLS_p3.md",
+      "lines": 500,
+      "approx_tokens": 12785
+    },
+    {
+      "path": "SYMBOLS_p4.md",
+      "lines": 500,
+      "approx_tokens": 17094
+    },
+    {
+      "path": "SYMBOLS_p5.md",
+      "lines": 278,
+      "approx_tokens": 10483
+    },
+    {
+      "path": "recipes/add-function.md",
+      "lines": 9,
+      "approx_tokens": 99
+    },
+    {
+      "path": "recipes/change-impact.md",
+      "lines": 9,
+      "approx_tokens": 111
+    },
+    {
+      "path": "recipes/fix-cycle.md",
+      "lines": 7,
+      "approx_tokens": 297
+    },
+    {
+      "path": "recipes/fix-security.md",
+      "lines": 6,
+      "approx_tokens": 69
+    },
+    {
+      "path": "recipes/reduce-complexity.md",
+      "lines": 9,
+      "approx_tokens": 79
+    }
+  ],
+  "regenerate": "readmenator . --rebuild"
+}

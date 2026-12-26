@@ -1,0 +1,120 @@
+# Concepts
+
+Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges (INFERRED).
+
+- `game` | files=124 | mentions=215 | `game/__init__.py`, `game/agents/__init__.py`, `game/agents/ai.py`, `game/agents/diplomacy.py`, `game/agents/fsm.py`, `game/app.py`, `game/army/__init__.py`, `game/army/military/__init__.py`, `game/army/military/catalog.py`, `game/army/military/models.py`
+- `json` | files=73 | mentions=216 | `game/agents/ai.py`, `game/agents/diplomacy.py`, `game/agents/fsm.py`, `game/army/military/catalog.py`, `game/army/military/models.py`, `game/army/military/operations.py`, `game/army/military/runtime.py`, `game/army/units.py`, `game/campaign/saves.py`, `game/campaign/spells.py`
+- `screen` | files=56 | mentions=103 | `game/agents/fsm.py`, `game/army/military/catalog.py`, `game/mapping/mapview/core.py`, `game/politics/actions.py`, `game/politics/institutions.py`, `game/politics/laws/catalog.py`, `game/politics/projects/catalog.py`, `game/screens/__init__.py`, `game/screens/command/magic.py`, `game/screens/command/military/__init__.py`
+- `screens` | files=45 | mentions=52 | `game/__init__.py`, `game/screens/__init__.py`, `game/screens/command/__init__.py`, `game/screens/command/magic.py`, `game/screens/command/military/__init__.py`, `game/screens/command/military/base.py`, `game/screens/command/military/draw.py`, `game/screens/command/military/events.py`, `game/screens/command/military/layout.py`, `game/screens/command/strategy.py`
+- `state` | files=43 | mentions=96 | `game/__init__.py`, `game/agents/fsm.py`, `game/army/military/operations.py`, `game/army/military/runtime.py`, `game/campaign/saves.py`, `game/campaign/state/__init__.py`, `game/campaign/state/actions.py`, `game/campaign/state/base.py`, `game/campaign/state/models.py`, `game/campaign/state/serialization.py`
+- `politics` | files=42 | mentions=78 | `game/__init__.py`, `game/campaign/state/base.py`, `game/politics/__init__.py`, `game/politics/actions.py`, `game/politics/decisions.py`, `game/politics/factions/__init__.py`, `game/politics/factions/catalog.py`, `game/politics/factions/coup.py`, `game/politics/factions/state.py`, `game/politics/institutions.py`
+- `draw` | files=34 | mentions=190 | `game/mapping/mapview/scene.py`, `game/presentation/app.py`, `game/presentation/assets.py`, `game/presentation/ui/drawing.py`, `game/presentation/ui/text.py`, `game/presentation/ui/widgets.py`, `game/screens/command/magic.py`, `game/screens/command/military/draw.py`, `game/screens/command/strategy.py`, `game/screens/command/world.py`
+- `pygame` | files=34 | mentions=34 | `game/__init__.py`, `game/agents/ai.py`, `game/agents/diplomacy.py`, `game/agents/fsm.py`, `game/army/military/catalog.py`, `game/army/units.py`, `game/campaign/state/models.py`, `game/campaign/story.py`, `game/mapping/map_labels.py`, `game/politics/actions.py`
+- `new` | files=32 | mentions=36 | `game/presentation/app.py`, `game/screens/command/magic.py`, `game/screens/command/military/events.py`, `game/screens/command/strategy.py`, `game/screens/command/world.py`, `game/screens/core/base.py`, `game/screens/core/main_menu.py`, `game/screens/core/map_screen/base.py`, `game/screens/core/saves.py`, `game/screens/narrative/demography.py`
+- `text` | files=27 | mentions=58 | `game/army/military/catalog.py`, `game/army/military/runtime.py`, `game/campaign/spells.py`, `game/core/validation.py`, `game/politics/actions.py`, `game/politics/institutions.py`, `game/politics/laws/catalog.py`, `game/politics/projects/catalog.py`, `game/politics/projects/operations.py`, `game/politics/strategy.py`
+- `configs` | files=27 | mentions=37 | `game/agents/ai.py`, `game/agents/diplomacy.py`, `game/agents/fsm.py`, `game/army/military/catalog.py`, `game/army/units.py`, `game/campaign/spells.py`, `game/campaign/state/models.py`, `game/campaign/story.py`, `game/core/content.py`, `game/politics/actions.py`
+- `handle` | files=26 | mentions=37 | `game/agents/fsm.py`, `game/mapping/mapview/core.py`, `game/presentation/app.py`, `game/presentation/ui/widgets.py`, `game/screens/command/magic.py`, `game/screens/command/military/base.py`, `game/screens/command/military/events.py`, `game/screens/command/strategy.py`, `game/screens/command/world.py`, `game/screens/core/base.py`
+- `parse` | files=24 | mentions=106 | `game/agents/ai.py`, `game/agents/diplomacy.py`, `game/agents/fsm.py`, `game/army/military/catalog.py`, `game/army/units.py`, `game/campaign/spells.py`, `game/campaign/state/models.py`, `game/campaign/state/serialization.py`, `game/campaign/story.py`, `game/politics/actions.py`
+- `army` | files=24 | mentions=50 | `game/__init__.py`, `game/army/__init__.py`, `game/army/military/__init__.py`, `game/army/military/catalog.py`, `game/army/military/models.py`, `game/army/military/operations.py`, `game/army/military/runtime.py`, `game/army/units.py`, `game/campaign/spells.py`, `game/campaign/state/base.py`
+- `map` | files=23 | mentions=66 | `game/army/military/catalog.py`, `game/campaign/saves.py`, `game/map_audit.py`, `game/mapping/audit.py`, `game/mapping/map_labels.py`, `game/mapping/mapview/core.py`, `game/mapping/mapview/scene.py`, `game/politics/laws/consequences.py`, `game/politics/projects/operations.py`, `game/presentation/assets.py`
+- `without` | files=23 | mentions=34 | `tests/test_app_flow.py`, `tests/test_army_screen.py`, `tests/test_assets.py`, `tests/test_content.py`, `tests/test_data_driven.py`, `tests/test_demography.py`, `tests/test_fsm.py`, `tests/test_institutions.py`, `tests/test_laws.py`, `tests/test_politics.py`
+- `catalog` | files=22 | mentions=40 | `game/agents/fsm.py`, `game/army/military/catalog.py`, `game/army/military/models.py`, `game/campaign/spells.py`, `game/politics/actions.py`, `game/politics/factions/catalog.py`, `game/politics/institutions.py`, `game/politics/laws/__init__.py`, `game/politics/laws/catalog.py`, `game/politics/projects/catalog.py`
+- `turn` | files=22 | mentions=31 | `game/army/military/runtime.py`, `game/campaign/spells.py`, `game/campaign/state/actions.py`, `game/campaign/story.py`, `game/politics/factions/state.py`, `game/politics/laws/catalog.py`, `game/presentation/app.py`, `game/screens/politics/decisions.py`, `game/world/rules.py`, `tests/test_ai.py`
+- `defaults` | files=22 | mentions=28 | `game/army/military/catalog.py`, `game/army/units.py`, `game/campaign/story.py`, `game/core/content.py`, `game/politics/actions.py`, `game/politics/decisions.py`, `game/politics/institutions.py`, `game/politics/laws/__init__.py`, `game/politics/laws/catalog.py`, `game/politics/projects/catalog.py`
+- `event` | files=22 | mentions=25 | `game/mapping/mapview/core.py`, `game/presentation/ui/widgets.py`, `game/screens/command/magic.py`, `game/screens/command/military/events.py`, `game/screens/command/strategy.py`, `game/screens/command/world.py`, `game/screens/core/base.py`, `game/screens/core/main_menu.py`, `game/screens/core/map_screen/base.py`, `game/screens/core/saves.py`
+- `effect` | files=21 | mentions=38 | `game/campaign/spells.py`, `game/campaign/state/actions.py`, `game/campaign/state/base.py`, `game/campaign/state/models.py`, `game/politics/decisions.py`, `game/politics/factions/state.py`, `game/politics/institutions.py`, `game/politics/laws/catalog.py`, `game/politics/laws/consequences.py`, `game/politics/laws/effects.py`
+- `update` | files=21 | mentions=21 | `game/presentation/app.py`, `game/screens/command/magic.py`, `game/screens/command/military/events.py`, `game/screens/command/strategy.py`, `game/screens/command/world.py`, `game/screens/core/base.py`, `game/screens/core/main_menu.py`, `game/screens/core/map_screen/base.py`, `game/screens/core/saves.py`, `game/screens/narrative/demography.py`
+- `load` | files=20 | mentions=35 | `game/campaign/saves.py`, `game/campaign/state/models.py`, `game/core/content.py`, `game/core/settings.py`, `game/presentation/app.py`, `game/screens/core/saves.py`, `game/world/mapdata.py`, `tests/test_app_flow.py`, `tests/test_assets.py`, `tests/test_config_integration.py`
+- `enter` | files=20 | mentions=21 | `game/screens/command/magic.py`, `game/screens/command/military/base.py`, `game/screens/command/military/events.py`, `game/screens/command/strategy.py`, `game/screens/command/world.py`, `game/screens/core/base.py`, `game/screens/core/main_menu.py`, `game/screens/core/map_screen/base.py`, `game/screens/core/saves.py`, `game/screens/narrative/demography.py`
+- `save` | files=19 | mentions=38 | `game/campaign/saves.py`, `game/core/settings.py`, `game/presentation/app.py`, `game/screens/core/saves.py`, `tests/test_app_flow.py`, `tests/test_data_driven.py`, `tests/test_demography.py`, `tests/test_laws.py`, `tests/test_map_features.py`, `tests/test_military.py`
+- `none` | files=19 | mentions=36 | `game/agents/ai.py`, `game/agents/diplomacy.py`, `game/agents/fsm.py`, `game/campaign/saves.py`, `game/campaign/state/base.py`, `game/campaign/state/models.py`, `game/core/content.py`, `game/core/settings.py`, `game/mapping/mapview/scene.py`, `game/politics/actions.py`
+- `rect` | files=19 | mentions=35 | `game/mapping/mapview/core.py`, `game/mapping/mapview/scene.py`, `game/presentation/app.py`, `game/presentation/assets.py`, `game/presentation/ui/text.py`, `game/screens/command/magic.py`, `game/screens/command/world.py`, `game/screens/core/base.py`, `game/screens/core/map_screen/base.py`, `game/screens/core/saves.py`
+- `build` | files=19 | mentions=25 | `game/agents/fsm.py`, `game/army/military/operations.py`, `game/campaign/state/base.py`, `game/mapping/mapview/scene.py`, `game/politics/actions.py`, `game/politics/institutions.py`, `game/politics/laws/catalog.py`, `game/politics/projects/operations.py`, `game/presentation/app.py`, `game/screens/command/magic.py`
+- `action` | files=18 | mentions=44 | `game/agents/ai.py`, `game/agents/diplomacy.py`, `game/campaign/state/actions.py`, `game/campaign/state/base.py`, `game/politics/actions.py`, `game/politics/laws/catalog.py`, `game/politics/projects/catalog.py`, `game/screens/politics/diplomacy.py`, `game/screens/politics/laws/base.py`, `game/screens/realm/institutions.py`
+- `effects` | files=18 | mentions=33 | `game/campaign/state/actions.py`, `game/campaign/state/base.py`, `game/politics/actions.py`, `game/politics/factions/catalog.py`, `game/politics/institutions.py`, `game/politics/laws/__init__.py`, `game/politics/laws/catalog.py`, `game/politics/laws/consequences.py`, `game/politics/laws/effects.py`, `game/politics/projects/catalog.py`
+- `scroll` | files=18 | mentions=33 | `game/presentation/assets.py`, `game/presentation/ui/drawing.py`, `game/screens/command/magic.py`, `game/screens/command/military/layout.py`, `game/screens/command/strategy.py`, `game/screens/politics/council.py`, `game/screens/politics/decisions.py`, `game/screens/politics/diplomacy.py`, `game/screens/politics/laws/base.py`, `game/screens/politics/nations.py`
+- `layout` | files=18 | mentions=29 | `game/mapping/map_labels.py`, `game/screens/command/magic.py`, `game/screens/command/military/base.py`, `game/screens/command/military/layout.py`, `game/screens/command/strategy.py`, `game/screens/command/world.py`, `game/screens/core/map_screen/base.py`, `game/screens/core/map_screen/map_view.py`, `game/screens/politics/council.py`, `game/screens/politics/diplomacy.py`
+- `all` | files=18 | mentions=24 | `game/screens/core/map_screen/base.py`, `tests/test_ai.py`, `tests/test_app_flow.py`, `tests/test_assets.py`, `tests/test_decisions.py`, `tests/test_institutions.py`, `tests/test_magic.py`, `tests/test_military.py`, `tests/test_nations.py`, `tests/test_paid_content.py`
+- `laws` | files=17 | mentions=49 | `game/campaign/state/actions.py`, `game/campaign/state/models.py`, `game/politics/laws/__init__.py`, `game/politics/laws/catalog.py`, `game/politics/laws/consequences.py`, `game/politics/laws/effects.py`, `game/politics/laws/state.py`, `game/presentation/app.py`, `game/screens/politics/laws/__init__.py`, `game/screens/politics/laws/base.py`
+- `active` | files=17 | mentions=43 | `game/army/military/runtime.py`, `game/campaign/spells.py`, `game/campaign/state/actions.py`, `game/campaign/state/base.py`, `game/campaign/state/models.py`, `game/politics/factions/state.py`, `game/politics/laws/catalog.py`, `game/politics/laws/consequences.py`, `game/politics/laws/effects.py`, `game/politics/laws/state.py`
+- `actions` | files=17 | mentions=28 | `game/agents/ai.py`, `game/agents/diplomacy.py`, `game/campaign/state/actions.py`, `game/politics/actions.py`, `game/politics/factions/catalog.py`, `game/politics/factions/coup.py`, `game/politics/projects/catalog.py`, `game/screens/command/military/draw.py`, `game/screens/core/saves.py`, `tests/test_ai.py`
+- `max` | files=17 | mentions=20 | `game/campaign/state/actions.py`, `game/politics/factions/coup.py`, `game/politics/factions/state.py`, `game/politics/projects/inflation.py`, `game/presentation/ui/text.py`, `game/screens/command/magic.py`, `game/screens/command/military/layout.py`, `game/screens/command/strategy.py`, `game/screens/politics/council.py`, `game/screens/politics/decisions.py`
+- `support` | files=16 | mentions=57 | `game/campaign/state/actions.py`, `game/campaign/state/base.py`, `game/campaign/state/serialization.py`, `game/politics/actions.py`, `game/politics/factions/catalog.py`, `game/politics/factions/coup.py`, `game/politics/factions/state.py`, `game/screens/politics/support/__init__.py`, `game/screens/politics/support/screen.py`, `tests/test_politics.py`
+- `config` | files=16 | mentions=39 | `game/campaign/state/models.py`, `game/config.py`, `game/core/content.py`, `game/mapping/audit.py`, `game/society/demography_catalog.py`, `tests/test_army_screen.py`, `tests/test_assets.py`, `tests/test_config_integration.py`, `tests/test_content.py`, `tests/test_demography.py`
+- `initial` | files=16 | mentions=26 | `game/agents/fsm.py`, `game/campaign/state/base.py`, `game/politics/actions.py`, `game/politics/laws/catalog.py`, `game/politics/laws/state.py`, `game/society/demography_core.py`, `game/society/demography_profile.py`, `game/world/rules.py`, `tests/test_ai.py`, `tests/test_army_screen.py`
+- `mana` | files=16 | mentions=25 | `game/army/units.py`, `game/campaign/spells.py`, `game/campaign/state/base.py`, `game/campaign/state/models.py`, `game/politics/institutions.py`, `game/politics/projects/catalog.py`, `game/politics/strategy.py`, `tests/test_decisions.py`, `tests/test_laws.py`, `tests/test_magic.py`
+- `label` | files=16 | mentions=21 | `game/army/military/catalog.py`, `game/army/military/runtime.py`, `game/campaign/saves.py`, `game/campaign/spells.py`, `game/campaign/state/base.py`, `game/campaign/state/models.py`, `game/campaign/story.py`, `game/politics/strategy.py`, `game/presentation/ui/drawing.py`, `game/presentation/ui/widgets.py`
+- `data` | files=16 | mentions=19 | `game/army/military/operations.py`, `game/army/units.py`, `game/campaign/saves.py`, `game/campaign/state/models.py`, `game/campaign/story.py`, `game/core/storage.py`, `game/presentation/ui/__init__.py`, `game/screens/politics/laws/base.py`, `game/society/demography_profile.py`, `game/world/nations.py`
+- `keys` | files=16 | mentions=19 | `game/army/military/models.py`, `game/core/validation.py`, `game/politics/actions.py`, `game/politics/institutions.py`, `game/politics/laws/catalog.py`, `game/politics/projects/catalog.py`, `game/politics/projects/operations.py`, `game/screens/command/magic.py`, `game/screens/command/military/base.py`, `game/screens/realm/army.py`
+- `context` | files=16 | mentions=17 | `game/agents/fsm.py`, `game/army/military/operations.py`, `game/campaign/state/base.py`, `game/politics/actions.py`, `game/politics/institutions.py`, `game/politics/laws/catalog.py`, `game/politics/projects/operations.py`, `game/politics/strategy.py`, `game/screens/command/military/base.py`, `game/screens/politics/council.py`
+- `military` | files=15 | mentions=38 | `game/army/military/__init__.py`, `game/army/military/catalog.py`, `game/army/military/models.py`, `game/army/military/operations.py`, `game/army/military/runtime.py`, `game/campaign/state/base.py`, `game/screens/command/military/__init__.py`, `game/screens/command/military/base.py`, `game/screens/command/military/draw.py`, `game/screens/command/military/events.py`
+- `icon` | files=15 | mentions=33 | `game/agents/diplomacy.py`, `game/army/units.py`, `game/campaign/spells.py`, `game/politics/actions.py`, `game/politics/decisions.py`, `game/politics/strategy.py`, `game/presentation/assets.py`, `game/presentation/ui/drawing.py`, `game/presentation/ui/widgets.py`, `game/screens/narrative/story.py`
+- `card` | files=15 | mentions=28 | `game/politics/institutions.py`, `game/presentation/assets.py`, `game/screens/command/magic.py`, `game/screens/command/military/draw.py`, `game/screens/politics/diplomacy.py`, `game/screens/politics/laws/base.py`, `game/screens/politics/laws/draw.py`, `game/screens/politics/nations.py`, `game/screens/politics/support/screen.py`, `game/screens/realm/institutions.py`
+- `buttons` | files=15 | mentions=26 | `game/presentation/app.py`, `game/screens/command/magic.py`, `game/screens/command/military/layout.py`, `game/screens/core/base.py`, `game/screens/narrative/story.py`, `game/screens/politics/laws/base.py`, `game/screens/realm/army.py`, `game/screens/realm/institutions.py`, `game/screens/realm/projects/base.py`, `tests/test_app_flow.py`
+- `target` | files=15 | mentions=26 | `game/agents/ai.py`, `game/army/military/operations.py`, `game/campaign/spells.py`, `game/campaign/state/actions.py`, `game/campaign/state/base.py`, `game/campaign/state/models.py`, `game/politics/strategy.py`, `game/screens/command/magic.py`, `game/screens/command/military/base.py`, `game/screens/command/strategy.py`
+
+## Verb Edges
+
+- `json` --depends_on--> `game` (strength 1.00)
+- `screen` --depends_on--> `game` (strength 0.87)
+- `game` --depends_on--> `json` (strength 0.86)
+- `state` --depends_on--> `game` (strength 0.64)
+- `screens` --depends_on--> `game` (strength 0.63)
+- `draw` --depends_on--> `game` (strength 0.62)
+- `game` --depends_on--> `configs` (strength 0.60)
+- `politics` --depends_on--> `game` (strength 0.57)
+- `handle` --depends_on--> `game` (strength 0.51)
+- `new` --depends_on--> `game` (strength 0.51)
+- `game` --depends_on--> `pygame` (strength 0.49)
+- `game` --depends_on--> `none` (strength 0.48)
+- `json` --depends_on--> `configs` (strength 0.48)
+- `build` --depends_on--> `game` (strength 0.45)
+- `state` --depends_on--> `json` (strength 0.45)
+- `pygame` --depends_on--> `game` (strength 0.44)
+- `update` --depends_on--> `game` (strength 0.44)
+- `game` --depends_on--> `parse` (strength 0.41)
+- `text` --depends_on--> `game` (strength 0.41)
+- `game` --depends_on--> `defaults` (strength 0.40)
+- `json` --depends_on--> `pygame` (strength 0.38)
+- `event` --depends_on--> `game` (strength 0.37)
+- `rect` --depends_on--> `game` (strength 0.37)
+- `turn` --depends_on--> `game` (strength 0.37)
+- `game` --depends_on--> `state` (strength 0.36)
+- `parse` --depends_on--> `game` (strength 0.36)
+- `politics` --depends_on--> `json` (strength 0.36)
+- `screen` --depends_on--> `json` (strength 0.36)
+- `effect` --depends_on--> `game` (strength 0.35)
+- `enter` --depends_on--> `game` (strength 0.35)
+- `json` --depends_on--> `defaults` (strength 0.35)
+- `json` --depends_on--> `none` (strength 0.35)
+- `game` --depends_on--> `screen` (strength 0.34)
+- `layout` --depends_on--> `game` (strength 0.33)
+- `state` --depends_on--> `configs` (strength 0.33)
+- `support` --depends_on--> `game` (strength 0.33)
+- `active` --depends_on--> `game` (strength 0.32)
+- `army` --depends_on--> `game` (strength 0.32)
+- `configs` --depends_on--> `game` (strength 0.32)
+- `context` --depends_on--> `game` (strength 0.32)
+- `game` --depends_on--> `politics` (strength 0.32)
+- `json` --depends_on--> `parse` (strength 0.32)
+- `laws` --depends_on--> `game` (strength 0.32)
+- `action` --depends_on--> `game` (strength 0.31)
+- `buttons` --depends_on--> `game` (strength 0.31)
+- `catalog` --depends_on--> `game` (strength 0.30)
+- `max` --depends_on--> `game` (strength 0.30)
+- `pygame` --depends_on--> `json` (strength 0.30)
+- `save` --depends_on--> `game` (strength 0.30)
+- `effects` --depends_on--> `game` (strength 0.29)
+
+## Dialectic
+
+- Thesis: `action` centralizes 18 files; Antithesis: `actions` pulls 17 files with 10 shared (Jaccard 0.40); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `actions` centralizes 17 files; Antithesis: `support` pulls 16 files with 8 shared (Jaccard 0.32); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `active` centralizes 17 files; Antithesis: `effect` pulls 21 files with 12 shared (Jaccard 0.46); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `active` centralizes 17 files; Antithesis: `laws` pulls 17 files with 9 shared (Jaccard 0.36); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `all` centralizes 18 files; Antithesis: `without` pulls 23 files with 11 shared (Jaccard 0.37); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `build` centralizes 19 files; Antithesis: `context` pulls 16 files with 12 shared (Jaccard 0.52); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `buttons` centralizes 15 files; Antithesis: `scroll` pulls 18 files with 9 shared (Jaccard 0.38); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `card` centralizes 15 files; Antithesis: `rect` pulls 19 files with 8 shared (Jaccard 0.31); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `configs` centralizes 27 files; Antithesis: `defaults` pulls 22 files with 15 shared (Jaccard 0.44); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `configs` centralizes 27 files; Antithesis: `json` pulls 73 files with 27 shared (Jaccard 0.37); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?

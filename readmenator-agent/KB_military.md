@@ -1,0 +1,152 @@
+# Subsystem: military
+
+## game/army/military/__init__.py
+- Doc: ruff: noqa: F401
+- Layer: utility
+- Language: py
+- Depends on: `game/army/military/catalog.py`, `game/army/military/models.py`, `game/army/military/operations.py`, `game/army/military/runtime.py`
+- Imported by: `game/campaign/state/actions.py`, `game/campaign/state/base.py`, `game/campaign/state/serialization.py`, `game/screens/command/military/base.py`, `game/screens/command/military/draw.py`, `game/screens/command/military/events.py`, `game/screens/command/military/layout.py`
+
+## game/army/military/catalog.py
+- Doc: Военная система Империи: округа, подразделения, академии, RPS и бои.  Все сведения о военных...
+- Layer: utility
+- Language: py
+- Symbols:
+  - `_text_map` (function, line 247) `def _text_map(raw, keys, where)`
+  - `_parse_screen` (function, line 257) `def _parse_screen(raw)`
+  - `_parse_rules` (function, line 295) `def _parse_rules(raw)`
+  - `_parse_modifiers` (function, line 347) `def _parse_modifiers(raw)`
+  - `_parse_readiness` (function, line 412) `def _parse_readiness(raw)`
+  - `_parse_statuses` (function, line 477) `def _parse_statuses(raw)`
+  - `_parse_placement` (function, line 502) `def _parse_placement(raw)`
+  - `_parse_districts` (function, line 521) `def _parse_districts(raw)`
+  - `_parse_formations` (function, line 542) `def _parse_formations(raw, raw_order)`
+  - `_parse_formation_specs` (function, line 631) `def _parse_formation_specs(raw, where, formations)`
+  - `_parse_academies` (function, line 665) `def _parse_academies(raw, raw_order)`
+  - `_parse_adjacency` (function, line 726) `def _parse_adjacency(raw)`
+  - `_parse_battle` (function, line 738) `def _parse_battle(raw)`
+  - `_parse_catalog` (function, line 800) `def _parse_catalog(data)`
+  - `district_def` (function, line 894) `def district_def(state, key)`
+  - `district_name` (function, line 911) `def district_name(state, key)`
+  - `modifier_for` (function, line 917) `def modifier_for(instance)`
+  - `modifier_label` (function, line 939) `def modifier_label(key)`
+  - `modifier_multiplier` (function, line 945) `def modifier_multiplier(instance)`
+  - `status_def` (function, line 951) `def status_def(key)`
+- Depends on: `game/army/military/models.py`, `game/army/units.py`, `game/campaign/state/__init__.py`, `game/core/content.py`, `game/core/validation.py`
+- Imported by: `game/army/military/__init__.py`, `game/army/military/models.py`, `game/army/military/operations.py`, `game/army/military/runtime.py`, `game/society/demography_core.py`
+
+## game/army/military/models.py
+- Doc: Модели военной системы: правила, каталог, экземпляры и формирования.  Выделено из...
+- Layer: business_logic
+- Language: py
+- Symbols:
+  - `MilitaryRules` (class, line 24) `class MilitaryRules`
+  - `ModifierRules` (class, line 40) `class ModifierRules`
+  - `ReadinessRules` (class, line 54) `class ReadinessRules`
+  - `StatusDef` (class, line 68) `class StatusDef`
+  - `DistrictDef` (class, line 77) `class DistrictDef`
+  - `FormationType` (class, line 86) `class FormationType`
+  - `AcademyDef` (class, line 104) `class AcademyDef`
+  - `BattleRules` (class, line 122) `class BattleRules`
+  - `MilitaryTab` (class, line 137) `class MilitaryTab`
+  - `MilitaryCatalog` (class, line 146) `class MilitaryCatalog`
+  - `UnitInstance` (class, line 188) `class UnitInstance`
+  - `Formation` (class, line 323) `class Formation`
+  - `tab_keys` (method, line 173) `def tab_keys(self)`
+  - `tab` (method, line 178) `def tab(self, key)`
+  - `to_dict` (method, line 205) `def to_dict(self)`
+  - `from_dict` (method, line 225) `def from_dict(cls, data)`
+  - `to_dict` (method, line 341) `def to_dict(self)`
+  - `from_dict` (method, line 358) `def from_dict(cls, data)`
+- Depends on: `game/army/military/catalog.py`, `game/army/units.py`, `game/core/validation.py`, `game/society/__init__.py`
+- Imported by: `game/army/military/__init__.py`, `game/army/military/catalog.py`, `game/army/military/operations.py`, `game/army/military/runtime.py`
+
+## game/army/military/operations.py
+- Doc: Конструктор подразделений, переводы, бои и сохранение военной системы.  Выделено из...
+- Layer: utility
+- Language: py
+- Symbols:
+  - `_next_formation_name` (function, line 53) `def _next_formation_name(state, definition)`
+  - `create_formation` (function, line 67) `def create_formation(state, formation_key, district_key)`
+  - `_remove_formation_tree` (function, line 138) `def _remove_formation_tree(state, formation_id)`
+  - `disband_formation` (function, line 181) `def disband_formation(state, formation_id)`
+  - `adjacent_player_districts` (function, line 209) `def adjacent_player_districts(state, from_district)`
+  - `move_formation` (function, line 235) `def move_formation(state, formation_id, to_district)`
+  - `next_redeploy_target` (function, line 277) `def next_redeploy_target(state, formation)`
+  - `rps_multiplier` (function, line 287) `def rps_multiplier(attacker, defender)`
+  - `_unit_rps_against` (function, line 297) `def _unit_rps_against(unit, enemy_units)`
+  - `_combat_components` (function, line 305) `def _combat_components(state, formation)`
+  - `_side_power` (function, line 320) `def _side_power(state, formations, enemy_formations, stat)`
+  - `_apply_casualties` (function, line 348) `def _apply_casualties(state, formation_ids, ratio)`
+  - `_move_formation_tree` (function, line 386) `def _move_formation_tree(state, formation_ids, district)`
+  - `attack_targets` (function, line 411) `def attack_targets(state, from_district)`
+  - `attack_district` (function, line 426) `def attack_district(state, from_district, to_district, attacker_formation_ids)`
+  - `_normalize_academies` (function, line 574) `def _normalize_academies(state)`
+  - `_normalize_pool` (function, line 593) `def _normalize_pool(pool)`
+  - `_seed_state` (function, line 604) `def _seed_state(state)`
+  - `_validate_military_graph` (function, line 717) `def _validate_military_graph(state, provinces)`
+  - `validate_state_data` (function, line 830) `def validate_state_data(raw, province_keys)`
+  - `state_to_dict` (function, line 903) `def state_to_dict(state)`
+  - `ensure_state` (function, line 929) `def ensure_state(state)`
+  - `build_context` (function, line 973) `def build_context(state)`
+  - `collect` (function, line 148) `def collect(formation)`
+  - `visit` (function, line 815) `def visit(formation_id)`
+  - `_Holder` (class, line 885) `class _Holder`
+- Depends on: `game/army/military/catalog.py`, `game/army/military/models.py`, `game/army/military/runtime.py`, `game/army/units.py`, `game/campaign/state/__init__.py`, `game/core/content.py`, `game/core/validation.py`
+- Imported by: `game/army/military/__init__.py`
+
+## game/army/military/runtime.py
+- Doc: Боевые расчёты, размещение, экземпляры и академии военной системы.  Выделено из...
+- Layer: utility
+- Language: py
+- Symbols:
+  - `_instances_by_id` (function, line 33) `def _instances_by_id(state)`
+  - `_formations_by_id` (function, line 37) `def _formations_by_id(state)`
+  - `formation_units` (function, line 41) `def formation_units(state, formation)`
+  - `_leaf_formations` (function, line 67) `def _leaf_formations(state, formation)`
+  - `formation_status` (function, line 88) `def formation_status(state, formation)`
+  - `formation_personnel` (function, line 120) `def formation_personnel(state, formation)`
+  - `formation_attack` (function, line 135) `def formation_attack(state, formation)`
+  - `formation_defense` (function, line 141) `def formation_defense(state, formation)`
+  - `_formation_stat` (function, line 147) `def _formation_stat(state, formation, stat)`
+  - `formation_power` (function, line 182) `def formation_power(state, formation)`
+  - `formation_modifier_counts` (function, line 191) `def formation_modifier_counts(state, formation)`
+  - `formation_modifiers_text` (function, line 202) `def formation_modifiers_text(state, formation)`
+  - `readiness_for` (function, line 217) `def readiness_for(instance)`
+  - `readiness_label` (function, line 257) `def readiness_label(key)`
+  - `_allocate_readiness` (function, line 263) `def _allocate_readiness(total, keys, weights)`
+  - `readiness_counts` (function, line 288) `def readiness_counts(state)`
+  - `refresh_readiness_levels` (function, line 342) `def refresh_readiness_levels(state)`
+  - `normalize_readiness` (function, line 352) `def normalize_readiness(state)`
+  - `finish_battle_readiness` (function, line 360) `def finish_battle_readiness(state, participant_ids)`
+  - `_district_has_carrier` (function, line 375) `def _district_has_carrier(state, district_key)`
+  - `unit_placement_allowed` (function, line 384) `def unit_placement_allowed(state, unit_key, district_key)`
+  - `placement_reason` (function, line 410) `def placement_reason(state, unit_key, district_key)`
+  - `_choose_player_district` (function, line 430) `def _choose_player_district(state, unit_key)`
+  - `recruit_placement_reason` (function, line 445) `def recruit_placement_reason(state, unit_key, district_key)`
+  - `_next_instance_id` (function, line 468) `def _next_instance_id(state)`
+  - `_next_formation_id` (function, line 472) `def _next_formation_id(state)`
+  - `_make_instance` (function, line 480) `def _make_instance(state, unit_key, owner, district)`
+  - `add_recruited_unit` (function, line 515) `def add_recruited_unit(state, unit_key, district_key)`
+  - `remove_promoted_unit` (function, line 530) `def remove_promoted_unit(state, unit_key)`
+  - `detach_instance` (function, line 549) `def detach_instance(state, instance)`
+  - `_cleanup_formations` (function, line 561) `def _cleanup_formations(state)`
+  - `academy_state` (function, line 592) `def academy_state(state, key)`
+  - `academy_is_active` (function, line 604) `def academy_is_active(state, key)`
+  - `academy_upkeep` (function, line 610) `def academy_upkeep(state)`
+  - `academy_block_reason` (function, line 621) `def academy_block_reason(state, key)`
+  - `open_academy` (function, line 644) `def open_academy(state, key)`
+  - `assign_graduate` (function, line 669) `def assign_graduate(state, formation_id, rank)`
+  - `tick_turn` (function, line 719) `def tick_turn(state)`
+  - `redeploy_cost_text` (function, line 759) `def redeploy_cost_text()`
+  - `formation_cost` (function, line 770) `def formation_cost(definition, state)`
+  - `_same_district_children` (function, line 785) `def _same_district_children(state, district, owner)`
+  - `composition_shares` (function, line 797) `def composition_shares(sex_shares, age_shares)`
+  - `formation_composition` (function, line 809) `def formation_composition(state, formation)`
+  - `_composition_matches` (function, line 832) `def _composition_matches(state, unit_ids, sex_shares, age_shares)`
+  - `formation_block_reason` (function, line 859) `def formation_block_reason(state, formation_key, district_key, unit_ids, child_ids)`
+  - `shares_from_instances` (function, line 958) `def shares_from_instances(instances, kind)`
+  - `collect` (function, line 50) `def collect(current)`
+  - `collect` (function, line 72) `def collect(current)`
+- Depends on: `game/army/military/catalog.py`, `game/army/military/models.py`, `game/army/units.py`, `game/campaign/state/__init__.py`, `game/core/content.py`, `game/politics/laws/__init__.py`, `game/politics/projects/__init__.py`, `game/society/__init__.py`
+- Imported by: `game/army/military/__init__.py`, `game/army/military/operations.py`
